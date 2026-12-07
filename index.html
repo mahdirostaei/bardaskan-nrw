@@ -1,0 +1,1513 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>پایش میدانی NRW بردسکن</title>
+
+  <!-- iOS / iPadOS PWA Settings -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="NRW بردسکن" />
+  <meta name="theme-color" content="#0b3d6e" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="apple-touch-icon" href="icon-512.png" />
+  <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png" />
+
+  <!-- Persian Font & Libraries -->
+  <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css" />
+
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+  <!-- Preloaded Bardaskan GIS & Incidents Data -->
+  <script src="data.js"></script>
+
+  <style>
+    :root {
+      --primary: #0b3d6e;
+      --accent: #0ea5e9;
+      --success: #10b981;
+      --warn: #f59e0b;
+      --danger: #ef4444;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body {
+      margin: 0; padding: 0; height: 100%; width: 100%;
+      font-family: 'Vazirmatn', -apple-system, BlinkMacSystemFont, Tahoma, sans-serif;
+      background: var(--bg); color: var(--text); overflow: hidden;
+    }
+
+    /* Top Header */
+    .topbar {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+      height: calc(58px + var(--safe-top));
+      padding: var(--safe-top) 14px 0 14px;
+      background: linear-gradient(135deg, #0b3d6e 0%, #0369a1 100%);
+      color: #fff; display: flex; align-items: center; justify-content: space-between;
+      box-shadow: 0 2px 12px rgba(0,0,0,0.22);
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 15.5px; }
+    .brand-icon {
+      width: 36px; height: 36px; border-radius: 10px; overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.25); flex-shrink: 0;
+    }
+    .brand-icon img { width: 100%; height: 100%; object-fit: cover; display: block; }
+    .top-actions { display: flex; align-items: center; gap: 8px; }
+    .btn {
+      border: none; border-radius: 10px; padding: 8px 13px; font-family: inherit;
+      font-size: 13px; font-weight: 600; cursor: pointer; display: inline-flex;
+      align-items: center; gap: 6px; transition: transform .12s, opacity .15s;
+    }
+    .btn:active { transform: scale(0.96); }
+    .btn-glass { background: rgba(255,255,255,0.18); color: #fff; }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-accent { background: var(--accent); color: #fff; }
+    .btn-success { background: var(--success); color: #fff; }
+    .btn-danger { background: var(--danger); color: #fff; }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); }
+
+    /* Map Container */
+    #map {
+      position: fixed; top: calc(58px + var(--safe-top)); bottom: 0; left: 0; right: 0; z-index: 1;
+    }
+
+    /* Floating Map Controls */
+    .map-fab-group {
+      position: fixed; left: 14px; bottom: calc(22px + var(--safe-bottom)); z-index: 800;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .fab {
+      width: 50px; height: 50px; border-radius: 15px; border: none;
+      background: #fff; color: var(--primary); font-size: 21px;
+      box-shadow: 0 4px 14px rgba(15,23,42,0.24); cursor: pointer;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .fab.active { background: var(--accent); color: #fff; }
+
+    /* Legend Floating Box */
+    .legend-box {
+      position: fixed; right: 14px; bottom: calc(22px + var(--safe-bottom)); z-index: 800;
+      background: rgba(255,255,255,0.95); backdrop-filter: blur(8px);
+      border-radius: 14px; padding: 10px 12px; font-size: 11px;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.16); border: 1px solid var(--border);
+      max-width: 215px;
+    }
+    .legend-title { font-weight: 800; margin-bottom: 6px; color: var(--primary); font-size: 12px; display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .legend-row { display: flex; align-items: center; gap: 7px; margin: 3.5px 0; }
+    .legend-line { width: 22px; height: 5px; border-radius: 3px; flex-shrink: 0; }
+
+    /* Side Drawers */
+    .drawer {
+      position: fixed; top: calc(58px + var(--safe-top)); bottom: 0; width: 380px; max-width: 92vw;
+      background: var(--card); z-index: 950; box-shadow: 0 0 28px rgba(15,23,42,0.22);
+      display: flex; flex-direction: column; transition: transform .25s cubic-bezier(.4,0,.2,1);
+    }
+    .drawer-right { right: 0; transform: translateX(105%); }
+    .drawer-right.open { transform: translateX(0); }
+    .drawer-left { left: 0; width: 430px; max-width: 96vw; transform: translateX(-105%); }
+    .drawer-left.open { transform: translateX(0); }
+
+    .drawer-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between;
+      background: #f8fafc;
+    }
+    .drawer-head h3 { margin: 0; font-size: 15px; font-weight: 800; color: var(--primary); }
+    .drawer-body {
+      flex: 1; overflow-y: auto; -webkit-overflow-scrolling: touch;
+      padding: 14px 16px calc(28px + var(--safe-bottom));
+    }
+
+    /* Tabs */
+    .tabs {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 4px;
+      padding: 8px 10px; background: #f1f5f9; border-bottom: 1px solid var(--border);
+    }
+    .tab-btn {
+      border: none; background: transparent; padding: 8px 4px; border-radius: 8px;
+      font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--muted); cursor: pointer;
+    }
+    .tab-btn.active { background: #fff; color: var(--primary); box-shadow: 0 1px 4px rgba(0,0,0,0.08); }
+    .tab-pane { display: none; }
+    .tab-pane.active { display: block; }
+
+    /* Cards & Form Controls */
+    .card {
+      background: #f8fafc; border: 1px solid var(--border); border-radius: 12px;
+      padding: 12px; margin-bottom: 12px;
+    }
+    .card-title { font-size: 13px; font-weight: 800; color: var(--primary); margin: 0 0 8px; }
+    .field-group { margin-bottom: 10px; }
+    .field-label {
+      display: flex; justify-content: space-between; align-items: center;
+      font-size: 12px; font-weight: 700; color: #334155; margin-bottom: 4px;
+    }
+    .badge-missing {
+      background: #fef3c7; color: #b45309; font-size: 10px; padding: 1px 6px; border-radius: 6px;
+    }
+    .input, select, textarea {
+      width: 100%; padding: 9px 11px; border: 1.5px solid #cbd5e1; border-radius: 9px;
+      font-family: inherit; font-size: 13.5px; background: #fff; color: var(--text);
+    }
+    .input:focus, select:focus, textarea:focus { outline: none; border-color: var(--accent); }
+    .input.missing { border-color: #f59e0b; background: #fffbeb; }
+
+    /* Layer toggle list */
+    .layer-item {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 9px 10px; background: #fff; border: 1px solid var(--border);
+      border-radius: 10px; margin-bottom: 6px; font-size: 13px; cursor: pointer;
+    }
+    .layer-left { display: flex; align-items: center; gap: 8px; }
+    .dot { width: 12px; height: 12px; border-radius: 50%; flex-shrink: 0; }
+    .count-pill {
+      background: #e2e8f0; color: #334155; font-size: 11px; font-weight: 700;
+      padding: 2px 8px; border-radius: 99px;
+    }
+
+    /* Status pills */
+    .status-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-bottom: 12px; }
+    .status-opt {
+      padding: 9px 6px; border-radius: 9px; border: 1.5px solid var(--border); background: #fff;
+      font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer; text-align: center;
+    }
+    .status-opt.active[data-st="verified"] { background: #ecfdf5; border-color: #10b981; color: #065f46; }
+    .status-opt.active[data-st="edited"] { background: #eff6ff; border-color: #0ea5e9; color: #075985; }
+    .status-opt.active[data-st="issue"] { background: #fef2f2; border-color: #ef4444; color: #991b1b; }
+    .status-opt.active[data-st="unverified"] { background: #f1f5f9; border-color: #64748b; color: #334155; }
+
+    /* Photo Gallery */
+    .photo-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
+    .photo-thumb {
+      position: relative; aspect-ratio: 1; border-radius: 10px; overflow: hidden;
+      border: 1px solid var(--border); background: #000;
+    }
+    .photo-thumb img { width: 100%; height: 100%; object-fit: cover; cursor: pointer; }
+    .photo-del {
+      position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%;
+      border: none; background: rgba(239,68,68,0.92); color: #fff; font-weight: bold; cursor: pointer;
+    }
+
+    /* Pipe Ranking Item */
+    .rank-item {
+      padding: 10px; background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      margin-bottom: 7px; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .rank-item:active { background: #eff6ff; }
+    .risk-badge {
+      padding: 3px 9px; border-radius: 8px; font-size: 11.5px; font-weight: 800; color: #fff; white-space: nowrap;
+    }
+
+    /* Stats Grid */
+    .stats-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-bottom: 12px; }
+    .stat-box {
+      background: #fff; border: 1px solid var(--border); border-radius: 10px;
+      padding: 10px; text-align: center;
+    }
+    .stat-num { font-size: 20px; font-weight: 800; color: var(--primary); }
+    .stat-lbl { font-size: 11px; color: var(--muted); }
+
+    /* Lightbox Modal for full-size photo preview */
+    .lightbox {
+      display: none; position: fixed; inset: 0; z-index: 3000;
+      background: rgba(0,0,0,0.88); align-items: center; justify-content: center; padding: 16px;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img { max-width: 96vw; max-height: 86vh; border-radius: 12px; }
+
+    /* Toast */
+    .toast {
+      position: fixed; top: calc(70px + var(--safe-top)); left: 50%; transform: translateX(-50%);
+      z-index: 2500; background: #0f172a; color: #fff; padding: 10px 18px; border-radius: 12px;
+      font-size: 13px; font-weight: 600; box-shadow: 0 8px 24px rgba(0,0,0,0.28);
+      opacity: 0; pointer-events: none; transition: opacity .25s; max-width: 90vw; text-align: center;
+    }
+    .toast.show { opacity: 1; }
+
+    /* Print / PDF Report Container */
+    #print-report { display: none; }
+    @media print {
+      body > *:not(#print-report) { display: none !important; }
+      html, body { overflow: visible !important; height: auto !important; background: #fff !important; }
+      #print-report {
+        display: block !important; position: static !important;
+        background: #fff; color: #000; padding: 16px; font-size: 12px;
+      }
+      #print-report table { width: 100%; border-collapse: collapse; margin: 12px 0; }
+      #print-report th, #print-report td { border: 1px solid #cbd5e1; padding: 6px 8px; text-align: right; }
+      #print-report th { background: #e2e8f0; }
+      .print-card { page-break-inside: avoid; border: 1px solid #94a3b8; border-radius: 8px; padding: 10px; margin-bottom: 12px; }
+      .print-photos { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .print-photos img { width: 175px; height: 135px; object-fit: cover; border-radius: 6px; border: 1px solid #cbd5e1; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Top Bar -->
+  <header class="topbar">
+    <div class="brand">
+      <div class="brand-icon"><img src="icon-192.png" alt="NRW" onerror="this.style.display='none'" /></div>
+      <div>
+        <div>پایش میدانی NRW بردسکن</div>
+        <div style="font-size:10.5px; opacity:0.86; font-weight:400;">صحت‌سنجی GIS، عکاسی میدانی و تحلیل اتفاقات</div>
+      </div>
+    </div>
+    <div class="top-actions">
+      <button class="btn btn-glass" onclick="toggleDrawer('panel-right')">☰ منو</button>
+    </div>
+  </header>
+
+  <!-- Interactive Map -->
+  <div id="map"></div>
+
+  <!-- Floating Action Buttons (Left Bottom) -->
+  <div class="map-fab-group">
+    <button class="fab" id="btn-gps" title="موقعیت مکانی فعلی من" onclick="locateMe()">📍</button>
+    <button class="fab" id="btn-add-point" title="ثبت عارضه جدید میدانی" onclick="toggleAddMode()">➕</button>
+    <button class="fab" title="تغییر نقشه پایه (ماهواره / روشن / خیابان)" onclick="cycleBasemap()">🛰️</button>
+  </div>
+
+  <!-- Pipe Risk Legend -->
+  <div class="legend-box" id="legend-box">
+    <div class="legend-title">
+      <span>دسته‌بندی لوله‌ها (اتفاقات)</span>
+      <button style="border:none;background:none;cursor:pointer;font-size:13px;color:#64748b;" onclick="document.getElementById('legend-items').style.display=document.getElementById('legend-items').style.display==='none'?'block':'none'">▾</button>
+    </div>
+    <div id="legend-items">
+      <div class="legend-row"><span class="legend-line" style="background:#38bdf8"></span> بدون اتفاق (۰)</div>
+      <div class="legend-row"><span class="legend-line" style="background:#22c55e"></span> کم (۱ تا ۲)</div>
+      <div class="legend-row"><span class="legend-line" style="background:#eab308"></span> متوسط (۳ تا ۵)</div>
+      <div class="legend-row"><span class="legend-line" style="background:#f97316"></span> زیاد (۶ تا ۱۰)</div>
+      <div class="legend-row"><span class="legend-line" style="background:#ef4444"></span> خیلی زیاد (۱۱ تا ۲۰)</div>
+      <div class="legend-row"><span class="legend-line" style="background:#7e22ce; height:7px"></span> بحرانی (+۲۱)</div>
+    </div>
+  </div>
+
+  <!-- Right Management Drawer -->
+  <aside class="drawer drawer-right" id="panel-right">
+    <div class="drawer-head">
+      <h3>مرکز کنترل پروژه بردسکن</h3>
+      <button class="btn btn-outline" style="padding:4px 10px" onclick="toggleDrawer('panel-right')">✕</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" onclick="switchTab('tab-layers', this)">🗺️ لایه‌ها</button>
+      <button class="tab-btn" onclick="switchTab('tab-rank', this)">🔥 بحران لوله</button>
+      <button class="tab-btn" onclick="switchTab('tab-export', this)">💾 خروجی</button>
+      <button class="tab-btn" onclick="switchTab('tab-files', this)">📂 فایل‌ها</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- TAB 1: Layers & Filters (Default Open) -->
+      <div id="tab-layers" class="tab-pane active">
+        <div class="card">
+          <div class="card-title">رنگ‌بندی هوشمند لوله‌ها</div>
+          <select id="pipe-color-mode" class="input" onchange="refreshPipeStyles()">
+            <option value="inc_total">بر اساس تعداد کل اتفاقات (کمترین تا بیشترین)</option>
+            <option value="inc_main">فقط اتفاقات شبکه اصلی و خط انتقال</option>
+            <option value="type">بر اساس نوع خط (خط انتقال / شبکه توزیع)</option>
+            <option value="material">بر اساس جنس لوله (AC / PE / GRP / ...)</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div class="card-title">فیلتر و جستجوی نقاط اتفاقات</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <select id="filter-inc-year" class="input" onchange="renderIncidents()">
+              <option value="ALL">همه سال‌ها</option>
+              <option value="1402">سال ۱۴۰۲</option>
+              <option value="1403">سال ۱۴۰۳</option>
+              <option value="1404">سال ۱۴۰۴</option>
+              <option value="1405 (8 ماهه)">۸ ماهه ۱۴۰۵</option>
+            </select>
+            <select id="filter-inc-type" class="input" onchange="renderIncidents()">
+              <option value="ALL">همه انواع</option>
+              <option value="MAIN">فقط شبکه و انتقال</option>
+              <option value="BRANCH">فقط انشعاب مشترک</option>
+            </select>
+          </div>
+          <div style="margin-top:8px;">
+            <input type="text" id="search-box" class="input" placeholder="🔍 جستجو در آدرس، کد حادثه یا نام تاسیسات..." oninput="runSearch(this.value)" />
+            <div id="search-results" style="margin-top:6px; max-height:170px; overflow-y:auto;"></div>
+          </div>
+        </div>
+
+        <div class="card-title" style="margin-top:6px;">لایه‌های نقشه بردسکن</div>
+        <div id="layers-list"></div>
+      </div>
+
+      <!-- TAB 2: Pipe Incident Ranking -->
+      <div id="tab-rank" class="tab-pane">
+        <div class="card">
+          <div class="card-title">دسته‌بندی و مرتب‌سازی لوله‌ها</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+            <select id="rank-filter" class="input" onchange="renderPipeRanking()">
+              <option value="ALL">همه لوله‌های دارای اتفاق</option>
+              <option value="CRITICAL">بحرانی (+۲۱ اتفاق)</option>
+              <option value="VERY_HIGH">خیلی زیاد (۱۱ تا ۲۰)</option>
+              <option value="HIGH">زیاد (۶ تا ۱۰)</option>
+              <option value="MED">متوسط (۳ تا ۵)</option>
+              <option value="LOW">کم (۱ تا ۲)</option>
+              <option value="ZERO">بدون اتفاق (۰)</option>
+            </select>
+            <select id="rank-order" class="input" onchange="renderPipeRanking()">
+              <option value="DESC">بیشترین ← کمترین</option>
+              <option value="ASC">کمترین ← بیشترین</option>
+            </select>
+          </div>
+        </div>
+        <div id="pipe-rank-list"></div>
+      </div>
+
+      <!-- TAB 3: Save & Export -->
+      <div id="tab-export" class="tab-pane">
+        <div class="stats-grid">
+          <div class="stat-box"><div class="stat-num" id="st-verified">0</div><div class="stat-lbl">نقاط بررسی/ویرایش‌شده</div></div>
+          <div class="stat-box"><div class="stat-num" id="st-photos">0</div><div class="stat-lbl">عکس‌های میدانی ثبت‌شده</div></div>
+          <div class="stat-box"><div class="stat-num" id="st-pipes">0</div><div class="stat-lbl">تعداد لوله‌ها</div></div>
+          <div class="stat-box"><div class="stat-num" id="st-incidents">0</div><div class="stat-lbl">نقاط اتفاق روی نقشه</div></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">خروجی‌های رسمی پروژه</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-success" style="justify-content:center;" onclick="exportExcel()">📊 دانلود فایل اکسل کامل (.xlsx)</button>
+            <button class="btn btn-primary" style="justify-content:center;" onclick="exportPDFReport()">📄 تولید گزارش PDF مصور (با عکس‌ها)</button>
+            <button class="btn btn-outline" style="justify-content:center;" onclick="exportGeoJSON()">🗺️ دانلود GeoJSON برای ArcGIS / QGIS</button>
+          </div>
+          <p style="font-size:11px; color:var(--muted); margin:8px 0 0;">
+            نکته PDF در آیپد: پس از باز شدن پنجره چاپ (Print)، روی پیش‌نمایش دو انگشت را باز کنید (Zoom) یا دکمه Share را زده و <b>Save to Files</b> را انتخاب کنید تا PDF ذخیره شود.
+          </p>
+        </div>
+
+        <div class="card">
+          <div class="card-title">پشتیبان‌گیری و بازیابی کامل (شامل عکس‌ها)</div>
+          <div style="display:flex; flex-direction:column; gap:8px;">
+            <button class="btn btn-accent" style="justify-content:center;" onclick="exportFullBackup()">💾 ذخیره فایل پشتیبان کامل (.json)</button>
+            <input type="file" id="input-backup" accept=".json" style="display:none" onchange="importFullBackup(this.files[0])" />
+            <button class="btn btn-outline" style="justify-content:center;" onclick="document.getElementById('input-backup').click()">📥 بازیابی از فایل پشتیبان</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- TAB 4: Import Additional / Updated Files -->
+      <div id="tab-files" class="tab-pane">
+        <div class="card">
+          <div class="card-title">نام کارشناس بازدید میدانی</div>
+          <input type="text" id="inspector-name" class="input" placeholder="مثلاً: مهندس ..." onchange="localStorage.setItem('nrw_inspector', this.value)" />
+        </div>
+
+        <div class="card">
+          <div class="card-title">بارگذاری مجدد یا به‌روزرسانی لایه‌های GIS</div>
+          <p style="font-size:11.5px; color:var(--muted); margin:0 0 8px;">
+            تمام ۱۲ لایه ژئودیتابیس و ۴٬۳۴۵ اتفاق شهر بردسکن به‌صورت پیش‌فرض آماده است. در صورت داشتن فایل جدیدتر می‌توانید از اینجا وارد کنید:
+          </p>
+          <input type="file" id="input-geojson" accept=".geojson,.json" multiple style="display:none" onchange="handleGeoJSONFiles(this.files)" />
+          <button class="btn btn-primary" style="width:100%; justify-content:center; margin-bottom:8px;" onclick="document.getElementById('input-geojson').click()">
+            🗺️ افزودن فایل GeoJSON جدید
+          </button>
+
+          <input type="file" id="input-excel" accept=".xlsx,.xls" style="display:none" onchange="handleExcelFile(this.files[0])" />
+          <button class="btn btn-accent" style="width:100%; justify-content:center;" onclick="document.getElementById('input-excel').click()">
+            📊 بارگذاری اکسل جدید اتفاقات (.xlsx)
+          </button>
+
+          <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; font-size:12px;">
+            <label>فاصله انطباق اتفاق به لوله (متر):</label>
+            <div style="display:flex; gap:6px; align-items:center;">
+              <input type="number" id="snap-dist" class="input" value="35" style="width:72px; padding:4px 8px;" />
+              <button class="btn btn-outline" style="padding:5px 9px; font-size:11.5px;" onclick="computePipeIncidentStats()">محاسبه مجدد</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">بازنشانی داده‌ها</div>
+          <button class="btn btn-danger" style="width:100%; justify-content:center;" onclick="resetToPreloaded()">🔄 بازگشت به داده‌های اولیه بردسکن</button>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Left Feature Inspection & Edit Drawer -->
+  <aside class="drawer drawer-left" id="panel-edit">
+    <div class="drawer-head">
+      <div>
+        <h3 id="edit-title">مشخصات عارضه</h3>
+        <div id="edit-subtitle" style="font-size:11px; color:var(--muted);"></div>
+      </div>
+      <button class="btn btn-outline" style="padding:4px 10px" onclick="closeEditDrawer()">✕</button>
+    </div>
+    <div class="drawer-body" id="edit-body"></div>
+  </aside>
+
+  <!-- Fullscreen Photo Preview Lightbox -->
+  <div class="lightbox" id="lightbox" onclick="this.classList.remove('open')">
+    <img id="lightbox-img" src="" alt="پیش‌نمایش تصویر" />
+  </div>
+
+  <!-- Toast Notification -->
+  <div class="toast" id="toast"></div>
+
+  <!-- Hidden Print-to-PDF Container -->
+  <div id="print-report"></div>
+
+  <script>
+    // =========================================================================
+    // 1. Register Service Worker (Offline Support on iPad PWA)
+    // =========================================================================
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
+    }
+
+    // =========================================================================
+    // 2. IndexedDB Offline Storage (Supports Hundreds of Field Photos on iPad!)
+    // =========================================================================
+    const DB_NAME = 'BardaskanNRW_DB_v2';
+    let db = null;
+
+    function openDB() {
+      return new Promise((resolve, reject) => {
+        const req = indexedDB.open(DB_NAME, 1);
+        req.onupgradeneeded = e => {
+          const d = e.target.result;
+          if (!d.objectStoreNames.contains('state')) d.createObjectStore('state', { keyPath: 'key' });
+          if (!d.objectStoreNames.contains('edits')) d.createObjectStore('edits', { keyPath: 'uid' });
+          if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos', { keyPath: 'id' });
+        };
+        req.onsuccess = e => { db = e.target.result; resolve(db); };
+        req.onerror = e => reject(e);
+      });
+    }
+
+    function dbPut(store, obj) {
+      return new Promise((res, rej) => {
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).put(obj);
+        tx.oncomplete = () => res();
+        tx.onerror = e => rej(e);
+      });
+    }
+    function dbGetAll(store) {
+      return new Promise((res, rej) => {
+        const tx = db.transaction(store, 'readonly');
+        const req = tx.objectStore(store).getAll();
+        req.onsuccess = () => res(req.result);
+        req.onerror = e => rej(e);
+      });
+    }
+    function dbDelete(store, key) {
+      return new Promise((res, rej) => {
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).delete(key);
+        tx.oncomplete = () => res();
+        tx.onerror = e => rej(e);
+      });
+    }
+    function dbClear(store) {
+      return new Promise((res, rej) => {
+        const tx = db.transaction(store, 'readwrite');
+        tx.objectStore(store).clear();
+        tx.oncomplete = () => res();
+        tx.onerror = e => rej(e);
+      });
+    }
+
+    // =========================================================================
+    // 3. App State & Persian Layer Config
+    // =========================================================================
+    const LAYER_META = {
+      'Pipe': { title: 'شبکه توزیع و خطوط انتقال', color: '#0284c7', defaultVisible: true },
+      'valve_room_box': { title: 'حوضچه‌های شیرآلات', color: '#7c3aed', defaultVisible: true },
+      'water_valve': { title: 'شیرآلات آب', color: '#059669', defaultVisible: true },
+      'Reservior': { title: 'مخازن ذخیره', color: '#0891b2', defaultVisible: true },
+      'Well': { title: 'چاه‌های تأمین آب', color: '#1d4ed8', defaultVisible: true },
+      'volumetric_flow_meter': { title: 'کنتورهای حجمی', color: '#d97706', defaultVisible: true },
+      'pump_station_bardaskan': { title: 'ایستگاه‌های پمپاژ', color: '#dc2626', defaultVisible: true },
+      'pressure_zone': { title: 'زون‌های فشاری', color: '#4f46e5', defaultVisible: false },
+      'Junction': { title: 'اتصالات و گره‌ها', color: '#64748b', defaultVisible: false },
+      'qanat_bardaskan': { title: 'قنات', color: '#0d9488', defaultVisible: true },
+      'real_estate': { title: 'املاک و حریم تاسیسات', color: '#78716c', defaultVisible: false },
+      'company_building': { title: 'ساختمان تاسیسات', color: '#9333ea', defaultVisible: false },
+      'new_field_points': { title: 'نقاط ثبت‌شده میدانی جدید', color: '#ec4899', defaultVisible: true }
+    };
+
+    const FIELD_LABELS = {
+      code: 'کد عارضه', Code: 'کد', name: 'نام', Name: 'نام', type: 'نوع', material: 'جنس',
+      diameter: 'قطر (میلی‌متر)', length: 'طول (متر)', depth: 'عمق (متر)',
+      pn: 'فشار اسمی (PN)', situation: 'وضعیت بهره‌برداری', status: 'وضعیت',
+      valve_type: 'نوع شیر', valve_function: 'عملکرد شیر', working_status: 'وضعیت عملکردی',
+      maneuverability: 'قابلیت مانور', connection_type: 'نوع اتصال',
+      dimension: 'ابعاد حوضچه', wall_material: 'جنس دیواره', roof_type: 'نوع سقف',
+      floor_material: 'جنس کف', cap_lid: 'وضعیت دریچه', gate_material: 'جنس دریچه',
+      gate_shape: 'شکل دریچه', ground_material: 'پوشش سطح زمین', position: 'موقعیت',
+      volume_usefull: 'حجم مفید (مترمکعب)', volume_all: 'حجم کل (مترمکعب)',
+      reservoir_type: 'نوع مخزن', reservoir_status: 'وضعیت مخزن', construction_year: 'سال ساخت',
+      fence_type: 'نوع حصارکشی', automation: 'تله‌متری/اتوماسیون',
+      class_type: 'نوع کنتور', data_logger: 'دیتالاگر', serial_number: 'شماره سریال',
+      manufacturer: 'سازنده', operation_date: 'تاریخ بهره‌برداری',
+      installation_date: 'تاریخ نصب', remarks: 'توضیحات GIS', Remarks: 'توضیحات',
+      operation_license_number: 'شماره پروانه بهره‌برداری', operation_license_flow: 'دبی پروانه (L/s)',
+      well_connection: 'اتصال چاه', operation_situation: 'وضعیت بهره‌برداری',
+      pump_type: 'نوع پمپاژ', station_nominal_discharge: 'دبی اسمی ایستگاه',
+      station_actual_discharge: 'دبی واقعی ایستگاه', station_nominal_head: 'هد اسمی',
+      station_actual_head: 'هد واقعی', total_pumps_no: 'تعداد کل پمپ‌ها', active_pumps_no: 'پمپ‌های فعال',
+      number: 'شماره زون', pressure_domain: 'محدوده فشار', area: 'مساحت',
+      // Incident fields
+      year: 'سال', date: 'تاریخ', address: 'آدرس محل اتفاق', subject: 'موضوع اتفاق',
+      network_type: 'نوع شبکه', part: 'قطعه حادثه‌دیده', cause: 'علت اتفاق',
+      action: 'عملیات انجام‌شده', pressure: 'فشار شبکه (bar)', surface: 'پوشش زمین', notes: 'توضیحات'
+    };
+
+    const state = {
+      gisLayers: {},
+      leafletLayers: {},
+      layerVisible: {},
+      incidents: [],
+      incidentCluster: null,
+      incidentsVisible: true,
+      edits: {},
+      photos: {},
+      newPoints: [],
+      currentFeature: null,
+      addMode: false
+    };
+
+    // =========================================================================
+    // 4. Map Initialization (Centered on Bardaskan)
+    // =========================================================================
+    const canvasRenderer = L.canvas({ padding: 0.5 });
+    const map = L.map('map', {
+      center: [35.258, 57.975],
+      zoom: 14,
+      zoomControl: false,
+      preferCanvas: true
+    });
+    L.control.zoom({ position: 'topleft' }).addTo(map);
+
+    const basemaps = [
+      {
+        name: 'ماهواره‌ای (Esri Satellite)',
+        layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', { maxZoom: 19, attribution: 'Esri' })
+      },
+      {
+        name: 'نقشه روشن (مناسب نمایش ریسک لوله)',
+        layer: L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { maxZoom: 19, attribution: 'Carto' })
+      },
+      {
+        name: 'نقشه خیابانی (OSM)',
+        layer: L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: 'OSM' })
+      }
+    ];
+    let currentBasemapIdx = 1; // Light basemap makes pipe risk colors pop cleanly!
+    basemaps[currentBasemapIdx].layer.addTo(map);
+
+    function cycleBasemap() {
+      map.removeLayer(basemaps[currentBasemapIdx].layer);
+      currentBasemapIdx = (currentBasemapIdx + 1) % basemaps.length;
+      basemaps[currentBasemapIdx].layer.addTo(map);
+      showToast('نقشه پایه: ' + basemaps[currentBasemapIdx].name);
+    }
+
+    // Live GPS Tracking
+    let gpsMarker = null, gpsCircle = null;
+    function locateMe() {
+      if (!navigator.geolocation) return showToast('مرورگر از GPS پشتیبانی نمی‌کند');
+      showToast('در حال دریافت موقعیت GPS...');
+      navigator.geolocation.getCurrentPosition(pos => {
+        const { latitude, longitude, accuracy } = pos.coords;
+        if (gpsMarker) map.removeLayer(gpsMarker);
+        if (gpsCircle) map.removeLayer(gpsCircle);
+        gpsCircle = L.circle([latitude, longitude], { radius: accuracy, color: '#0ea5e9', fillOpacity: 0.16, weight: 1.5 }).addTo(map);
+        gpsMarker = L.circleMarker([latitude, longitude], { radius: 8, color: '#fff', weight: 3, fillColor: '#0284c7', fillOpacity: 1 }).addTo(map);
+        map.setView([latitude, longitude], 17);
+        showToast(`موقعیت فعلی ثبت شد (دقت ${Math.round(accuracy)} متر)`);
+      }, () => showToast('دسترسی به GPS ممکن نشد. روی آیپد از آدرس HTTPS و مجوز Location استفاده کنید.'), { enableHighAccuracy: true, timeout: 10000 });
+    }
+
+    // Add New Field Point Mode
+    function toggleAddMode() {
+      state.addMode = !state.addMode;
+      document.getElementById('btn-add-point').classList.toggle('active', state.addMode);
+      showToast(state.addMode ? 'روی نقشه لمس کنید تا نقطه جدید میدانی ثبت شود' : 'حالت ثبت نقطه جدید غیرفعال شد');
+    }
+
+    map.on('click', async e => {
+      if (!state.addMode) return;
+      state.addMode = false;
+      document.getElementById('btn-add-point').classList.remove('active');
+      const uid = 'NEW_' + Date.now();
+      const feat = {
+        type: 'Feature',
+        properties: {
+          _uid: uid, _layer: 'new_field_points',
+          name: 'نقطه جدید میدانی', type: 'حوضچه / شیرآلات',
+          diameter: '', material: '', situation: 'فعال', remarks: ''
+        },
+        geometry: { type: 'Point', coordinates: [Number(e.latlng.lng.toFixed(6)), Number(e.latlng.lat.toFixed(6))] }
+      };
+      state.newPoints.push(feat);
+      await dbPut('state', { key: 'newPoints', value: state.newPoints });
+      renderNewPointsLayer();
+      openFeatureEditor(feat, 'new_field_points');
+    });
+
+    // =========================================================================
+    // 5. Risk Classification Helpers (Pipes by Incident Count)
+    // =========================================================================
+    function getPipeRiskStyle(count) {
+      if (count >= 21) return { color: '#7e22ce', weight: 6.5, label: 'بحرانی (+۲۱)', cls: 'CRITICAL' };
+      if (count >= 11) return { color: '#ef4444', weight: 5, label: 'خیلی زیاد (۱۱-۲۰)', cls: 'VERY_HIGH' };
+      if (count >= 6)  return { color: '#f97316', weight: 4.2, label: 'زیاد (۶-۱۰)', cls: 'HIGH' };
+      if (count >= 3)  return { color: '#eab308', weight: 3.5, label: 'متوسط (۳-۵)', cls: 'MED' };
+      if (count >= 1)  return { color: '#22c55e', weight: 3, label: 'کم (۱-۲)', cls: 'LOW' };
+      return { color: '#38bdf8', weight: 2.2, label: 'بدون اتفاق (۰)', cls: 'ZERO' };
+    }
+
+    function getMaterialColor(mat) {
+      const m = String(mat || '').toUpperCase();
+      if (m.includes('AC') || m.includes('آزبست')) return '#dc2626';
+      if (m.includes('PE') || m.includes('پلی')) return '#0284c7';
+      if (m.includes('GRP')) return '#7c3aed';
+      if (m.includes('CI') || m.includes('ST')) return '#475569';
+      if (m.includes('GV') || m.includes('GL') || m.includes('گالوانیزه')) return '#d97706';
+      return '#64748b';
+    }
+
+    function pointToSegmentDistMeters(lat, lon, lat1, lon1, lat2, lon2) {
+      const ky = 111132, kx = 111320 * Math.cos(35.25 * Math.PI / 180);
+      const px = lon * kx, py = lat * ky;
+      const x1 = lon1 * kx, y1 = lat1 * ky;
+      const x2 = lon2 * kx, y2 = lat2 * ky;
+      const dx = x2 - x1, dy = y2 - y1;
+      const lenSq = dx * dx + dy * dy;
+      let t = lenSq === 0 ? 0 : ((px - x1) * dx + (py - y1) * dy) / lenSq;
+      t = Math.max(0, Math.min(1, t));
+      return Math.hypot(px - (x1 + t * dx), py - (y1 + t * dy));
+    }
+
+    function computePipeIncidentStats() {
+      const pipeLayer = state.gisLayers['Pipe'];
+      if (!pipeLayer || !state.incidents.length) return;
+      const snapDist = Number(document.getElementById('snap-dist').value) || 35;
+
+      const pipeBoxes = pipeLayer.features.map((f, idx) => {
+        f.properties._inc_total = 0;
+        f.properties._inc_main = 0;
+        const lines = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates];
+        let minLon = 180, maxLon = -180, minLat = 90, maxLat = -90;
+        for (const line of lines) {
+          for (const pt of line) {
+            if (pt[0] < minLon) minLon = pt[0]; if (pt[0] > maxLon) maxLon = pt[0];
+            if (pt[1] < minLat) minLat = pt[1]; if (pt[1] > maxLat) maxLat = pt[1];
+          }
+        }
+        return { idx, f, lines, minLon: minLon - 0.0006, maxLon: maxLon + 0.0006, minLat: minLat - 0.0006, maxLat: maxLat + 0.0006 };
+      });
+
+      for (const inc of state.incidents) {
+        let bestDist = snapDist + 1, bestPipe = null;
+        for (const pb of pipeBoxes) {
+          if (inc.lon < pb.minLon || inc.lon > pb.maxLon || inc.lat < pb.minLat || inc.lat > pb.maxLat) continue;
+          for (const line of pb.lines) {
+            for (let i = 0; i < line.length - 1; i++) {
+              const d = pointToSegmentDistMeters(inc.lat, inc.lon, line[i][1], line[i][0], line[i+1][1], line[i+1][0]);
+              if (d < bestDist) { bestDist = d; bestPipe = pb.f; }
+            }
+          }
+        }
+        if (bestPipe && bestDist <= snapDist) {
+          bestPipe.properties._inc_total++;
+          const isMain = String(inc.network_type).includes('شبکه') || String(inc.network_type).includes('انتقال');
+          if (isMain) bestPipe.properties._inc_main++;
+          inc.pipe_uid = bestPipe.properties._uid;
+          inc.pipe_dist_m = Math.round(bestDist);
+        }
+      }
+
+      refreshPipeStyles();
+      renderPipeRanking();
+      showToast('تحلیل مکانی و دسته‌بندی لوله‌ها به‌روزرسانی شد ✓');
+    }
+
+    // =========================================================================
+    // 6. Importing Extra GeoJSON / Excel Files
+    // =========================================================================
+    async function handleGeoJSONFiles(files) {
+      if (!files || !files.length) return;
+      for (const file of files) {
+        try {
+          const gj = JSON.parse(await file.text());
+          let layerName = file.name.replace(/\.(geo)?json$/i, '');
+          for (const k of Object.keys(LAYER_META)) {
+            if (layerName.toLowerCase().includes(k.toLowerCase())) { layerName = k; break; }
+          }
+          gj.features.forEach((f, i) => {
+            f.properties = f.properties || {};
+            f.properties._uid = f.properties._uid || `${layerName}_${i}`;
+            f.properties._layer = layerName;
+          });
+          state.gisLayers[layerName] = gj;
+          state.layerVisible[layerName] = true;
+          renderGISLayer(layerName);
+        } catch (err) {
+          showToast('خطا در خواندن فایل ' + file.name);
+        }
+      }
+      await dbPut('state', { key: 'gisLayers', value: state.gisLayers });
+      if (state.incidents.length) computePipeIncidentStats();
+      updateLayersList();
+      updateStats();
+      showToast('لایه‌های GIS جدید با موفقیت اضافه شدند');
+    }
+
+    function parseLatLonPair(str) {
+      if (!str) return null;
+      const parts = String(str).split(',').map(s => parseFloat(s.trim()));
+      if (parts.length === 2 && !isNaN(parts[0]) && !isNaN(parts[1])) {
+        const [a, b] = parts;
+        if (a >= 25 && a <= 42 && b >= 44 && b <= 64) return [a, b];
+        if (b >= 25 && b <= 42 && a >= 44 && a <= 64) return [b, a];
+      }
+      return null;
+    }
+
+    async function handleExcelFile(file) {
+      if (!file) return;
+      showToast('در حال پردازش فایل اکسل اتفاقات...');
+      const buf = await file.arrayBuffer();
+      const wb = XLSX.read(buf, { type: 'array' });
+      const parsed = [];
+      const BBOX = { minLon: 57.93, maxLon: 58.05, minLat: 35.22, maxLat: 35.37 };
+
+      wb.SheetNames.forEach(sheetName => {
+        const ws = wb.Sheets[sheetName];
+        if (sheetName.includes('8')) {
+          const rows = XLSX.utils.sheet_to_json(ws, { range: 3, defval: '' });
+          rows.forEach((r, idx) => {
+            const ll = parseLatLonPair(r['مکان اتفاق']);
+            if (!ll) return;
+            const [lat, lon] = ll;
+            if (lon < BBOX.minLon || lon > BBOX.maxLon || lat < BBOX.minLat || lat > BBOX.maxLat) return;
+            parsed.push({
+              uid: `INC_1405_${idx}`, year: '1405 (8 ماهه)',
+              code: String(r['کدرهگیری'] || ''), date: String(r['تاریخ تماس'] || ''),
+              address: String(r['آدرس'] || ''), subject: String(r['موضوع خدمت'] || ''),
+              network_type: String(r['نوع شبکه'] || ''), part: String(r['قطعه حادثه ديده'] || ''),
+              material: String(r['جنس قطعه حادثه ديده'] || ''), diameter: String(r['قطر قطعه حادثه ديده(ميليمتر)'] || ''),
+              cause: String(r['علت اتفاق'] || ''), action: String(r['عمليات انجام شده'] || ''),
+              pressure: String(r['فشار محلي(bar)'] || ''), surface: String(r['پوشش محل حادثه'] || ''),
+              notes: String(r['توضيحات فرم يک'] || ''), lat: Number(lat.toFixed(6)), lon: Number(lon.toFixed(6))
+            });
+          });
+        } else {
+          const rows = XLSX.utils.sheet_to_json(ws, { defval: '' });
+          rows.forEach((r, idx) => {
+            const a = parseFloat(r['latitude']), b = parseFloat(r['longitude']);
+            if (isNaN(a) || isNaN(b)) return;
+            let lat = a, lon = b;
+            if (a >= 44 && a <= 64 && b >= 25 && b <= 42) { lat = b; lon = a; }
+            if (lon < BBOX.minLon || lon > BBOX.maxLon || lat < BBOX.minLat || lat > BBOX.maxLat) return;
+            let address = String(r['آدرس محل حادثه'] || '');
+            if (sheetName === '1404' && r['شهری'] !== 'شهری' && r['شهری'] !== 'روستایی') {
+              address = String(r['خیابان فرعی'] || r['شهر/روستا'] || '');
+            }
+            parsed.push({
+              uid: `INC_${sheetName}_${idx}`, year: sheetName,
+              code: String(r['شماره حادثه'] || ''), date: String(r['تاریخ'] || ''),
+              address, subject: String(r['موضوع'] || ''),
+              network_type: String(r['حادثه'] || ''), part: String(r['حادثه بر روی '] || ''),
+              material: String(r['جنس '] || ''), diameter: String(r['سایز '] || ''),
+              cause: String(r['علت بروز '] || ''), action: String(r['نوع حادثه'] || ''),
+              pressure: String(r['فشار شبکه '] || ''), surface: String(r['نوع پوشش زمین '] || ''),
+              notes: String(r['توضیحات'] || ''), lat: Number(lat.toFixed(6)), lon: Number(lon.toFixed(6))
+            });
+          });
+        }
+      });
+
+      state.incidents = parsed;
+      await dbPut('state', { key: 'incidents', value: state.incidents });
+      renderIncidents();
+      computePipeIncidentStats();
+      updateLayersList();
+      updateStats();
+      showToast(`${parsed.length} نقطه اتفاق با موفقیت بارگذاری شد`);
+    }
+
+    // =========================================================================
+    // 7. Map Rendering
+    // =========================================================================
+    function getFeatureMergedProps(uid, rawProps) {
+      const ed = state.edits[uid];
+      return ed ? { ...rawProps, ...ed.props } : { ...rawProps };
+    }
+
+    function renderGISLayer(layerName) {
+      if (state.leafletLayers[layerName]) map.removeLayer(state.leafletLayers[layerName]);
+      const gj = state.gisLayers[layerName];
+      if (!gj) return;
+      const meta = LAYER_META[layerName] || { title: layerName, color: '#0ea5e9', defaultVisible: true };
+      const isPipe = layerName === 'Pipe';
+      if (state.layerVisible[layerName] === undefined) state.layerVisible[layerName] = meta.defaultVisible;
+
+      const layer = L.geoJSON(gj, {
+        renderer: canvasRenderer,
+        style: f => {
+          if (isPipe) return getPipeStyleForFeature(f);
+          const ed = state.edits[f.properties._uid];
+          const col = ed && ed.status === 'verified' ? '#10b981' : (ed && ed.status === 'issue' ? '#ef4444' : meta.color);
+          return {
+            color: col,
+            weight: layerName === 'pressure_zone' ? 2 : 2.8,
+            fillOpacity: layerName === 'pressure_zone' ? 0.08 : 0.45
+          };
+        },
+        pointToLayer: (f, latlng) => {
+          const ed = state.edits[f.properties._uid];
+          const fill = ed && ed.status === 'verified' ? '#10b981' : (ed && ed.status === 'issue' ? '#ef4444' : meta.color);
+          return L.circleMarker(latlng, {
+            renderer: canvasRenderer,
+            radius: layerName === 'Junction' ? 4.5 : 7.5,
+            color: '#fff', weight: 2, fillColor: fill, fillOpacity: 0.92
+          });
+        },
+        onEachFeature: (f, lyr) => {
+          lyr.on('click', ev => {
+            L.DomEvent.stopPropagation(ev);
+            openFeatureEditor(f, layerName);
+          });
+        }
+      });
+
+      state.leafletLayers[layerName] = layer;
+      if (state.layerVisible[layerName]) layer.addTo(map);
+    }
+
+    function getPipeStyleForFeature(f) {
+      const mode = document.getElementById('pipe-color-mode').value;
+      const props = getFeatureMergedProps(f.properties._uid, f.properties);
+      if (mode === 'inc_total') {
+        const st = getPipeRiskStyle(f.properties._inc_total || 0);
+        return { color: st.color, weight: st.weight, opacity: 0.92 };
+      }
+      if (mode === 'inc_main') {
+        const st = getPipeRiskStyle(f.properties._inc_main || 0);
+        return { color: st.color, weight: st.weight, opacity: 0.92 };
+      }
+      if (mode === 'type') {
+        const isTrans = String(props.type || '').includes('انتقال');
+        return { color: isTrans ? '#dc2626' : '#0284c7', weight: isTrans ? 4.5 : 2.8, opacity: 0.9 };
+      }
+      return { color: getMaterialColor(props.material), weight: 3.2, opacity: 0.9 };
+    }
+
+    function refreshPipeStyles() {
+      const lyr = state.leafletLayers['Pipe'];
+      if (lyr) lyr.setStyle(f => getPipeStyleForFeature(f));
+    }
+
+    function renderNewPointsLayer() {
+      if (state.leafletLayers['new_field_points']) map.removeLayer(state.leafletLayers['new_field_points']);
+      const grp = L.layerGroup();
+      state.newPoints.forEach(f => {
+        const [lon, lat] = f.geometry.coordinates;
+        L.circleMarker([lat, lon], { radius: 9, color: '#fff', weight: 2.5, fillColor: '#ec4899', fillOpacity: 0.95 })
+          .on('click', ev => { L.DomEvent.stopPropagation(ev); openFeatureEditor(f, 'new_field_points'); })
+          .addTo(grp);
+      });
+      grp.addTo(map);
+      state.leafletLayers['new_field_points'] = grp;
+    }
+
+    function renderIncidents() {
+      if (state.incidentCluster) map.removeLayer(state.incidentCluster);
+      const yFilter = document.getElementById('filter-inc-year').value;
+      const tFilter = document.getElementById('filter-inc-type').value;
+
+      const cluster = L.markerClusterGroup({ chunkedLoading: true, maxClusterRadius: 42 });
+      state.incidents.forEach(inc => {
+        if (yFilter !== 'ALL' && inc.year !== yFilter) return;
+        const isMain = String(inc.network_type).includes('شبکه') || String(inc.network_type).includes('انتقال');
+        if (tFilter === 'MAIN' && !isMain) return;
+        if (tFilter === 'BRANCH' && isMain) return;
+
+        const ed = state.edits[inc.uid];
+        const col = ed ? '#10b981' : (isMain ? '#dc2626' : '#f59e0b');
+        const m = L.circleMarker([inc.lat, inc.lon], {
+          radius: 6, color: '#fff', weight: 1.5, fillColor: col, fillOpacity: 0.92
+        });
+        m.on('click', ev => {
+          L.DomEvent.stopPropagation(ev);
+          openIncidentEditor(inc);
+        });
+        cluster.addLayer(m);
+      });
+
+      state.incidentCluster = cluster;
+      if (state.incidentsVisible) cluster.addTo(map);
+    }
+
+    // =========================================================================
+    // 8. Feature & Incident Inspection + Photo Camera Drawer
+    // =========================================================================
+    function escAttr(s) {
+      return String(s ?? '').replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+    }
+
+    function openFeatureEditor(feature, layerName) {
+      const uid = feature.properties._uid;
+      state.currentFeature = { kind: 'gis', uid, layerName, feature };
+      const meta = LAYER_META[layerName] || { title: layerName };
+      const merged = getFeatureMergedProps(uid, feature.properties);
+      const ed = state.edits[uid] || { status: 'unverified', fieldNotes: '' };
+
+      document.getElementById('edit-title').textContent = `${meta.title} (${uid})`;
+      document.getElementById('edit-subtitle').textContent = `لایه GIS: ${layerName}`;
+
+      let html = '';
+      if (layerName === 'Pipe') {
+        const tot = feature.properties._inc_total || 0;
+        const mainC = feature.properties._inc_main || 0;
+        const st = getPipeRiskStyle(tot);
+        html += `
+          <div class="card" style="border-right:5px solid ${st.color};">
+            <div style="display:flex; justify-content:space-between; align-items:center;">
+              <b>تحلیل اتفاقات این لوله</b>
+              <span class="risk-badge" style="background:${st.color}">${st.label}</span>
+            </div>
+            <div style="font-size:12.5px; margin-top:6px;">
+              • کل اتفاقات ثبت‌شده (شعاع ۳۵ متر): <b>${tot} مورد</b><br/>
+              • اتفاقات شبکه اصلی / خط انتقال: <b>${mainC} مورد</b>
+            </div>
+          </div>`;
+      }
+
+      const fieldKeys = Object.keys(feature.properties).filter(k => !k.startsWith('_'));
+      html += buildCommonEditorHTML(uid, merged, ed, fieldKeys);
+      document.getElementById('edit-body').innerHTML = html;
+      document.getElementById('panel-edit').classList.add('open');
+      renderPhotoGrid(uid);
+    }
+
+    function openIncidentEditor(inc) {
+      const uid = inc.uid;
+      state.currentFeature = { kind: 'incident', uid, inc };
+      const merged = getFeatureMergedProps(uid, inc);
+      const ed = state.edits[uid] || { status: 'unverified', fieldNotes: '' };
+
+      document.getElementById('edit-title').textContent = `اتفاق شماره ${merged.code || uid}`;
+      document.getElementById('edit-subtitle').textContent = `سال ${inc.year} | مختصات: ${inc.lat}, ${inc.lon}` + (inc.pipe_uid ? ` | لوله مرتبط: ${inc.pipe_uid}` : '');
+
+      const keys = ['date', 'address', 'subject', 'network_type', 'part', 'material', 'diameter', 'cause', 'action', 'pressure', 'surface', 'notes'];
+      document.getElementById('edit-body').innerHTML = buildCommonEditorHTML(uid, merged, ed, keys);
+      document.getElementById('panel-edit').classList.add('open');
+      renderPhotoGrid(uid);
+    }
+
+    function buildCommonEditorHTML(uid, props, ed, fieldKeys) {
+      const st = ed.status || 'unverified';
+      const shownKeys = fieldKeys.slice(0, 26);
+      const fieldsHtml = shownKeys.map(k => {
+        const val = props[k] ?? '';
+        const isMissing = String(val).trim() === '';
+        const lbl = FIELD_LABELS[k] || k;
+        return `
+          <div class="field-group">
+            <label class="field-label">
+              <span>${escAttr(lbl)} <small style="color:#94a3b8; font-weight:400;">(${escAttr(k)})</small></span>
+              ${isMissing ? '<span class="badge-missing">ناقص</span>' : ''}
+            </label>
+            <input class="input ${isMissing ? 'missing' : ''}" data-field="${escAttr(k)}" value="${escAttr(val)}" />
+          </div>`;
+      }).join('');
+
+      return `
+        <div class="card">
+          <div class="card-title">وضعیت صحت‌سنجی میدانی</div>
+          <div class="status-grid" id="status-selector">
+            <button type="button" class="status-opt ${st==='verified'?'active':''}" data-st="verified" onclick="selectStatus('verified')">✅ تایید شده</button>
+            <button type="button" class="status-opt ${st==='edited'?'active':''}" data-st="edited" onclick="selectStatus('edited')">✏️ اصلاح / تکمیل شد</button>
+            <button type="button" class="status-opt ${st==='issue'?'active':''}" data-st="issue" onclick="selectStatus('issue')">⚠️ دارای مغایرت</button>
+            <button type="button" class="status-opt ${st==='unverified'?'active':''}" data-st="unverified" onclick="selectStatus('unverified')">⏳ بررسی نشده</button>
+          </div>
+          <div class="field-group">
+            <label class="field-label">توضیحات بازدید میدانی</label>
+            <textarea id="field-notes" class="input" rows="2" placeholder="مشاهدات میدانی، وضعیت دسترسی حوضچه، نشتی و...">${escAttr(ed.fieldNotes || '')}</textarea>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">📷 تصاویر میدانی این نقطه</div>
+          <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
+            <input type="file" id="cam-input" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoUpload(this.files)" />
+            <input type="file" id="gal-input" accept="image/*" multiple style="display:none" onchange="handlePhotoUpload(this.files)" />
+            <button type="button" class="btn btn-primary" style="justify-content:center;" onclick="document.getElementById('cam-input').click()">📸 گرفتن عکس</button>
+            <button type="button" class="btn btn-outline" style="justify-content:center;" onclick="document.getElementById('gal-input').click()">🖼️ از گالری</button>
+          </div>
+          <div class="photo-grid" id="photo-grid"></div>
+        </div>
+
+        <div class="card">
+          <div class="card-title">جدول اطلاعات توصیفی (قابل ویرایش)</div>
+          ${fieldsHtml}
+        </div>
+
+        <button class="btn btn-success" style="width:100%; padding:13px; font-size:15px; justify-content:center; margin-bottom:20px;" onclick="saveCurrentEdit()">
+          💾 ذخیره اطلاعات و رفتن به نقطه بعدی
+        </button>`;
+    }
+
+    function selectStatus(st) {
+      document.querySelectorAll('#status-selector .status-opt').forEach(b => b.classList.toggle('active', b.dataset.st === st));
+    }
+
+    async function saveCurrentEdit() {
+      const cf = state.currentFeature;
+      if (!cf) return;
+      const props = {};
+      document.querySelectorAll('#edit-body [data-field]').forEach(inp => {
+        props[inp.dataset.field] = inp.value;
+      });
+      const activeStBtn = document.querySelector('#status-selector .status-opt.active');
+      let status = activeStBtn ? activeStBtn.dataset.st : 'edited';
+      if (status === 'unverified') status = 'edited';
+
+      const record = {
+        uid: cf.uid,
+        kind: cf.kind,
+        layerName: cf.layerName || 'Incident',
+        status,
+        props,
+        fieldNotes: document.getElementById('field-notes').value,
+        inspector: document.getElementById('inspector-name').value || '',
+        updatedAt: new Date().toLocaleString('fa-IR')
+      };
+      state.edits[cf.uid] = record;
+      await dbPut('edits', record);
+
+      if (cf.kind === 'gis' && cf.layerName !== 'new_field_points') renderGISLayer(cf.layerName);
+      if (cf.kind === 'incident') renderIncidents();
+      updateStats();
+      closeEditDrawer();
+      showToast('اطلاعات در حافظه آیپد ذخیره شد ✓');
+    }
+
+    function closeEditDrawer() {
+      document.getElementById('panel-edit').classList.remove('open');
+      state.currentFeature = null;
+    }
+
+    // =========================================================================
+    // 9. Camera Image Compression & IndexedDB Photo Management
+    // =========================================================================
+    function compressImage(file, maxW = 1200, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = e => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = Math.min(1, maxW / img.width);
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.round(img.width * scale);
+            canvas.height = Math.round(img.height * scale);
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = e.target.result;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoUpload(files) {
+      if (!files || !files.length || !state.currentFeature) return;
+      const uid = state.currentFeature.uid;
+      state.photos[uid] = state.photos[uid] || [];
+      showToast('در حال فشرده‌سازی و ذخیره عکس...');
+      for (const file of files) {
+        const dataUrl = await compressImage(file);
+        const photoObj = {
+          id: uid + '_PH_' + Date.now() + '_' + Math.random().toString(36).slice(2, 6),
+          uid, dataUrl, ts: new Date().toLocaleString('fa-IR')
+        };
+        state.photos[uid].push(photoObj);
+        await dbPut('photos', photoObj);
+      }
+      renderPhotoGrid(uid);
+      updateStats();
+      showToast('عکس با موفقیت به این نقطه پیوست شد 📷');
+    }
+
+    function previewPhoto(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+
+    function renderPhotoGrid(uid) {
+      const grid = document.getElementById('photo-grid');
+      if (!grid) return;
+      const list = state.photos[uid] || [];
+      grid.innerHTML = list.map(p => `
+        <div class="photo-thumb">
+          <img src="${p.dataUrl}" onclick="previewPhoto(this.src)" />
+          <button class="photo-del" onclick="deletePhoto('${uid}','${p.id}')">×</button>
+        </div>`).join('');
+    }
+
+    async function deletePhoto(uid, id) {
+      state.photos[uid] = (state.photos[uid] || []).filter(p => p.id !== id);
+      await dbDelete('photos', id);
+      renderPhotoGrid(uid);
+      updateStats();
+    }
+
+    // =========================================================================
+    // 10. UI Helpers: Layers List, Pipe Ranking, Search
+    // =========================================================================
+    function updateLayersList() {
+      const box = document.getElementById('layers-list');
+      let html = '';
+      if (state.incidents.length) {
+        html += `
+          <label class="layer-item">
+            <span class="layer-left">
+              <input type="checkbox" ${state.incidentsVisible ? 'checked' : ''} onchange="toggleIncidentsLayer(this.checked)" />
+              <span class="dot" style="background:#dc2626"></span>
+              <span><b>نقاط اتفاقات بردسکن</b></span>
+            </span>
+            <span class="count-pill">${state.incidents.length}</span>
+          </label>`;
+      }
+      const order = Object.keys(LAYER_META);
+      const allKeys = [...new Set([...order.filter(k => state.gisLayers[k]), ...Object.keys(state.gisLayers)])];
+      allKeys.forEach(name => {
+        const meta = LAYER_META[name] || { title: name, color: '#0ea5e9' };
+        const cnt = state.gisLayers[name].features.length;
+        const chk = state.layerVisible[name] !== false ? 'checked' : '';
+        html += `
+          <label class="layer-item">
+            <span class="layer-left">
+              <input type="checkbox" ${chk} onchange="toggleMapLayer('${name}', this.checked)" />
+              <span class="dot" style="background:${meta.color}"></span>
+              <span>${meta.title}</span>
+            </span>
+            <span class="count-pill">${cnt}</span>
+          </label>`;
+      });
+      box.innerHTML = html;
+    }
+
+    function toggleMapLayer(name, visible) {
+      state.layerVisible[name] = visible;
+      const lyr = state.leafletLayers[name];
+      if (!lyr) return;
+      if (visible) lyr.addTo(map); else map.removeLayer(lyr);
+    }
+
+    function toggleIncidentsLayer(visible) {
+      state.incidentsVisible = visible;
+      if (!state.incidentCluster) return;
+      if (visible) state.incidentCluster.addTo(map); else map.removeLayer(state.incidentCluster);
+    }
+
+    function renderPipeRanking() {
+      const pipeLyr = state.gisLayers['Pipe'];
+      const box = document.getElementById('pipe-rank-list');
+      if (!pipeLyr) return;
+      const flt = document.getElementById('rank-filter').value;
+      const ord = document.getElementById('rank-order').value;
+      const filtered = pipeLyr.features.filter(f => {
+        const c = f.properties._inc_total || 0;
+        if (flt === 'ALL') return c > 0;
+        return getPipeRiskStyle(c).cls === flt;
+      });
+      filtered.sort((a, b) => ord === 'DESC'
+        ? (b.properties._inc_total || 0) - (a.properties._inc_total || 0)
+        : (a.properties._inc_total || 0) - (b.properties._inc_total || 0)
+      );
+
+      box.innerHTML = filtered.slice(0, 100).map(f => {
+        const c = f.properties._inc_total || 0;
+        const st = getPipeRiskStyle(c);
+        return `
+          <div class="rank-item" onclick="zoomToPipe('${f.properties._uid}')">
+            <div>
+              <div style="font-weight:800; font-size:13px;">${f.properties._uid} (${f.properties.material || 'نامشخص'} - Ø${f.properties.diameter || '?'})</div>
+              <div style="font-size:11px; color:var(--muted);">${f.properties.type || ''} | طول ${f.properties.length || '?'}m | شبکه اصلی: ${f.properties._inc_main || 0}</div>
+            </div>
+            <span class="risk-badge" style="background:${st.color}">${c} اتفاق</span>
+          </div>`;
+      }).join('') || '<div style="font-size:12px;color:var(--muted);">لوله‌ای در این دسته یافت نشد.</div>';
+    }
+
+    function zoomToPipe(uid) {
+      const lyr = state.leafletLayers['Pipe'];
+      if (!lyr) return;
+      if (!map.hasLayer(lyr)) { lyr.addTo(map); state.layerVisible['Pipe'] = true; }
+      lyr.eachLayer(l => {
+        if (l.feature.properties._uid === uid) {
+          map.fitBounds(l.getBounds(), { maxZoom: 18 });
+          openFeatureEditor(l.feature, 'Pipe');
+          if (window.innerWidth < 900) document.getElementById('panel-right').classList.remove('open');
+        }
+      });
+    }
+
+    function runSearch(q) {
+      const resBox = document.getElementById('search-results');
+      q = q.trim().toLowerCase();
+      if (q.length < 2) { resBox.innerHTML = ''; return; }
+      const hits = state.incidents.filter(i => (i.address + ' ' + i.code + ' ' + i.subject).toLowerCase().includes(q)).slice(0, 12);
+      resBox.innerHTML = hits.map(h => `
+        <div class="rank-item" style="padding:7px;" onclick="focusIncident('${h.uid}')">
+          <div style="font-size:11.5px;"><b>${escAttr(h.code)}</b> (${escAttr(h.year)}) — ${escAttr(h.address.slice(0, 44))}</div>
+        </div>`).join('');
+    }
+
+    function focusIncident(uid) {
+      const inc = state.incidents.find(x => x.uid === uid);
+      if (!inc) return;
+      map.setView([inc.lat, inc.lon], 18);
+      openIncidentEditor(inc);
+      if (window.innerWidth < 900) document.getElementById('panel-right').classList.remove('open');
+    }
+
+    // =========================================================================
+    // 11. Exports: Excel (.xlsx), Print-to-PDF with Photos, GeoJSON, Backup
+    // =========================================================================
+    function exportExcel() {
+      const wb = XLSX.utils.book_new();
+
+      const editRows = Object.values(state.edits).map(e => ({
+        'شناسه': e.uid, 'لایه': e.layerName, 'وضعیت صحت‌سنجی': e.status,
+        'تعداد عکس': (state.photos[e.uid] || []).length,
+        'توضیحات میدانی': e.fieldNotes, 'کارشناس': e.inspector, 'زمان ثبت': e.updatedAt,
+        ...e.props
+      }));
+      XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(editRows.length ? editRows : [{ 'پیام': 'هنوز موردی ویرایش نشده است' }]), 'بازدیدهای_میدانی');
+
+      if (state.gisLayers['Pipe']) {
+        const pipeRows = state.gisLayers['Pipe'].features
+          .map(f => ({
+            'شناسه لوله': f.properties._uid, 'نوع خط': f.properties.type || '',
+            'جنس': f.properties.material || '', 'قطر (mm)': f.properties.diameter || '',
+            'طول (m)': f.properties.length || '',
+            'کل اتفاقات': f.properties._inc_total || 0,
+            'اتفاقات شبکه اصلی': f.properties._inc_main || 0,
+            'کلاس خطر': getPipeRiskStyle(f.properties._inc_total || 0).label
+          }))
+          .sort((a, b) => b['کل اتفاقات'] - a['کل اتفاقات']);
+        XLSX.utils.book_append_sheet(wb, XLSX.utils.json_to_sheet(pipeRows), 'رتبه_بندی_لوله_ها');
+      }
+
+      XLSX.writeFile(wb, `Bardaskan_NRW_Report_${new Date().toISOString().slice(0, 10)}.xlsx`);
+      showToast('فایل اکسل کامل دانلود شد 📊');
+    }
+
+    function exportPDFReport() {
+      const edits = Object.values(state.edits);
+      const container = document.getElementById('print-report');
+      let html = `
+        <h2 style="color:#0b3d6e; border-bottom:2px solid #0b3d6e; padding-bottom:6px;">
+          گزارش بازدید میدانی طرح کاهش آب بدون درآمد (NRW) شهر بردسکن
+        </h2>
+        <p>تاریخ تهیه گزارش: ${new Date().toLocaleString('fa-IR')} | تعداد کل موارد بررسی‌شده: ${edits.length}</p>`;
+
+      if (!edits.length) {
+        html += '<p>هنوز هیچ نقطه‌ای در بازدید میدانی ویرایش یا تایید نشده است. خلاصه ۱۰ لوله پرحادثه بردسکن:</p>';
+        if (state.gisLayers['Pipe']) {
+          const top10 = [...state.gisLayers['Pipe'].features].sort((a,b) => (b.properties._inc_total||0)-(a.properties._inc_total||0)).slice(0, 15);
+          html += '<table><thead><tr><th>شناسه لوله</th><th>نوع</th><th>جنس</th><th>قطر</th><th>طول (m)</th><th>تعداد اتفاق</th><th>سطح خطر</th></tr></thead><tbody>' +
+            top10.map(f => `<tr><td>${f.properties._uid}</td><td>${f.properties.type||''}</td><td>${f.properties.material||''}</td><td>${f.properties.diameter||''}</td><td>${f.properties.length||''}</td><td>${f.properties._inc_total||0}</td><td>${getPipeRiskStyle(f.properties._inc_total||0).label}</td></tr>`).join('') +
+            '</tbody></table>';
+        }
+      } else {
+        edits.forEach((e, idx) => {
+          const phs = state.photos[e.uid] || [];
+          html += `
+            <div class="print-card">
+              <b>${idx + 1}. ${escAttr(e.uid)} (${escAttr(e.layerName)}) — وضعیت: ${escAttr(e.status)}</b>
+              <div style="font-size:11px; color:#475569;">کارشناس: ${escAttr(e.inspector || '-')} | زمان: ${escAttr(e.updatedAt)}</div>
+              <p style="margin:6px 0;"><b>توضیحات میدانی:</b> ${escAttr(e.fieldNotes || '—')}</p>
+              <div style="font-size:11px;">${Object.entries(e.props).filter(([k,v]) => v !== '').slice(0, 14).map(([k,v]) => `<b>${escAttr(FIELD_LABELS[k]||k)}:</b> ${escAttr(v)}`).join(' | ')}</div>
+              ${phs.length ? `<div class="print-photos">${phs.map(p => `<img src="${p.dataUrl}" />`).join('')}</div>` : ''}
+            </div>`;
+        });
+      }
+      container.innerHTML = html;
+      setTimeout(() => window.print(), 250);
+    }
+
+    function exportGeoJSON() {
+      const features = [];
+      Object.values(state.gisLayers).forEach(gj => {
+        gj.features.forEach(f => {
+          const ed = state.edits[f.properties._uid];
+          if (ed) {
+            features.push({
+              type: 'Feature', geometry: f.geometry,
+              properties: { ...f.properties, ...ed.props, field_status: ed.status, field_notes: ed.fieldNotes, updated_at: ed.updatedAt }
+            });
+          }
+        });
+      });
+      state.newPoints.forEach(f => features.push(f));
+      downloadFile(JSON.stringify({ type: 'FeatureCollection', features }, null, 2), 'Bardaskan_NRW_Verified.geojson', 'application/geo+json');
+      showToast('فایل GeoJSON دانلود شد 🗺️');
+    }
+
+    function exportFullBackup() {
+      const backup = { gisLayers: state.gisLayers, incidents: state.incidents, edits: state.edits, photos: state.photos, newPoints: state.newPoints };
+      downloadFile(JSON.stringify(backup), `Bardaskan_NRW_Backup_${new Date().toISOString().slice(0, 10)}.json`, 'application/json');
+      showToast('فایل پشتیبان کامل (شامل عکس‌ها) ذخیره شد 💾');
+    }
+
+    async function importFullBackup(file) {
+      if (!file) return;
+      try {
+        const data = JSON.parse(await file.text());
+        state.gisLayers = data.gisLayers || state.gisLayers;
+        state.incidents = data.incidents || state.incidents;
+        state.edits = data.edits || {};
+        state.photos = data.photos || {};
+        state.newPoints = data.newPoints || [];
+        await dbPut('state', { key: 'gisLayers', value: state.gisLayers });
+        await dbPut('state', { key: 'incidents', value: state.incidents });
+        await dbPut('state', { key: 'newPoints', value: state.newPoints });
+        await dbClear('edits');
+        await dbClear('photos');
+        for (const e of Object.values(state.edits)) await dbPut('edits', e);
+        for (const arr of Object.values(state.photos)) for (const p of arr) await dbPut('photos', p);
+        initRenderAll();
+        showToast('پشتیبان با موفقیت بازیابی شد ✓');
+      } catch (err) {
+        showToast('فایل پشتیبان معتبر نیست');
+      }
+    }
+
+    async function resetToPreloaded() {
+      if (!confirm('آیا مطمئن هستید که می‌خواهید داده‌های نقشه به حالت اولیه برگردد؟ (ویرایش‌ها و عکس‌های شما حفظ می‌شوند)')) return;
+      if (window.PRELOADED_BARDASKAN_DATA) {
+        state.gisLayers = window.PRELOADED_BARDASKAN_DATA.gisLayers;
+        state.incidents = window.PRELOADED_BARDASKAN_DATA.incidents;
+        await dbPut('state', { key: 'gisLayers', value: state.gisLayers });
+        await dbPut('state', { key: 'incidents', value: state.incidents });
+        initRenderAll();
+        showToast('داده‌های اولیه بردسکن بازیابی شد ✓');
+      }
+    }
+
+    function downloadFile(content, filename, mime) {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    // =========================================================================
+    // 12. UI Controls, Stats & Startup Initialization
+    // =========================================================================
+    function toggleDrawer(id) {
+      document.getElementById(id).classList.toggle('open');
+    }
+
+    function switchTab(tabId, btn) {
+      document.querySelectorAll('.tab-pane').forEach(p => p.classList.remove('active'));
+      document.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      document.getElementById(tabId).classList.add('active');
+      if (btn) btn.classList.add('active');
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById('toast');
+      t.textContent = msg;
+      t.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => t.classList.remove('show'), 3200);
+    }
+
+    function updateStats() {
+      document.getElementById('st-verified').textContent = Object.keys(state.edits).length;
+      const totalPhotos = Object.values(state.photos).reduce((s, arr) => s + arr.length, 0);
+      document.getElementById('st-photos').textContent = totalPhotos;
+      document.getElementById('st-pipes').textContent = state.gisLayers['Pipe'] ? state.gisLayers['Pipe'].features.length : 0;
+      document.getElementById('st-incidents').textContent = state.incidents.length;
+    }
+
+    function initRenderAll() {
+      Object.keys(state.gisLayers).forEach(name => renderGISLayer(name));
+      renderNewPointsLayer();
+      renderIncidents();
+      updateLayersList();
+      renderPipeRanking();
+      updateStats();
+      if (state.leafletLayers['Pipe'] && state.leafletLayers['Pipe'].getBounds().isValid()) {
+        map.fitBounds(state.leafletLayers['Pipe'].getBounds());
+      }
+    }
+
+    async function bootstrap() {
+      const savedInspector = localStorage.getItem('nrw_inspector');
+      if (savedInspector) document.getElementById('inspector-name').value = savedInspector;
+
+      try {
+        await openDB();
+        const savedStates = await dbGetAll('state');
+        const stateMap = {};
+        savedStates.forEach(item => { stateMap[item.key] = item.value; });
+
+        const savedEdits = await dbGetAll('edits');
+        savedEdits.forEach(e => { state.edits[e.uid] = e; });
+
+        const savedPhotos = await dbGetAll('photos');
+        savedPhotos.forEach(p => {
+          state.photos[p.uid] = state.photos[p.uid] || [];
+          state.photos[p.uid].push(p);
+        });
+
+        state.newPoints = stateMap.newPoints || [];
+
+        if (stateMap.gisLayers && Object.keys(stateMap.gisLayers).length) {
+          state.gisLayers = stateMap.gisLayers;
+        } else if (window.PRELOADED_BARDASKAN_DATA) {
+          state.gisLayers = window.PRELOADED_BARDASKAN_DATA.gisLayers;
+        }
+
+        if (stateMap.incidents && stateMap.incidents.length) {
+          state.incidents = stateMap.incidents;
+        } else if (window.PRELOADED_BARDASKAN_DATA) {
+          state.incidents = window.PRELOADED_BARDASKAN_DATA.incidents;
+        }
+      } catch (err) {
+        if (window.PRELOADED_BARDASKAN_DATA) {
+          state.gisLayers = window.PRELOADED_BARDASKAN_DATA.gisLayers;
+          state.incidents = window.PRELOADED_BARDASKAN_DATA.incidents;
+        }
+      }
+
+      initRenderAll();
+      showToast('نقشه و داده‌های NRW شهر بردسکن آماده بازدید میدانی است ✓');
+    }
+
+    bootstrap();
+  </script>
+</body>
+</html>
