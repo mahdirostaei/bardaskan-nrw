@@ -1,7 +1,7 @@
 {
-  "name": "پایش میدانی NRW شهر بردسکن",
-  "short_name": "NRW بردسکن",
-  "description": "سامانه جامع صحت‌سنجی میدانی GIS و تحلیل اتفاقات شبکه آب بردسکن",
+  "name": "پایش میدانی NRW و GIS",
+  "short_name": "NRW GIS",
+  "description": "سامانه جامع صحت‌سنجی میدانی تاسیسات آب، عکاسی و تحلیل اتفاقات شبکه",
   "start_url": "./index.html",
   "display": "standalone",
   "background_color": "#0b3d6e",
