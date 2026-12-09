@@ -1,6 +1,6 @@
-const APP_CACHE = 'sayal-fanavar-app-v4';
-const LIB_CACHE = 'sayal-fanavar-libs-v4';
-const TILE_CACHE = 'sayal-fanavar-tiles-v4';
+const APP_CACHE = 'sayal-fanavar-tous-app-v5';
+const LIB_CACHE = 'sayal-fanavar-tous-libs-v5';
+const TILE_CACHE = 'sayal-fanavar-tous-tiles-v5';
 
 const CORE_ASSETS = [
   './',
@@ -28,7 +28,6 @@ self.addEventListener('fetch', e => {
   if (e.request.method !== 'GET') return;
   const url = e.request.url;
 
-  // 1. Map tiles: Cache-first (fast + works offline in field!)
   if (url.includes('tile.openstreetmap.org') || url.includes('arcgisonline.com') || url.includes('basemaps.cartocdn.com')) {
     e.respondWith(
       caches.open(TILE_CACHE).then(async cache => {
@@ -36,9 +35,7 @@ self.addEventListener('fetch', e => {
         if (cached) return cached;
         try {
           const res = await fetch(e.request);
-          if (res && (res.status === 200 || res.type === 'opaque')) {
-            cache.put(e.request, res.clone());
-          }
+          if (res && (res.status === 200 || res.type === 'opaque')) cache.put(e.request, res.clone());
           return res;
         } catch {
           return cached || new Response('', { status: 504 });
@@ -48,7 +45,6 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // 2. External CDN Libraries (Leaflet, MarkerCluster, Font): Cache-first once fetched
   if (url.includes('cdn.jsdelivr.net') || url.includes('cdnjs.cloudflare.com') || url.includes('unpkg.com')) {
     e.respondWith(
       caches.open(LIB_CACHE).then(async cache => {
@@ -56,9 +52,7 @@ self.addEventListener('fetch', e => {
         if (cached) return cached;
         try {
           const res = await fetch(e.request);
-          if (res && (res.status === 200 || res.type === 'opaque')) {
-            cache.put(e.request, res.clone());
-          }
+          if (res && (res.status === 200 || res.type === 'opaque')) cache.put(e.request, res.clone());
           return res;
         } catch {
           return cached || new Response('', { status: 504 });
@@ -68,7 +62,6 @@ self.addEventListener('fetch', e => {
     return;
   }
 
-  // 3. App Shell (same origin): Network-first with immediate offline cache fallback
   if (url.startsWith(self.location.origin)) {
     e.respondWith(
       fetch(e.request).then(res => {
