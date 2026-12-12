@@ -691,6 +691,43 @@
       fill: #bae6fd !important;
       filter: drop-shadow(0 1px 3px rgba(2,132,199,0.32));
     }
+
+    /* ==================== 6. SUBSCRIBER BI & GREEN SPACE MODULE (v8) ==================== */
+    .proj-actions { display: grid; grid-template-columns: repeat(5, 1fr); gap: 5px; margin-top: 2px; }
+    @media (max-width: 480px) { .proj-actions { grid-template-columns: repeat(3, 1fr); } }
+
+    .charts-grid {
+      display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin-bottom: 14px;
+    }
+    @media (max-width: 780px) { .charts-grid { grid-template-columns: 1fr; } }
+    .chart-box {
+      background: linear-gradient(155deg, rgba(255,255,255,0.9), rgba(246,251,255,0.82));
+      border: 1.4px solid rgba(255,255,255,0.88);
+      border-radius: 16px; padding: 13px;
+      box-shadow: 0 6px 20px rgba(4,43,87,0.07), inset 0 1px 1px rgba(255,255,255,0.95);
+    }
+    .chart-title {
+      font-size: 12.5px; font-weight: 900; color: var(--primary);
+      margin-bottom: 8px; display: flex; align-items: center; justify-content: space-between; gap: 6px;
+    }
+    .chart-svg { width: 100%; height: auto; display: block; }
+
+    .veg-panel {
+      display: none; position: fixed; top: calc(68px + var(--safe-top)); left: 50%;
+      transform: translateX(-50%); z-index: 910; width: 390px; max-width: 94vw;
+      max-height: 76vh; overflow-y: auto;
+      background: linear-gradient(155deg, rgba(255,255,255,0.9), rgba(236,253,245,0.85));
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border-radius: 18px; padding: 14px 15px; border: 1.5px solid rgba(16,185,129,0.55);
+      box-shadow: 0 14px 36px rgba(4,43,87,0.22), inset 0 1.5px 1px rgba(255,255,255,0.95);
+      font-size: 12px;
+    }
+    .veg-panel.open { display: block; }
+    .risk-pill-high { background: #fee2e2; color: #b91c1c; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .risk-pill-med  { background: #fef3c7; color: #b45309; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .risk-pill-veg  { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+    .risk-pill-ok   { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
   </style>
 </head>
 <body>
@@ -1040,6 +1077,93 @@
     </div>
   </section>
 
+
+  <!-- ======================== 5B. 5-YEAR SUBSCRIBER INTELLIGENCE & NRW REDUCTION SCREEN (OFFLINE) ======================== -->
+  <section id="subs-screen" class="full-screen-view">
+    <header class="topbar topbar-static">
+      <div class="brand">
+        <div class="brand-icon"><img src="logo.png" alt="سیال فناور طوس" /></div>
+        <div style="min-width:0;">
+          <div id="subs-proj-title" style="white-space:nowrap; overflow:hidden; text-overflow:ellipsis;">تحلیل هوشمند ۵ ساله مشترکین و کاهش NRW</div>
+          <div style="font-size:10px; color:#bae6fd;">مهندسین مشاور سیال فناور طوس — موتور تحلیل کاملاً آفلاین</div>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button class="btn btn-glass" onclick="openNRWScreen(currentProjectId)">📊 شاخص‌های NRW</button>
+        <button class="btn btn-glass" onclick="enterWorkspaceFromSubs()">🗺️ نقشه</button>
+        <button class="btn btn-glass" onclick="closeSubsScreen()">🏠 خانه</button>
+      </div>
+    </header>
+
+    <div class="fs-body">
+      <div class="fs-wrap">
+        <!-- Upload & Actions Header Card -->
+        <div class="panel-card" style="margin-bottom:14px;">
+          <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:10px;">
+            <div style="flex:1; min-width:230px;">
+              <div style="font-size:15.5px; font-weight:900; color:var(--primary);">سامانه تحلیل ۵ ساله مشترکین، شکار هدررفت ظاهری و تغذیه خودکار شاخص‌ها</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:3px;" id="subs-data-summary">
+                اکسل‌های ۱ تا ۵ ساله مشترکین (با ستون‌های استاندارد آبفا) را انتخاب کنید تا همه محاسبات، نمودارها و لیست اولویت کاهش آب بدون درآمد به‌صورت آفلاین تولید شوند.
+              </div>
+            </div>
+            <div style="display:flex; flex-wrap:wrap; gap:6px;">
+              <input type="file" id="input-subs-excel" accept=".xls,.xlsx,.csv" multiple style="display:none" onchange="handleSubscriberExcelFiles(this)" />
+              <button class="btn btn-primary" onclick="document.getElementById('input-subs-excel').click()">📂 ورود اکسل ۵ ساله مشترکین</button>
+              <button class="btn btn-success" onclick="showHighRiskSubsOnMap()">🗺️ نمایش پرخطرها روی نقشه</button>
+              <button class="btn btn-accent" onclick="exportSubsWord()">📝 خروجی Word</button>
+              <button class="btn btn-outline" onclick="exportSubsExcel()">📊 اکسل</button>
+              <button class="btn btn-outline" onclick="exportSubsPDF()">📄 PDF</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Executive KPI Strip -->
+        <div class="kpi-grid" id="subs-kpi-grid"></div>
+
+        <!-- 4 Offline Native SVG Charts -->
+        <div class="charts-grid" id="subs-charts-grid">
+          <div class="chart-box"><div class="chart-title"><span>📈 روند سالانه مصرف و تعداد مشترکین</span><span class="count-pill" id="ch-yr-badge">—</span></div><div id="chart-yearly"></div></div>
+          <div class="chart-box"><div class="chart-title"><span>🎯 منحنی پارتو ۸۰/۲۰ (مشتریان کلیدی پرمصرف)</span><span class="count-pill" id="ch-pareto-badge">—</span></div><div id="chart-pareto"></div></div>
+          <div class="chart-box"><div class="chart-title"><span>🏢 سهم مصرف کل به تفکیک کاربری</span><span class="count-pill" id="ch-usage-badge">—</span></div><div id="chart-usage"></div></div>
+          <div class="chart-box"><div class="chart-title"><span>⏱️ عمر کنتورها و وضعیت سلامت کنتور</span><span class="count-pill" id="ch-age-badge">—</span></div><div id="chart-meter-age"></div></div>
+        </div>
+
+        <!-- Individual Subscriber 5-Year Profile Viewer -->
+        <div class="panel-card" id="sub-profile-card" style="display:none; margin-bottom:14px; border:1.5px solid #0ea5e9;">
+          <div class="card-title">
+            <span id="sub-prof-title">پروفیل اختصاصی مشترک</span>
+            <div style="display:flex; gap:6px;">
+              <button class="btn btn-primary" style="padding:4px 10px; font-size:11px;" id="sub-prof-map-btn">📍 نمایش روی نقشه</button>
+              <button class="btn btn-outline" style="padding:4px 9px; font-size:11px;" onclick="document.getElementById('sub-profile-card').style.display='none'">بستن ✕</button>
+            </div>
+          </div>
+          <div style="display:grid; grid-template-columns:1.1fr 1.2fr; gap:12px; align-items:start;" id="sub-prof-grid">
+            <div id="sub-prof-meta" style="font-size:12px; line-height:1.85;"></div>
+            <div id="sub-prof-chart"></div>
+          </div>
+        </div>
+
+        <!-- Actionable NRW Inspection Priority Table -->
+        <div class="phase-card">
+          <div class="card-title" style="flex-wrap:wrap;">
+            <span>🔍 لیست هدفمند بازرسی و کاهش آب بدون درآمد (کلیک روی هر ردیف = نمودار اختصاصی مشترک)</span>
+            <input id="subs-search-inp" class="input" style="width:230px; padding:6px 9px; font-size:12px;" placeholder="جستجو: شماره اشتراک، نام، آدرس، بدنه..." oninput="renderSubsTable()" />
+          </div>
+          <div class="chip-row" id="subs-filter-chips">
+            <button class="chip active" onclick="setSubsFilter('ALL_RISK', this)">🔥 همه اولویت‌های بازرسی</button>
+            <button class="chip" onclick="setSubsFilter('BROKEN_ZERO', this)">🔧 خراب / صفرمصرف مشکوک</button>
+            <button class="chip" onclick="setSubsFilter('DROP', this)">📉 افت ناگهانی / فرسودگی ۵ ساله</button>
+            <button class="chip" onclick="setSubsFilter('PARETO_OLD', this)">👑 پارتو پرمصرف + کنتور فرسوده</button>
+            <button class="chip" onclick="setSubsFilter('USAGE_SPIKE', this)">🏡 مصرف غیرمتعارف / تغییر کاربری</button>
+            <button class="chip" onclick="setSubsFilter('GREEN_MISMATCH', this)">🌿 مغایرت فضای سبز با قبض آب</button>
+            <button class="chip" onclick="setSubsFilter('ALL', this)">📋 کل مشترکین</button>
+          </div>
+          <div class="data-table-wrap" id="subs-table-wrap" style="max-height:58vh; overflow:auto;"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ======================== 5. UNIVERSAL EDITABLE EXCEL SHEETS VIEWER ======================== -->
   <section id="sheets-screen" class="full-screen-view">
     <header class="topbar topbar-static">
@@ -1081,6 +1205,7 @@
       <button class="btn btn-glass" onclick="goHome()">🏠 خانه</button>
       <button class="btn btn-glass" onclick="openScopeScreen(currentProjectId)">📋 شرح خدمات</button>
       <button class="btn btn-glass" onclick="openNRWScreen(currentProjectId)">📊 شاخص‌ها</button>
+      <button class="btn btn-glass" onclick="openSubsScreen(currentProjectId)">👥 مشترکین</button>
       <button class="btn btn-glass" onclick="openSheetsScreen()">📑 شیت‌ها</button>
       <button class="btn btn-glass" id="btn-quick-inc" onclick="quickToggleIncidents()">👁️ اتفاقات</button>
       <button class="btn btn-glass" onclick="toggleDrawer('panel-right')">☰ منو</button>
@@ -1118,10 +1243,56 @@
     </div>
   </div>
 
+  <!-- Offline Green Space & Pipeline Leak Vegetation Panel (VARI / ExG / SAVI / NDMI) -->
+  <div class="veg-panel" id="veg-panel">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <b style="color:#065f46; font-size:13.5px;">🌿 شاخص فضای سبز و پایش نشتی (آفلاین)</b>
+      <button class="btn btn-outline" style="padding:2px 8px; font-size:11px;" onclick="toggleVegPanel(false)">بستن ✕</button>
+    </div>
+    <div style="font-size:11px; color:#334155; line-height:1.6; margin-bottom:8px;">
+      تشخیص فضای سبز داخل منازل و نشتی خطوط انتقال با <b>VARI / ExG</b> روی کاشی‌های کش‌شده نقشه هوایی (دقت زیر ۱ متر) و امکان ورود لایه <b>SAVI / NDMI سنتینل-۲</b> به‌صورت آفلاین.
+    </div>
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+      <div>
+        <span class="mini-lbl">شاخص محاسبه روی تصویر</span>
+        <select id="veg-index-mode" class="mini-inp" onchange="if(vegState.overlay) runLiveGreenIndex()">
+          <option value="VARI" selected>VARI (بهینه اقلیم خشک و حیاط)</option>
+          <option value="ExG">ExG (تفکیک درخت و چمن خانگی)</option>
+          <option value="BOTH">ترکیبی (VARI + ExG دقیق)</option>
+        </select>
+      </div>
+      <div>
+        <span class="mini-lbl">آستانه حساسیت (<span id="veg-thresh-lbl">0.08</span>)</span>
+        <input id="veg-thresh" type="range" min="0.02" max="0.28" step="0.01" value="0.08" style="width:100%; accent-color:#10b981; margin-top:4px;" oninput="document.getElementById('veg-thresh-lbl').textContent=this.value" onchange="if(vegState.overlay) runLiveGreenIndex()" />
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
+      <button class="btn btn-success" style="justify-content:center;" onclick="runLiveGreenIndex()">🌿 محاسبه فضای سبز این نما</button>
+      <button class="btn btn-outline" style="justify-content:center;" onclick="clearVegOverlay()">🧹 پاک‌سازی لایه سبز</button>
+    </div>
+
+    <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px;">
+      <button class="btn btn-primary" style="justify-content:center;" onclick="scanTransmissionLineLeaks()">💧 پایش نشتی کنار خطوط انتقال / لوله (بافر ۳۵m)</button>
+      <button class="btn btn-accent" style="justify-content:center;" onclick="scanHouseGreenVsSubscribers()">🏡 تشخیص فضای سبز منازل × مغایرت قبض آب</button>
+    </div>
+
+    <div style="border-top:1px dashed #94a3b8; padding-top:8px; margin-top:6px;">
+      <span class="mini-lbl">ورود لایه آفلاین Sentinel-2 (SAVI / NDMI GeoJSON / CSV یا تصویر ماهواره‌ای):</span>
+      <input type="file" id="input-veg-file" accept=".geojson,.json,.csv,.png,.jpg,.jpeg" style="display:none" onchange="handleOfflineVegImport(this)" />
+      <button class="btn btn-outline" style="width:100%; justify-content:center; margin-top:4px;" onclick="document.getElementById('input-veg-file').click()">🛰️ ورود فایل آفلاین SAVI / NDMI یا تصویر هوایی</button>
+    </div>
+
+    <div id="veg-status-box" class="calc-result" style="display:none; margin-top:8px; font-size:11.5px;"></div>
+  </div>
+
   <!-- Floating Map Buttons -->
   <div class="map-fab-group">
     <button class="fab" id="btn-gps" title="موقعیت مکانی فعلی من" onclick="locateMe()">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4"/></svg>
+    </button>
+    <button class="fab" id="btn-veg" title="شاخص فضای سبز و پایش نشتی (VARI/ExG/SAVI)" onclick="toggleVegPanel()">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10z"/><path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/></svg>
     </button>
     <button class="fab" id="btn-elev" title="اختلاف ارتفاع دو نقطه" onclick="toggleElevationMode()">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 20l6-12 4 7 3-5 5 10H3z"/></svg>
@@ -1213,7 +1384,8 @@
           <div class="card-title">ویرایش شیت‌ها و ذخیره آفلاین نقشه</div>
           <div style="display:flex; flex-direction:column; gap:7px;">
             <button class="btn btn-accent" style="justify-content:center;" onclick="openSheetsScreen()">📑 مشاهده و ویرایش تمام شیت‌های اکسل</button>
-            <button class="btn btn-outline" style="justify-content:center;" onclick="cacheCurrentViewportTiles()">⬇️ ذخیره آفلاین نقشه این محدوده در حافظه آیپد</button>
+            <button class="btn btn-outline" style="justify-content:center;" onclick="cacheCurrentViewportTiles()">⬇️ ذخیره آفلاین نقشه این محدوده (برای فضای سبز و میدان)</button>
+            <div id="offline-cache-badge" style="font-size:11px; color:#047857; text-align:center; padding:4px 6px; background:#ecfdf5; border-radius:8px;">وضعیت آفلاین: تمام محاسبات، نمودارها و اکسل‌ها ۱۰۰٪ آفلاین هستند ✓</div>
             <button class="btn btn-outline" style="justify-content:center;" onclick="requestCompassPermission()">🧭 فعال‌سازی قطب‌نمای واقعی آیپد</button>
           </div>
         </div>
@@ -2225,6 +2397,10 @@
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>
                 <span>شاخص NRW</span>
               </button>
+              <button class="proj-act-btn" onclick="openSubsScreen('${escAttr(p.id)}')">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/></svg>
+                <span>مشترکین ۵ساله</span>
+              </button>
               <button class="proj-act-btn" onclick="openScopeScreen('${escAttr(p.id)}', true)">
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/></svg>
                 <span>گزارش AI</span>
@@ -2391,7 +2567,7 @@
       }
       const p = getProjectById(currentProjectId);
       document.getElementById('top-project-label').textContent = p.name;
-      ['home-screen','scope-screen','nrw-screen','sheets-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
+      ['home-screen','scope-screen','nrw-screen','sheets-screen','subs-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
       if (map) {
         setTimeout(() => {
           map.invalidateSize();
@@ -2407,7 +2583,7 @@
     }
 
     function openElevationFromHome() {
-      ['home-screen','scope-screen','nrw-screen','sheets-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
+      ['home-screen','scope-screen','nrw-screen','sheets-screen','subs-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
       document.getElementById('panel-right').classList.remove('open');
       if (map) setTimeout(() => map.invalidateSize(), 120);
       toggleElevationMode(true);
@@ -2415,7 +2591,7 @@
 
     function goHome() {
       closeEditDrawer(); toggleElevationMode(false);
-      ['scope-screen','nrw-screen','sheets-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
+      ['scope-screen','nrw-screen','sheets-screen','subs-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
       renderHomeDashboard();
       document.getElementById('home-screen').classList.add('open');
     }
@@ -2428,7 +2604,7 @@
         currentProjectId = projId; localStorage.setItem(ACTIVE_PROJ_KEY, projId);
         await loadActiveProjectData();
       }
-      ['home-screen','nrw-screen','sheets-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
+      ['home-screen','nrw-screen','sheets-screen','subs-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
       document.getElementById('scope-screen').classList.add('open');
       renderScopeScreen();
       if (autoAI) generateAIProgressReport();
@@ -3063,7 +3239,7 @@
         currentProjectId = projId; localStorage.setItem(ACTIVE_PROJ_KEY, projId);
         await loadActiveProjectData();
       }
-      ['home-screen','scope-screen','sheets-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
+      ['home-screen','scope-screen','sheets-screen','subs-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
       document.getElementById('nrw-screen').classList.add('open');
       const p = getProjectById(currentProjectId);
       document.getElementById('nrw-proj-title').textContent = `شاخص‌های NRW — ${p.name}`;
@@ -3075,7 +3251,7 @@
     function closeNRWScreen() { document.getElementById('nrw-screen').classList.remove('open'); renderHomeDashboard(); document.getElementById('home-screen').classList.add('open'); }
     function enterWorkspaceFromNRW() { openProjectWorkspace(currentProjectId); }
 
-    function autoFillNRWFromMap() {
+    function autoFillNRWFromMap(silent) {
       let updated = [];
       // 1. Total Pipe Length (km)
       const pipeGJ = state.gisLayers['Pipe'];
@@ -3094,29 +3270,69 @@
         document.getElementById('ni-lm').value = (lenM / 1000).toFixed(2);
         updated.push(`طول شبکه: ${(lenM/1000).toFixed(2)} km`);
       }
-      // 2. Valves & Fire Hydrants
+
+      // 2. Valves (PH8) & Fire Hydrants (PH9)
       const vGJ = state.gisLayers['water_valve'];
       if (vGJ && vGJ.features.length) {
         document.getElementById('ni-valves').value = vGJ.features.length;
-        const hyd = vGJ.features.filter(f => JSON.stringify(f.properties).match(/آتش|هیدرانت|hydrant|fire/i)).length;
-        if (hyd > 0) document.getElementById('ni-hydrants').value = hyd;
         updated.push(`شیرآلات: ${vGJ.features.length}`);
       }
-      // 3. District Flow Meters
+      const hydGJ = state.gisLayers['fire_hydrant'];
+      if (hydGJ && hydGJ.features.length) {
+        document.getElementById('ni-hydrants').value = hydGJ.features.length;
+        updated.push(`هیدرانت: ${hydGJ.features.length}`);
+      } else if (vGJ && vGJ.features.length) {
+        const hyd = vGJ.features.filter(f => JSON.stringify(f.properties).match(/آتش|هیدرانت|hydrant|fire/i)).length;
+        if (hyd > 0) document.getElementById('ni-hydrants').value = hyd;
+      }
+
+      // 3. District Flow Meters (PH10)
       const fmGJ = state.gisLayers['volumetric_flow_meter'];
       if (fmGJ && fmGJ.features.length) {
         document.getElementById('ni-dmeters').value = fmGJ.features.length;
         updated.push(`کنتور حجمی: ${fmGJ.features.length}`);
       }
+
       // 4. Annualized Incidents
       if (state.incidents.length) {
         const years = new Set(state.incidents.map(i => i.year).filter(Boolean)).size || 1;
         document.getElementById('ni-bursts').value = Math.round(state.incidents.length / years);
         updated.push(`حوادث سالانه: ${Math.round(state.incidents.length / years)}`);
       }
+
+      // 5. AUTOMATIC EXTRACTION FROM 5-YEAR SUBSCRIBER EXCELS (ردیف مشترکین)!
+      const subAnalytics = computeSubscribersAnalytics();
+      if (subAnalytics && subAnalytics.totalSubs > 0) {
+        document.getElementById('ni-nc').value = subAnalytics.totalSubs;
+        document.getElementById('ni-cma-dom').value = subAnalytics.totalDomUnits || subAnalytics.domSubs;
+        document.getElementById('ni-cma-non').value = (subAnalytics.totalComUnits + subAnalytics.totalPubUnits) || subAnalytics.nonDomSubs;
+        if (subAnalytics.annualBilledM3 > 0) {
+          document.getElementById('ni-billed').value = Math.round(subAnalytics.annualBilledM3);
+        }
+        if (subAnalytics.estMeterErrorM3 > 0) {
+          document.getElementById('ni-merr').value = Math.round(subAnalytics.estMeterErrorM3);
+        }
+        if (subAnalytics.estUnauthM3 > 0) {
+          document.getElementById('ni-unauth').value = Math.round(subAnalytics.estUnauthM3);
+        }
+        // Estimate private pipe length Lp (approx 2m avg per connection if not set)
+        if (!parseFloat(document.getElementById('ni-lp').value)) {
+          document.getElementById('ni-lp').value = ((subAnalytics.totalSubs * 2) / 1000).toFixed(1);
+        }
+        // If current SIV is smaller than billed + apparent losses, scale SIV realistically so water balance stays consistent
+        const curSIV = parseFloat(document.getElementById('ni-siv').value) || 0;
+        const minExpectedSIV = subAnalytics.annualBilledM3 + subAnalytics.estMeterErrorM3 + subAnalytics.estUnauthM3;
+        if (curSIV < minExpectedSIV) {
+          document.getElementById('ni-siv').value = Math.round(minExpectedSIV * 1.25);
+        }
+        updated.push(`مشترکین: ${subAnalytics.totalSubs.toLocaleString()} | درآمدزا: ${Math.round(subAnalytics.annualBilledM3).toLocaleString()} m³/yr | خطای کنتور: ${Math.round(subAnalytics.estMeterErrorM3).toLocaleString()} m³/yr`);
+      }
+
       recalcAllNRW();
       runSpatialDMAAnalysis(false);
-      showToast(updated.length ? `همگام‌سازی انجام شد (${updated.join('، ')}) ✓` : 'ابتدا لایه‌های نقشه (لوله، شیرآلات، زون فشاری) را بارگذاری کنید');
+      if (!silent) {
+        showToast(updated.length ? `همگام‌سازی خودکار انجام شد (${updated.slice(0, 3).join(' | ')}) ✓` : 'ابتدا فایل‌های اکسل مشترکین یا لایه‌های GIS را بارگذاری کنید');
+      }
     }
 
     function haversineMeters(lat1, lon1, lat2, lon2) {
@@ -3463,7 +3679,7 @@
     // 9. Universal Editable Excel Sheets Screen (ویرایش زنده تمام شیت‌ها)
     // =========================================================================
     function openSheetsScreen() {
-      ['home-screen','scope-screen','nrw-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
+      ['home-screen','scope-screen','nrw-screen','subs-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
       document.getElementById('sheets-screen').classList.add('open');
       populateSheetSelector();
       renderSelectedEditableSheet();
@@ -3678,7 +3894,8 @@
     const state = {
       gisLayers: {}, layerMetaCustom: {}, leafletLayers: {}, layerVisible: {},
       incidents: [], incidentCluster: null, incidentsVisible: true,
-      sheetsStore: {}, // key -> { headers: [], rows: [] } (ALL uploaded Excel sheets!)
+      sheetsStore: {}, // key -> { headers: [], rows: [] }
+      subsRecords: {}, // year -> parsed subscriber array (5-year support!)
       edits: {}, photos: {}, currentFeature: null, editorFilter: 'ALL',
       addPickLayer: null, compassHeading: null
     };
@@ -3759,7 +3976,7 @@
           urlTpl: 'https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}',
           maxNative: 17,
           layer: L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Imagery/MapServer/tile/{z}/{y}/{x}', {
-            maxNativeZoom: 17, maxZoom: 22, keepBuffer: 4, updateWhenZooming: false, attribution: 'Esri'
+            maxNativeZoom: 17, maxZoom: 22, keepBuffer: 4, updateWhenZooming: false, crossOrigin: 'anonymous', attribution: 'Esri'
           })
         },
         {
@@ -3826,12 +4043,13 @@
       }
       showToast(`در حال ذخیره آفلاین ${urls.length} قطعه نقشه در حافظه آیپد...`);
       let ok = 0;
-      const cache = typeof caches !== 'undefined' ? await caches.open('sayal-fanavar-tous-tiles-v7') : null;
+      const cache = typeof caches !== 'undefined' ? await caches.open('sayal-fanavar-tous-tiles-v8') : null;
       for (let i = 0; i < urls.length; i += 8) {
         const batch = urls.slice(i, i + 8);
         await Promise.all(batch.map(async u => {
           try {
-            const res = await fetch(u, { mode: 'no-cors' });
+            let res = null;
+            try { res = await fetch(u, { mode: 'cors' }); } catch { res = await fetch(u, { mode: 'no-cors' }); }
             if (cache && res) await cache.put(u, res);
             ok++;
           } catch {}
@@ -4432,6 +4650,21 @@
             continue;
           }
 
+          // Smart Detection of Subscriber Billing Excel (47 ABFA Columns like ردیف مشترکین.xlsx!)
+          const isSubsFile =
+            /شماره اشتراک|میانگین مصرف ماهانه|آخرین وضعیت کنتور|عرض جغرافیایی اشتراک|تعداد واحد خانگی|جمع قبوض/.test(firstColsStr) ||
+            /مشترک|انشعاب|آب.?بها|subscriber/i.test(file.name);
+
+          if (isSubsFile) {
+            const subRes = await ingestSubscriberWorkbook(wb, file.name);
+            totalMapItems += subRes.mappedCount;
+            if (subRes.bounds && subRes.bounds.isValid()) {
+              lastBounds = lastBounds ? lastBounds.extend(subRes.bounds) : subRes.bounds;
+            }
+            appendImportLog(`👥 فایل مشترکین «<b>${escAttr(file.name)}</b>»: <b>${subRes.totalRows.toLocaleString()} رکورد</b> (${subRes.yearsLoaded.join('، ')}) تحلیل شد، ${subRes.mappedCount.toLocaleString()} انشعاب روی نقشه آمد و شاخص‌های ۱۸گانه NRW خودکار به‌روزرسانی شدند ✓`, 'log-ok');
+            continue;
+          }
+
           // Process each sheet as a spatial layer (or attribute merge for Pipe)
           for (const sheetName of wb.SheetNames) {
             const rows = wb._directRows ? wb._directRows[sheetName] : BuiltInSheetReader.rowsToObjects(wb.sheets[sheetName]);
@@ -4481,6 +4714,7 @@
       }
 
       if (state.gisLayers['Pipe'] && state.incidents.length) await computePipeIncidentStats();
+      autoFillNRWFromMap(true);
       await saveProjectState();
       updateLayersList(); updateStats();
       if (lastBounds && map) {
@@ -4998,7 +5232,7 @@
     }
 
     function exportFullBackup() {
-      const backup = { version: 6, projectsList, projectId: currentProjectId, gisLayers: state.gisLayers, layerMetaCustom: state.layerMetaCustom, incidents: state.incidents, sheetsStore: state.sheetsStore, edits: state.edits, photos: state.photos, nrwStore };
+      const backup = { version: 8, projectsList, projectId: currentProjectId, gisLayers: state.gisLayers, layerMetaCustom: state.layerMetaCustom, incidents: state.incidents, sheetsStore: state.sheetsStore, subsRecords: state.subsRecords, edits: state.edits, photos: state.photos, nrwStore };
       downloadFile(JSON.stringify(backup), `SayalFanavarTous_Backup_${JalaliCal.todayGregorianStr()}.json`, 'application/json');
       showToast('فایل پشتیبان کامل ذخیره شد 💾');
     }
@@ -5009,7 +5243,7 @@
         const data = JSON.parse(await file.text());
         if (Array.isArray(data.projectsList) && data.projectsList.length) { projectsList = data.projectsList; saveProjectsList(); }
         state.gisLayers = data.gisLayers || {}; state.layerMetaCustom = data.layerMetaCustom || {};
-        state.incidents = data.incidents || []; state.sheetsStore = data.sheetsStore || {};
+        state.incidents = data.incidents || []; state.sheetsStore = data.sheetsStore || {}; state.subsRecords = data.subsRecords || {};
         state.edits = data.edits || {}; state.photos = data.photos || {};
         if (data.nrwStore) { nrwStore = data.nrwStore; saveNRWStore(); }
         await saveProjectState();
@@ -5025,6 +5259,7 @@
       await dbPut('state', { key: pKey('layerMetaCustom'), projId: currentProjectId, value: state.layerMetaCustom });
       await dbPut('state', { key: pKey('incidents'), projId: currentProjectId, value: state.incidents });
       await dbPut('state', { key: pKey('sheetsStore'), projId: currentProjectId, value: state.sheetsStore });
+      await dbPut('state', { key: pKey('subsRecords'), projId: currentProjectId, value: state.subsRecords });
     }
 
     async function clearCurrentProjectData(skipConfirm) {
@@ -5033,7 +5268,7 @@
       state.gisLayers = {}; state.leafletLayers = {}; state.layerMetaCustom = {}; state.sheetsStore = {};
       state.incidents = []; state.incidentCluster = null; state.edits = {}; state.photos = {};
       await dbDelete('state', pKey('gisLayers')); await dbDelete('state', pKey('layerMetaCustom'));
-      await dbDelete('state', pKey('incidents')); await dbDelete('state', pKey('sheetsStore'));
+      await dbDelete('state', pKey('incidents')); await dbDelete('state', pKey('sheetsStore')); await dbDelete('state', pKey('subsRecords')); state.subsRecords = {};
       for (const e of await dbGetAll('edits')) if (e.projId === currentProjectId) await dbDelete('edits', e.key);
       for (const p of await dbGetAll('photos')) if (p.projId === currentProjectId) await dbDelete('photos', p.id);
       document.getElementById('import-log').innerHTML = ''; document.getElementById('import-log').classList.remove('show');
@@ -5089,7 +5324,7 @@
     }
 
     async function loadActiveProjectData() {
-      state.gisLayers = {}; state.layerMetaCustom = {}; state.incidents = []; state.sheetsStore = {}; state.edits = {}; state.photos = {};
+      state.gisLayers = {}; state.layerMetaCustom = {}; state.incidents = []; state.sheetsStore = {}; state.subsRecords = {}; state.edits = {}; state.photos = {};
       try {
         const savedNrw = localStorage.getItem(`sft_nrw_${currentProjectId}`);
         if (savedNrw) nrwStore = { ...nrwStore, ...JSON.parse(savedNrw) };
@@ -5098,11 +5333,954 @@
           if (item.key === pKey('layerMetaCustom')) state.layerMetaCustom = item.value || {};
           if (item.key === pKey('incidents')) state.incidents = item.value || [];
           if (item.key === pKey('sheetsStore')) state.sheetsStore = item.value || {};
+          if (item.key === pKey('subsRecords')) state.subsRecords = item.value || {};
         });
         (await dbGetAll('edits')).forEach(e => { if (e.projId === currentProjectId) state.edits[e.uid] = e; });
         (await dbGetAll('photos')).forEach(p => { if (p.projId === currentProjectId) { state.photos[p.uid] = state.photos[p.uid] || []; state.photos[p.uid].push(p); } });
       } catch (err) { console.error(err); }
       initRenderAll();
+    }
+
+
+    // =========================================================================
+    // 18. OFFLINE 5-YEAR SUBSCRIBER INTELLIGENCE & NRW REDUCTION ENGINE (v8)
+    // =========================================================================
+    let subsFilterMode = 'ALL_RISK';
+    let lastSubsAnalytics = null;
+    let subsRiskMapLayer = null;
+
+    function parseNumClean(v) {
+      const s = normalizeDigits(v).replace(/,/g, '').replace(/[^\d.\-]/g, '');
+      const n = parseFloat(s);
+      return isNaN(n) ? 0 : n;
+    }
+
+    function extractYearFromDateOrHint(dateStr, hintStr) {
+      const ds = normalizeDigits(dateStr);
+      const m1 = ds.match(/(13\d{2}|14\d{2})/);
+      if (m1) return m1[1];
+      const hs = normalizeDigits(hintStr);
+      const m2 = hs.match(/(13\d{2}|14\d{2}|20\d{2})/);
+      if (m2) return m2[1];
+      return String(JalaliCal.toJalali(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()).jy);
+    }
+
+    function parseJalaliYear(dateStr) {
+      const ds = normalizeDigits(dateStr);
+      const m = ds.match(/(13\d{2}|14\d{2})/);
+      return m ? parseInt(m[1], 10) : null;
+    }
+
+    function parseSubscriberRows(rows, hintName) {
+      if (!rows || !rows.length) return [];
+      const keys = Object.keys(rows[0]);
+      const pick = (...patterns) => keys.find(k => {
+        const cleanK = k.trim().replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+        return patterns.some(p => cleanK === p || cleanK.includes(p));
+      });
+
+      const kSubId   = pick('شماره اشتراک', 'اشتراک', 'کد اشتراک', 'subscription');
+      const kName    = pick('مشخصات', 'نام مشترک', 'نام و نام خانوادگی', 'name');
+      const kAddr    = pick('آدرس', 'نشانی', 'address');
+      const kCity    = pick('نام شهر', 'شهر', 'نام آبادی');
+      const kUsage   = pick('کاربری آب بهاء', 'کاربری', 'usage');
+      const kTotalC  = pick('جمع مصرف', 'مصرف کل', 'حجم مصرف', 'مصرف');
+      const kAvgM    = pick('میانگین مصرف ماهانه', 'مصرف ماهانه', 'متوسط مصرف');
+      const kCurrIdx = pick('رقم فعلی کنتور', 'رقم فعلی');
+      const kStatus  = pick('آخرین وضعیت کنتور', 'وضعیت کنتور', 'وضعیت');
+      const kInstDt  = pick('تاریخ نصب کنتور', 'تاریخ نصب');
+      const kReadDt  = pick('تاریخ قرائت فعلی', 'تاریخ قرائت');
+      const kPrevDt  = pick('تاریخ قرائت قبلی');
+      const kDiam    = pick('قطر');
+      const kDomU    = pick('تعداد واحد خانگی', 'واحد خانگی');
+      const kComU    = pick('تعداد واحد تجاری', 'واحد تجاری');
+      const kPubU    = pick('تعداد واحد عمومی', 'واحد عمومی');
+      const kDebt    = pick('بدهی آب بهاء', 'بدهی');
+      const kDebtPer = pick('تعداد دوره بدهی');
+      const kBills   = pick('جمع قبوض صادر شده');
+      const kBody    = pick('شماره بدنه کنتور', 'بدنه');
+      const kIdent   = pick('شناسایی');
+      const kCap     = pick('ظرفیت قراردادی');
+      const kLat     = pick('عرض جغرافیایی اشتراک', 'عرض جغرافیایی', 'latitude', 'lat');
+      const kLon     = pick('طول جغرافیایی اشتراک', 'طول جغرافیایی', 'longitude', 'lon');
+
+      const out = [];
+      rows.forEach((r, idx) => {
+        const subId = cleanCell(kSubId ? r[kSubId] : '') || cleanCell(kIdent ? r[kIdent] : '') || `SUB_${idx + 1}`;
+        const readDt = cleanCell(kReadDt ? r[kReadDt] : '');
+        const year = extractYearFromDateOrHint(readDt, hintName);
+        let lat = null, lon = null;
+        if (kLat && kLon) {
+          const la = parseCoordVal(r[kLat]), lo = parseCoordVal(r[kLon]);
+          if (!isNaN(la) && !isNaN(lo) && la >= 24 && la <= 42 && lo >= 44 && lo <= 64) { lat = Number(la.toFixed(6)); lon = Number(lo.toFixed(6)); }
+          else if (!isNaN(la) && !isNaN(lo) && lo >= 24 && lo <= 42 && la >= 44 && la <= 64) { lat = Number(lo.toFixed(6)); lon = Number(la.toFixed(6)); }
+        }
+        if (lat === null) {
+          const ll = extractLatLonFromRow(r, hintName);
+          if (ll) { lat = Number(ll.lat.toFixed(6)); lon = Number(ll.lon.toFixed(6)); }
+        }
+
+        const totalCons = parseNumClean(kTotalC ? r[kTotalC] : 0);
+        const avgMonthly = parseNumClean(kAvgM ? r[kAvgM] : 0);
+        // Compute annualized consumption (m3/year): prefer avgMonthly*12 if available, else totalCons
+        const annualM3 = avgMonthly > 0 ? (avgMonthly * 12) : totalCons;
+
+        out.push({
+          subId, year,
+          name: cleanCell(kName ? r[kName] : ''),
+          address: cleanCell(kAddr ? r[kAddr] : ''),
+          city: cleanCell(kCity ? r[kCity] : ''),
+          usage: (cleanCell(kUsage ? r[kUsage] : '') || 'نامشخص').replace(/ي/g, 'ی').replace(/ك/g, 'ک'),
+          totalCons, avgMonthly: avgMonthly > 0 ? avgMonthly : Number((totalCons / 12).toFixed(2)),
+          annualM3,
+          currReading: parseNumClean(kCurrIdx ? r[kCurrIdx] : 0),
+          status: (cleanCell(kStatus ? r[kStatus] : '') || 'عادی').replace(/ي/g, 'ی').replace(/ك/g, 'ک'),
+          installDate: cleanCell(kInstDt ? r[kInstDt] : ''),
+          readDate: readDt,
+          prevReadDate: cleanCell(kPrevDt ? r[kPrevDt] : ''),
+          diam: cleanCell(kDiam ? r[kDiam] : ''),
+          domUnits: Math.max(0, Math.round(parseNumClean(kDomU ? r[kDomU] : 0))),
+          comUnits: Math.max(0, Math.round(parseNumClean(kComU ? r[kComU] : 0))),
+          pubUnits: Math.max(0, Math.round(parseNumClean(kPubU ? r[kPubU] : 0))),
+          debt: parseNumClean(kDebt ? r[kDebt] : 0),
+          debtPeriods: parseNumClean(kDebtPer ? r[kDebtPer] : 0),
+          billsCount: parseNumClean(kBills ? r[kBills] : 0),
+          meterBody: cleanCell(kBody ? r[kBody] : ''),
+          ident: cleanCell(kIdent ? r[kIdent] : ''),
+          capacity: parseNumClean(kCap ? r[kCap] : 0),
+          lat, lon
+        });
+      });
+      return out;
+    }
+
+    async function ingestSubscriberWorkbook(wb, filename) {
+      let totalRows = 0, mappedFeatures = [], yearsSet = new Set();
+      const baseFile = filename.replace(/\.(xlsx?|csv)$/i, '');
+
+      for (const sn of wb.SheetNames) {
+        const rows = wb._directRows ? wb._directRows[sn] : BuiltInSheetReader.rowsToObjects(wb.sheets[sn]);
+        if (!rows || !rows.length) continue;
+        const parsed = parseSubscriberRows(rows, `${baseFile} ${sn}`);
+        totalRows += parsed.length;
+
+        // Group parsed rows by their detected year so 5-year multi-sheet OR single-sheet files stitch cleanly!
+        parsed.forEach(rec => {
+          const yr = rec.year || '1404';
+          yearsSet.add(yr);
+          state.subsRecords[yr] = state.subsRecords[yr] || {};
+          state.subsRecords[yr][rec.subId] = rec;
+        });
+      }
+
+      // Build map layer from latest year's geocoded subscribers (deduplicated by subId)
+      const analytics = computeSubscribersAnalytics();
+      if (analytics && analytics.subscribers.length) {
+        mappedFeatures = analytics.subscribers.filter(s => s.lat !== null && s.lon !== null).map(s => ({
+          type: 'Feature',
+          properties: {
+            _uid: `SUB_${s.subId}`, _layer: 'subscribers',
+            code: s.subId, name: s.name, address: s.address, usage: s.usage,
+            diameter: s.diam, status: s.status,
+            avg_monthly_m3: s.latestMonthly, annual_m3: Math.round(s.latestAnnual),
+            meter_age_yr: s.meterAge ?? '', risk_score: s.riskScore, risk_reason: s.reasons.join(' | '),
+            POINT_X: String(s.lon), POINT_Y: String(s.lat)
+          },
+          geometry: { type: 'Point', coordinates: [s.lon, s.lat] }
+        }));
+        if (mappedFeatures.length) {
+          state.gisLayers['subscribers'] = { type: 'FeatureCollection', features: mappedFeatures };
+          state.layerVisible['subscribers'] = true;
+          renderGISLayer('subscribers');
+        }
+      }
+
+      await saveProjectState();
+      autoFillNRWFromMap(true);
+      updateLayersList(); updateStats();
+      const lyr = state.leafletLayers['subscribers'];
+      const bounds = (lyr && lyr.getBounds && lyr.getBounds().isValid()) ? lyr.getBounds() : null;
+      return { totalRows, mappedCount: mappedFeatures.length, yearsLoaded: [...yearsSet].sort(), bounds };
+    }
+
+    async function handleSubscriberExcelFiles(inputEl) {
+      const filesArr = Array.from(inputEl.files || []);
+      inputEl.value = '';
+      if (!filesArr.length) return;
+      showToast('در حال تحلیل آفلاین اکسل مشترکین...');
+      let grandRows = 0;
+      for (const file of filesArr) {
+        try {
+          const wb = /\.csv$/i.test(file.name)
+            ? { SheetNames: ['CSV'], _directRows: { CSV: parseCSVText(await file.text()) } }
+            : await BuiltInSheetReader.parseFile(file);
+          const baseFile = file.name.replace(/\.(xlsx?|csv)$/i, '');
+          wb.SheetNames.forEach(sn => {
+            const rows = wb._directRows ? wb._directRows[sn] : BuiltInSheetReader.rowsToObjects(wb.sheets[sn]);
+            if (rows && rows.length) {
+              state.sheetsStore[`${baseFile} — ${sn}`] = { headers: Object.keys(rows[0]).filter(k => !k.startsWith('__EMPTY')), rows };
+            }
+          });
+          const res = await ingestSubscriberWorkbook(wb, file.name);
+          grandRows += res.totalRows;
+        } catch (err) {
+          showToast('خطا در خواندن فایل: ' + err.message);
+        }
+      }
+      renderSubsScreen();
+      showToast(`${grandRows.toLocaleString()} رکورد مشترک تحلیل و شاخص‌های NRW به‌روزرسانی شدند ✓`);
+    }
+
+    function computeSubscribersAnalytics() {
+      const years = Object.keys(state.subsRecords || {}).sort();
+      if (!years.length) { lastSubsAnalytics = null; return null; }
+
+      const currentJalaliYr = JalaliCal.toJalali(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()).jy;
+      const bySub = {};
+      const yearlyTotals = {};
+
+      years.forEach(yr => {
+        const yrMap = state.subsRecords[yr] || {};
+        const recs = Array.isArray(yrMap) ? yrMap : Object.values(yrMap);
+        let yM3 = 0, yCnt = 0;
+        recs.forEach(r => {
+          yM3 += (r.annualM3 || 0);
+          yCnt++;
+          if (!bySub[r.subId]) {
+            bySub[r.subId] = { subId: r.subId, history: {}, latest: r, lat: r.lat, lon: r.lon };
+          }
+          bySub[r.subId].history[yr] = r.annualM3 || 0;
+          bySub[r.subId].latest = r;
+          if (r.lat !== null && r.lon !== null) { bySub[r.subId].lat = r.lat; bySub[r.subId].lon = r.lon; }
+        });
+        yearlyTotals[yr] = { year: yr, totalM3: yM3, count: yCnt };
+      });
+
+      const subsArr = Object.values(bySub);
+      // Compute city median monthly consumption per domestic unit for anomaly baseline
+      const domUnitRates = [];
+      subsArr.forEach(s => {
+        const L = s.latest;
+        const u = Math.max(1, L.domUnits || 1);
+        if (L.avgMonthly > 0 && /خانگی|مسکونی/.test(L.usage)) domUnitRates.push(L.avgMonthly / u);
+      });
+      domUnitRates.sort((a, b) => a - b);
+      const medianDomMonthly = domUnitRates.length ? domUnitRates[Math.floor(domUnitRates.length / 2)] : 15;
+
+      let annualBilledM3 = 0, totalDomUnits = 0, totalComUnits = 0, totalPubUnits = 0;
+      let domSubs = 0, nonDomSubs = 0, brokenZeroCnt = 0, oldMeterCnt = 0, dropCnt = 0, spikeCnt = 0;
+      let estMeterErrorM3 = 0, estUnauthM3 = 0;
+      const usageMap = {};
+      const ageBuckets = { '۰-۵ سال': 0, '۵-۱۰ سال': 0, '۱۰-۱۵ سال': 0, 'بالای ۱۵ سال': 0, 'نامشخص': 0 };
+      const statusCounts = { 'عادی / سالم': 0, 'خراب / متوقف': 0, 'قطع / جمع‌آوری': 0, 'قفل / عدم قرائت': 0 };
+
+      const enriched = subsArr.map(s => {
+        const L = s.latest;
+        const yrVals = years.map(y => s.history[y] ?? null);
+        const validVals = yrVals.filter(v => v !== null);
+        const latestAnnual = L.annualM3 || 0;
+        const latestMonthly = L.avgMonthly || (latestAnnual / 12);
+        annualBilledM3 += latestAnnual;
+
+        totalDomUnits += (L.domUnits || 0);
+        totalComUnits += (L.comUnits || 0);
+        totalPubUnits += (L.pubUnits || 0);
+        const isDom = /خانگی|مسکونی/.test(L.usage) || (L.domUnits > 0 && L.comUnits === 0);
+        if (isDom) domSubs++; else nonDomSubs++;
+
+        usageMap[L.usage] = (usageMap[L.usage] || 0) + latestAnnual;
+
+        // Meter Age from تاریخ نصب کنتور
+        const instYr = parseJalaliYear(L.installDate);
+        const meterAge = instYr ? Math.max(0, currentJalaliYr - instYr) : null;
+        if (meterAge === null) ageBuckets['نامشخص']++;
+        else if (meterAge <= 5) ageBuckets['۰-۵ سال']++;
+        else if (meterAge <= 10) ageBuckets['۵-۱۰ سال']++;
+        else if (meterAge <= 15) ageBuckets['۱۰-۱۵ سال']++;
+        else ageBuckets['بالای ۱۵ سال']++;
+        if (meterAge !== null && meterAge >= 10) oldMeterCnt++;
+
+        // Status Classification from آخرین وضعیت کنتور
+        const stTxt = L.status || '';
+        const isBroken = /خراب|از کار|متوقف|سوخته|بدون کنتور|معیوب|شیشه/.test(stTxt);
+        const isCut    = /قطع|جمع|تخریب|خالی|غیرفعال/.test(stTxt);
+        const isLocked = /قفل|عدم قرائت|مانع|بسته|غایب/.test(stTxt);
+        if (isBroken) statusCounts['خراب / متوقف']++;
+        else if (isCut) statusCounts['قطع / جمع‌آوری']++;
+        else if (isLocked) statusCounts['قفل / عدم قرائت']++;
+        else statusCounts['عادی / سالم']++;
+
+        // Multi-year Step-Drop / Drift Detection
+        let dropPct = 0;
+        if (validVals.length >= 2) {
+          const prevVals = validVals.slice(0, -1).filter(v => v > 0);
+          const prevAvg = prevVals.length ? prevVals.reduce((a, b) => a + b, 0) / prevVals.length : 0;
+          const lastV = validVals[validVals.length - 1];
+          if (prevAvg >= 30 && lastV < prevAvg * 0.55) dropPct = Math.round(((prevAvg - lastV) / prevAvg) * 100);
+        }
+
+        // Risk Scoring (0..100) for Targeted NRW Reduction
+        let riskScore = 0;
+        const reasons = [];
+        const flags = { brokenZero: false, drop: false, paretoOld: false, usageSpike: false, greenMismatch: false };
+
+        if (isBroken) {
+          riskScore += 45; reasons.push(`کنتور ${stTxt}`); flags.brokenZero = true;
+          estMeterErrorM3 += Math.max(latestAnnual * 0.28, medianDomMonthly * 12 * 0.6);
+        } else if (!isCut && latestAnnual <= 6 && (L.domUnits > 0 || L.comUnits > 0 || L.billsCount > 0)) {
+          riskScore += 38; reasons.push('مصرف صفر/ناچیز در اشتراک فعال'); flags.brokenZero = true;
+          estUnauthM3 += medianDomMonthly * 12 * 0.5;
+        }
+        if (isLocked) { riskScore += 20; reasons.push(`وضعیت: ${stTxt}`); flags.brokenZero = true; }
+
+        if (dropPct >= 45) {
+          riskScore += 35; reasons.push(`افت ناگهانی ${dropPct}٪ نسبت به سال‌های قبل`); flags.drop = true;
+          estUnauthM3 += (latestAnnual * 0.35);
+        }
+
+        // Meter Under-Registration Error by Age
+        let ageErrRate = 0.025;
+        if (meterAge !== null) {
+          if (meterAge >= 15) ageErrRate = 0.14;
+          else if (meterAge >= 10) ageErrRate = 0.09;
+          else if (meterAge >= 5) ageErrRate = 0.05;
+        }
+        if (!isBroken) estMeterErrorM3 += latestAnnual * ageErrRate;
+
+        // Per-Unit Spike / Potential Hidden Commercial or Garden Use
+        const unitCount = Math.max(1, L.domUnits + L.comUnits + L.pubUnits);
+        const monthlyPerUnit = latestMonthly / unitCount;
+        if (isDom && monthlyPerUnit > Math.max(45, medianDomMonthly * 3.0)) {
+          riskScore += 25; reasons.push(`مصرف غیرمتعارف (${monthlyPerUnit.toFixed(0)} m³/واحد/ماه)`); flags.usageSpike = true;
+        }
+
+        if (meterAge !== null && meterAge >= 10 && latestAnnual > 0) {
+          riskScore += (meterAge >= 15 ? 20 : 12);
+          reasons.push(`کنتور فرسوده (${meterAge} ساله)`);
+        }
+
+        // Check if previously flagged by Green-Space cross-analysis
+        const prevVegScore = (vegState.subGreenMap && vegState.subGreenMap[s.subId]) || 0;
+        if (prevVegScore >= 18 && latestMonthly < medianDomMonthly * 0.5) {
+          riskScore += 40;
+          reasons.push(`🌿 پوشش سبز بالا (${prevVegScore}٪) با قبض ناچیز!`);
+          flags.greenMismatch = true;
+        }
+
+        if (flags.brokenZero) brokenZeroCnt++;
+        if (flags.drop) dropCnt++;
+        if (flags.usageSpike) spikeCnt++;
+
+        return {
+          subId: s.subId, name: L.name, address: L.address, city: L.city, usage: L.usage,
+          diam: L.diam, status: L.status, meterBody: L.meterBody, ident: L.ident,
+          installDate: L.installDate, meterAge, debt: L.debt, debtPeriods: L.debtPeriods,
+          domUnits: L.domUnits, comUnits: L.comUnits, pubUnits: L.pubUnits,
+          latestAnnual, latestMonthly, dropPct, greenPct: prevVegScore,
+          history: s.history, lat: s.lat, lon: s.lon,
+          riskScore: Math.min(100, riskScore), reasons, flags
+        };
+      });
+
+      // Pareto 80/20 Calculation (Sort by latestAnnual DESC)
+      const byVol = [...enriched].sort((a, b) => b.latestAnnual - a.latestAnnual);
+      let cumM3 = 0, top10PctShare = 0, paretoOldCnt = 0;
+      const top10Idx = Math.max(1, Math.floor(byVol.length * 0.1));
+      const top20Idx = Math.max(1, Math.floor(byVol.length * 0.2));
+      const paretoCurve = [];
+      const sampleSteps = 10;
+      for (let k = 1; k <= sampleSteps; k++) {
+        const endI = Math.max(1, Math.floor((byVol.length * k) / sampleSteps));
+        const subSum = byVol.slice(0, endI).reduce((a, b) => a + b.latestAnnual, 0);
+        paretoCurve.push({ pctSubs: k * 10, pctVol: annualBilledM3 > 0 ? Math.round((subSum / annualBilledM3) * 100) : 0 });
+      }
+      byVol.forEach((s, idx) => {
+        cumM3 += s.latestAnnual;
+        if (idx < top10Idx) top10PctShare = annualBilledM3 > 0 ? Math.round((cumM3 / annualBilledM3) * 100) : 0;
+        if (idx < top20Idx && s.meterAge !== null && s.meterAge >= 10) {
+          s.flags.paretoOld = true;
+          s.riskScore = Math.min(100, s.riskScore + 22);
+          s.reasons.push('اولویت اول پارتو (پرمصرف + فرسوده)');
+          paretoOldCnt++;
+        }
+      });
+
+      enriched.sort((a, b) => b.riskScore - a.riskScore || b.latestAnnual - a.latestAnnual);
+
+      lastSubsAnalytics = {
+        years, yearlyTotals: years.map(y => yearlyTotals[y]),
+        totalSubs: enriched.length, annualBilledM3, totalDomUnits, totalComUnits, totalPubUnits,
+        domSubs, nonDomSubs, medianDomMonthly,
+        brokenZeroCnt, oldMeterCnt, dropCnt, spikeCnt, paretoOldCnt,
+        estMeterErrorM3, estUnauthM3, recoverableM3: estMeterErrorM3 + estUnauthM3,
+        usageBreakdown: Object.entries(usageMap).map(([u, v]) => ({ usage: u, m3: v })).sort((a, b) => b.m3 - a.m3),
+        ageBuckets, statusCounts, paretoCurve, top10PctShare,
+        subscribers: enriched
+      };
+      return lastSubsAnalytics;
+    }
+
+    async function openSubsScreen(projId) {
+      if (projId && projId !== currentProjectId) {
+        currentProjectId = projId; localStorage.setItem(ACTIVE_PROJ_KEY, projId);
+        await loadActiveProjectData();
+      }
+      ['home-screen','scope-screen','nrw-screen','sheets-screen'].forEach(id => document.getElementById(id).classList.remove('open'));
+      document.getElementById('subs-screen').classList.add('open');
+      const p = getProjectById(currentProjectId);
+      document.getElementById('subs-proj-title').textContent = `تحلیل ۵ ساله مشترکین — ${p.name}`;
+      renderSubsScreen();
+    }
+    function closeSubsScreen() { document.getElementById('subs-screen').classList.remove('open'); renderHomeDashboard(); document.getElementById('home-screen').classList.add('open'); }
+    function enterWorkspaceFromSubs() { openProjectWorkspace(currentProjectId); }
+
+    function setSubsFilter(mode, btn) {
+      subsFilterMode = mode;
+      document.querySelectorAll('#subs-filter-chips .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderSubsTable();
+    }
+
+    function renderSubsScreen() {
+      const a = computeSubscribersAnalytics();
+      const kpiGrid = document.getElementById('subs-kpi-grid');
+      if (!a || !a.totalSubs) {
+        kpiGrid.innerHTML = `<div class="kpi-card" style="grid-column:1/-1; text-align:center; padding:22px;">
+          <div style="font-size:14px; font-weight:900; color:var(--primary);">هنوز فایل اکسل مشترکین بارگذاری نشده است</div>
+          <div style="font-size:12px; color:var(--muted); margin-top:5px;">روی دکمه <b>«📂 ورود اکسل ۵ ساله مشترکین»</b> در بالا کلیک کنید (فایل ۱ تا ۵ ساله با ستون‌های استاندارد آبفا کاملاً خودکار و آفلاین خوانده می‌شود).</div>
+        </div>`;
+        ['chart-yearly','chart-pareto','chart-usage','chart-meter-age','subs-table-wrap'].forEach(id => { document.getElementById(id).innerHTML = ''; });
+        return;
+      }
+
+      document.getElementById('subs-data-summary').textContent =
+        `سال‌های بارگذاری‌شده: ${a.years.join('، ')} | کل مشترکین یکتا: ${a.totalSubs.toLocaleString()} | میانه مصرف ماهانه خانگی: ${a.medianDomMonthly.toFixed(1)} m³ | همگام‌سازی خودکار با شاخص‌های NRW فعال است ✓`;
+
+      const kpis = [
+        { code: 'کل مشترکین', name: 'تعداد انشعابات یکتا', val: a.totalSubs.toLocaleString(), unit: `خانگی: ${a.domSubs.toLocaleString()} | غیرخانگی: ${a.nonDomSubs.toLocaleString()}` },
+        { code: 'مصرف درآمدزا', name: 'کل مصرف سالانه ثبت‌شده', val: Math.round(a.annualBilledM3).toLocaleString(), unit: 'مترمکعب در سال (خودکار در موازنه آب)' },
+        { code: '🔧 هدررفت ظاهری', name: 'کنتور خراب / صفرمصرف مشکوک', val: a.brokenZeroCnt.toLocaleString(), unit: `افت ناگهانی ۵ ساله: ${a.dropCnt} | فرسوده (+۱۰ سال): ${a.oldMeterCnt}` },
+        { code: '💧 آب قابل بازیابی', name: 'پتانسیل کاهش NRW از مشترکین', val: Math.round(a.recoverableM3).toLocaleString() + ' m³', unit: `خطای کنتور: ${Math.round(a.estMeterErrorM3).toLocaleString()} | مشکوک غیرمجاز: ${Math.round(a.estUnauthM3).toLocaleString()}` }
+      ];
+      kpiGrid.innerHTML = kpis.map(k => `<div class="kpi-card"><span class="kpi-code">${k.code}</span><div class="kpi-name">${k.name}</div><div class="kpi-val">${k.val}</div><div class="kpi-unit">${k.unit}</div></div>`).join('');
+
+      renderSubsSVGCharts(a);
+      renderSubsTable();
+    }
+
+    function renderSubsSVGCharts(a) {
+      // 1. Yearly Consumption Bar/Line Chart (100% Offline Pure SVG)
+      document.getElementById('ch-yr-badge').textContent = `${a.years.length} سال`;
+      const yt = a.yearlyTotals;
+      const maxY = Math.max(1, ...yt.map(x => x.totalM3));
+      const bw = Math.min(54, Math.floor(290 / Math.max(1, yt.length)) - 10);
+      const stepX = 320 / Math.max(1, yt.length);
+      const yBars = yt.map((item, idx) => {
+        const h = Math.max(6, Math.round((item.totalM3 / maxY) * 115));
+        const x = 35 + idx * stepX + (stepX - bw) / 2;
+        const y = 135 - h;
+        const lbl = item.totalM3 >= 1000000 ? (item.totalM3 / 1000000).toFixed(2) + 'M' : (item.totalM3 >= 1000 ? Math.round(item.totalM3 / 1000) + 'k' : Math.round(item.totalM3));
+        return `<rect x="${x.toFixed(1)}" y="${y}" width="${bw}" height="${h}" rx="6" fill="url(#barBlue)"/>
+                <text x="${(x + bw/2).toFixed(1)}" y="${y - 4}" text-anchor="middle" font-size="9" font-weight="bold" fill="#042b57">${lbl}</text>
+                <text x="${(x + bw/2).toFixed(1)}" y="152" text-anchor="middle" font-size="9.5" fill="#475569">${escAttr(item.year)}</text>`;
+      }).join('');
+      document.getElementById('chart-yearly').innerHTML = `<svg class="chart-svg" viewBox="0 0 380 165"><defs><linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><line x1="25" y1="135" x2="365" y2="135" stroke="#cbd5e1" stroke-width="1"/>${yBars}</svg>`;
+
+      // 2. Pareto 80/20 Curve
+      document.getElementById('ch-pareto-badge').textContent = `۱۰٪ اول = ${a.top10PctShare}٪ مصرف`;
+      const pPts = [{ pctSubs: 0, pctVol: 0 }, ...a.paretoCurve].map(pt => `${(34 + pt.pctSubs * 3.2).toFixed(1)},${(138 - pt.pctVol * 1.18).toFixed(1)}`);
+      const pDots = a.paretoCurve.map(pt => {
+        const x = 34 + pt.pctSubs * 3.2, y = 138 - pt.pctVol * 1.18;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#0284c7" stroke="#fff" stroke-width="1.2"/>
+                ${pt.pctSubs === 10 || pt.pctSubs === 20 || pt.pctSubs === 50 ? `<text x="${x.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">${pt.pctVol}%</text>` : ''}`;
+      }).join('');
+      document.getElementById('chart-pareto').innerHTML = `<svg class="chart-svg" viewBox="0 0 380 165">
+        <line x1="34" y1="20" x2="34" y2="138" stroke="#cbd5e1"/><line x1="34" y1="138" x2="354" y2="138" stroke="#cbd5e1"/>
+        <line x1="34" y1="43.6" x2="354" y2="43.6" stroke="#ef4444" stroke-dasharray="4,3" opacity="0.6"/>
+        <text x="352" y="39" text-anchor="end" font-size="8.5" fill="#dc2626">آستانه ۸۰٪ مصرف شهر</text>
+        <polyline points="${pPts.join(' ')}" fill="none" stroke="#0ea5e9" stroke-width="2.6"/>
+        ${pDots}
+        <text x="194" y="156" text-anchor="middle" font-size="9" fill="#475569">درصد تجمعی مشترکین (پرمصرف‌ترین‌ها از چپ)</text>
+      </svg>`;
+
+      // 3. Usage Breakdown Horizontal Bars
+      const topU = a.usageBreakdown.slice(0, 6);
+      document.getElementById('ch-usage-badge').textContent = `${a.usageBreakdown.length} کاربری`;
+      const maxU = Math.max(1, ...topU.map(x => x.m3));
+      const uColors = ['#0284c7','#10b981','#f59e0b','#8b5cf6','#ef4444','#14b8a6'];
+      const uSvg = topU.map((u, i) => {
+        const y = 14 + i * 24, w = Math.max(4, Math.round((u.m3 / maxU) * 195));
+        const pct = a.annualBilledM3 > 0 ? ((u.m3 / a.annualBilledM3) * 100).toFixed(1) : '0';
+        return `<text x="372" y="${y + 12}" text-anchor="end" font-size="9.5" font-weight="bold" fill="#334155">${escAttr(u.usage.slice(0, 14))}</text>
+                <rect x="${278 - w}" y="${y + 1}" width="${w}" height="14" rx="5" fill="${uColors[i % uColors.length]}"/>
+                <text x="${273 - w}" y="${y + 12}" text-anchor="end" font-size="8.8" fill="#042b57">${pct}٪</text>`;
+      }).join('');
+      document.getElementById('chart-usage').innerHTML = `<svg class="chart-svg" viewBox="0 0 380 165">${uSvg}</svg>`;
+
+      // 4. Meter Age & Health Breakdown
+      const ageEntries = Object.entries(a.ageBuckets);
+      document.getElementById('ch-age-badge').textContent = `فرسوده: ${a.oldMeterCnt}`;
+      const maxA = Math.max(1, ...ageEntries.map(e => e[1]));
+      const aColors = ['#10b981','#0ea5e9','#f59e0b','#ef4444','#94a3b8'];
+      const aSvg = ageEntries.map(([lbl, cnt], i) => {
+        const h = Math.max(4, Math.round((cnt / maxA) * 100));
+        const x = 22 + i * 70, y = 122 - h;
+        return `<rect x="${x}" y="${y}" width="44" height="${h}" rx="6" fill="${aColors[i]}"/>
+                <text x="${x + 22}" y="${y - 4}" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">${cnt}</text>
+                <text x="${x + 22}" y="138" text-anchor="middle" font-size="8.5" fill="#475569">${lbl}</text>`;
+      }).join('');
+      const stStr = Object.entries(a.statusCounts).map(([k, v]) => `${k}: ${v}`).join(' | ');
+      document.getElementById('chart-meter-age').innerHTML = `<svg class="chart-svg" viewBox="0 0 380 165">${aSvg}<text x="190" y="157" text-anchor="middle" font-size="8.5" fill="#64748b">${stStr}</text></svg>`;
+    }
+
+    function renderSubsTable() {
+      const box = document.getElementById('subs-table-wrap');
+      if (!lastSubsAnalytics || !lastSubsAnalytics.subscribers.length) return;
+      const q = (document.getElementById('subs-search-inp').value || '').trim().toLowerCase();
+      let list = lastSubsAnalytics.subscribers.filter(s => {
+        if (subsFilterMode === 'ALL_RISK' && s.riskScore < 20) return false;
+        if (subsFilterMode === 'BROKEN_ZERO' && !s.flags.brokenZero) return false;
+        if (subsFilterMode === 'DROP' && !s.flags.drop) return false;
+        if (subsFilterMode === 'PARETO_OLD' && !s.flags.paretoOld) return false;
+        if (subsFilterMode === 'USAGE_SPIKE' && !s.flags.usageSpike) return false;
+        if (subsFilterMode === 'GREEN_MISMATCH' && !s.flags.greenMismatch) return false;
+        if (q) {
+          const hay = `${s.subId} ${s.name} ${s.address} ${s.meterBody} ${s.ident} ${s.usage}`.toLowerCase();
+          if (!hay.includes(q)) return false;
+        }
+        return true;
+      });
+
+      const shown = list.slice(0, 150);
+      box.innerHTML = `
+        <div style="padding:6px 10px; font-size:11px; color:var(--muted); background:#f8fafc; border-bottom:1px solid #e2e8f0;">
+          نمایش ${shown.length} از ${list.length.toLocaleString()} مشترک منطبق با فیلتر — برای مشاهده نمودار ۵ ساله، روی هر ردیف کلیک کنید.
+        </div>
+        <table class="data-table">
+          <thead><tr><th>اشتراک</th><th>مشخصات / آدرس</th><th>کاربری</th><th>ماهانه (m³)</th><th>وضعیت کنتور</th><th>عمر</th><th>امتیاز ریسک</th><th>تشخیص هوشمند NRW</th></tr></thead>
+          <tbody>
+            ${shown.map(s => {
+              const cls = s.flags.greenMismatch ? 'risk-pill-veg' : (s.riskScore >= 45 ? 'risk-pill-high' : (s.riskScore >= 20 ? 'risk-pill-med' : 'risk-pill-ok'));
+              return `<tr style="cursor:pointer;" onclick="showSubscriberProfile('${escAttr(s.subId)}')">
+                <td><b>${escAttr(s.subId)}</b></td>
+                <td>${escAttr(s.name || '—')}<div style="font-size:10px;color:var(--muted);">${escAttr((s.address||'').slice(0,36))}</div></td>
+                <td>${escAttr(s.usage)}</td>
+                <td style="text-align:center;"><b>${s.latestMonthly.toFixed(1)}</b></td>
+                <td>${escAttr(s.status)}</td>
+                <td style="text-align:center;">${s.meterAge !== null ? s.meterAge + ' سال' : '—'}</td>
+                <td style="text-align:center;"><span class="${cls}">${s.riskScore} / 100</span></td>
+                <td style="font-size:10.5px;">${escAttr(s.reasons.join(' • ') || 'نرمال')}</td>
+              </tr>`;
+            }).join('') || '<tr><td colspan="8" style="text-align:center;color:var(--muted);">مشترکی در این فیلتر یافت نشد.</td></tr>'}
+          </tbody>
+        </table>`;
+    }
+
+    function showSubscriberProfile(subId) {
+      if (!lastSubsAnalytics) return;
+      const s = lastSubsAnalytics.subscribers.find(x => x.subId === subId);
+      if (!s) return;
+      document.getElementById('sub-profile-card').style.display = 'block';
+      document.getElementById('sub-prof-title').textContent = `📊 پروفیل مصرف اشتراک ${s.subId} — ${s.name || 'بدون نام'}`;
+      document.getElementById('sub-prof-meta').innerHTML =
+        `<b>آدرس:</b> ${escAttr(s.address || '—')}<br/>` +
+        `<b>کاربری:</b> ${escAttr(s.usage)} | <b>قطر:</b> ${escAttr(s.diam || '—')} | <b>شماره بدنه:</b> ${escAttr(s.meterBody || '—')}<br/>` +
+        `<b>واحدها:</b> خانگی ${s.domUnits} / تجاری ${s.comUnits} / عمومی ${s.pubUnits}<br/>` +
+        `<b>وضعیت کنتور:</b> ${escAttr(s.status)} | <b>تاریخ نصب:</b> ${escAttr(s.installDate || '—')} (${s.meterAge !== null ? s.meterAge + ' ساله' : 'نامشخص'})<br/>` +
+        `<b>بدهی آب‌بها:</b> ${Math.round(s.debt).toLocaleString()} (${s.debtPeriods} دوره) | <b>پوشش سبز ملک:</b> ${s.greenPct ? s.greenPct + '٪' : 'بررسی نشده'}<br/>` +
+        `<b>تشخیص NRW (امتیاز ${s.riskScore}):</b> <span style="color:#b91c1c; font-weight:800;">${escAttr(s.reasons.join(' • ') || 'مصرف عادی')}</span>`;
+
+      const mapBtn = document.getElementById('sub-prof-map-btn');
+      mapBtn.onclick = () => {
+        if (s.lat !== null && s.lon !== null && map) {
+          enterWorkspaceFromSubs();
+          setTimeout(() => {
+            map.setView([s.lat, s.lon], 19);
+            L.popup().setLatLng([s.lat, s.lon]).setContent(`<b>اشتراک ${escAttr(s.subId)}</b><br/>${escAttr(s.name)}<br/>ماهانه: ${s.latestMonthly.toFixed(1)} m³<br/>${escAttr(s.reasons.join(' | '))}`).openOn(map);
+          }, 160);
+        } else showToast('این اشتراک مختصات جغرافیایی ندارد');
+      };
+
+      // Draw individual 5-year SVG trend line
+      const yrs = lastSubsAnalytics.years;
+      const vals = yrs.map(y => s.history[y] ?? 0);
+      const mx = Math.max(10, ...vals);
+      const dx = yrs.length > 1 ? 280 / (yrs.length - 1) : 140;
+      const pts = vals.map((v, i) => `${(35 + i * dx).toFixed(1)},${(115 - (v / mx) * 90).toFixed(1)}`);
+      const dots = vals.map((v, i) => {
+        const x = 35 + i * dx, y = 115 - (v / mx) * 90;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.5" fill="#0ea5e9" stroke="#fff" stroke-width="1.5"/>
+                <text x="${x.toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="bold" fill="#042b57">${Math.round(v)}</text>
+                <text x="${x.toFixed(1)}" y="132" text-anchor="middle" font-size="9" fill="#475569">${escAttr(yrs[i])}</text>`;
+      }).join('');
+      document.getElementById('sub-prof-chart').innerHTML = `
+        <div style="font-size:11px; font-weight:800; color:var(--primary); margin-bottom:4px;">نمودار روند مصرف سالانه (m³/yr):</div>
+        <svg class="chart-svg" viewBox="0 0 350 142" style="background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
+          <line x1="25" y1="115" x2="330" y2="115" stroke="#cbd5e1"/>
+          ${yrs.length > 1 ? `<polyline points="${pts.join(' ')}" fill="none" stroke="#0284c7" stroke-width="2.5"/>` : ''}
+          ${dots}
+        </svg>`;
+      document.getElementById('sub-profile-card').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }
+
+    function showHighRiskSubsOnMap() {
+      const a = computeSubscribersAnalytics();
+      if (!a || !map) return showToast('ابتدا اکسل مشترکین را بارگذاری کنید');
+      if (subsRiskMapLayer) map.removeLayer(subsRiskMapLayer);
+      subsRiskMapLayer = L.layerGroup();
+      const risky = a.subscribers.filter(s => s.lat !== null && s.lon !== null && s.riskScore >= 20).slice(0, 1200);
+      if (!risky.length) return showToast('مشترک پرخطر دارای مختصات یافت نشد');
+
+      const b = L.latLngBounds([]);
+      risky.forEach(s => {
+        const col = s.flags.greenMismatch ? '#10b981' : (s.riskScore >= 45 ? '#ef4444' : '#f59e0b');
+        L.circleMarker([s.lat, s.lon], { pane: 'pane_facilities', radius: 7.5, color: '#fff', weight: 2, fillColor: col, fillOpacity: 0.95 })
+          .bindPopup(`<b>اولویت بازرسی NRW — اشتراک ${escAttr(s.subId)}</b><br/>نام: ${escAttr(s.name || '—')}<br/>ماهانه: ${s.latestMonthly.toFixed(1)} m³ | امتیاز ریسک: ${s.riskScore}<br/><span style="color:#b91c1c">${escAttr(s.reasons.join(' • '))}</span>`)
+          .addTo(subsRiskMapLayer);
+        b.extend([s.lat, s.lon]);
+      });
+      subsRiskMapLayer.addTo(map);
+      enterWorkspaceFromSubs();
+      setTimeout(() => { if (b.isValid()) map.fitBounds(b, { padding: [30, 30], maxZoom: 16 }); }, 160);
+      showToast(`${risky.length} مشترک پرخطر (اولویت کاهش NRW) روی نقشه نمایش داده شد 🗺️`);
+    }
+
+    function buildSubsReportHTML(forWord) {
+      const a = computeSubscribersAnalytics(), p = getProjectById(currentProjectId), logoSrc = forWord ? EMBEDDED_LOGO_B64 : 'logo.png';
+      if (!a) return '<p>داده‌ای برای گزارش مشترکین بارگذاری نشده است.</p>';
+      const topRisk = a.subscribers.filter(s => s.riskScore >= 25).slice(0, 80);
+      return `
+        <table style="width:100%; border-collapse:collapse; background:#042b57; color:#fff; margin-bottom:14px;">
+          <tr>
+            <td style="width:74px;padding:12px;text-align:center;border:none;"><img src="${logoSrc}" width="54" height="54" style="background:#fff;border-radius:50%;padding:4px;"/></td>
+            <td style="padding:12px;border:none;"><div style="font-size:15pt;font-weight:bold;">شرکت مهندسین مشاور سیال فناور طوس</div><div style="font-size:11pt;color:#bae6fd;">گزارش تحلیل ۵ ساله مشترکین و برنامه کاهش هدررفت ظاهری — ${escAttr(p.name)}</div></td>
+            <td style="padding:12px;border:none;text-align:left;font-size:9.5pt;">تاریخ: ${JalaliCal.todayJalaliStr()}<br/>سال‌ها: ${a.years.join('، ')}</td>
+          </tr>
+        </table>
+        <p style="font-size:10.5pt;"><b>کل مشترکین:</b> ${a.totalSubs.toLocaleString()} | <b>مصرف درآمدزا:</b> ${Math.round(a.annualBilledM3).toLocaleString()} m³/yr | <b>کنتورهای خراب/صفرمشکوک:</b> ${a.brokenZeroCnt} | <b>کنتورهای فرسوده (+۱۰ سال):</b> ${a.oldMeterCnt} | <b>پتانسیل بازیابی آب (NRW):</b> ${Math.round(a.recoverableM3).toLocaleString()} m³/yr</p>
+        <h3 style="color:#042b57;">لیست اولویت اول بازرسی و تعویض کنتور (${topRisk.length} مشترک برتر)</h3>
+        <table>
+          <thead><tr style="background:#e0f2fe;"><th>ردیف</th><th>شماره اشتراک</th><th>مشخصات</th><th>آدرس</th><th>کاربری</th><th>ماهانه (m³)</th><th>عمر</th><th>ریسک</th><th>علت اولویت بازرسی</th></tr></thead>
+          <tbody>${topRisk.map((s, i) => `<tr><td>${i+1}</td><td><b>${escAttr(s.subId)}</b></td><td>${escAttr(s.name)}</td><td>${escAttr((s.address||'').slice(0,35))}</td><td>${escAttr(s.usage)}</td><td>${s.latestMonthly.toFixed(1)}</td><td>${s.meterAge ?? '—'}</td><td><b>${s.riskScore}</b></td><td>${escAttr(s.reasons.join(' | '))}</td></tr>`).join('')}</tbody>
+        </table>`;
+    }
+    function exportSubsWord() { downloadWordDoc(buildSubsReportHTML(true), `SayalFanavarTous_Subscribers_NRW_${JalaliCal.todayGregorianStr()}.doc`); showToast('گزارش Word تحلیل مشترکین دانلود شد 📝'); }
+    function exportSubsPDF() { document.getElementById('print-report').innerHTML = buildSubsReportHTML(false); setTimeout(() => window.print(), 250); }
+    function exportSubsExcel() {
+      const a = computeSubscribersAnalytics(); if (!a) return showToast('ابتدا اکسل مشترکین را بارگذاری کنید');
+      const toRow = s => ({ 'شماره اشتراک': s.subId, 'مشخصات': s.name, 'آدرس': s.address, 'کاربری': s.usage, 'مصرف ماهانه (m3)': Number(s.latestMonthly.toFixed(1)), 'مصرف سالانه (m3)': Math.round(s.latestAnnual), 'وضعیت کنتور': s.status, 'عمر کنتور (سال)': s.meterAge ?? '', 'امتیاز ریسک': s.riskScore, 'پوشش سبز (%)': s.greenPct || 0, 'تشخیص NRW': s.reasons.join(' | '), 'Lat': s.lat ?? '', 'Lon': s.lon ?? '' });
+      downloadFile(buildSpreadsheetML([
+        { name: 'اولویت_اول_بازرسی_NRW', rows: a.subscribers.filter(s => s.riskScore >= 25).slice(0, 2000).map(toRow) },
+        { name: 'کنتور_خراب_و_صفرمشکوک', rows: a.subscribers.filter(s => s.flags.brokenZero).slice(0, 2000).map(toRow) },
+        { name: 'پارتو_پرمصرف_فرسوده', rows: a.subscribers.filter(s => s.flags.paretoOld).slice(0, 2000).map(toRow) },
+        { name: 'مغایرت_فضای_سبز', rows: a.subscribers.filter(s => s.flags.greenMismatch).slice(0, 2000).map(toRow) }
+      ]), `SayalFanavarTous_Subscribers_NRW_${JalaliCal.todayGregorianStr()}.xls`, 'application/vnd.ms-excel;charset=utf-8');
+      showToast('فایل اکسل چندشیته اولویت‌های کاهش NRW دانلود شد 📊');
+    }
+
+    // =========================================================================
+    // 19. OFFLINE GREEN SPACE & PIPELINE LEAK VEGETATION INDEX ENGINE (VARI/ExG/SAVI)
+    // =========================================================================
+    const vegState = {
+      overlay: null,
+      maskCanvas: null,
+      maskBounds: null,
+      leakLayer: null,
+      greenSubLayer: null,
+      saviPoints: [],      // Imported offline Sentinel-2 SAVI / NDMI points
+      subGreenMap: {}      // subId -> green %
+    };
+
+    function toggleVegPanel(forceVal) {
+      const p = document.getElementById('veg-panel');
+      const next = forceVal !== undefined ? forceVal : !p.classList.contains('open');
+      p.classList.toggle('open', next);
+      document.getElementById('btn-veg').classList.toggle('active', next);
+    }
+
+    function clearVegOverlay() {
+      if (vegState.overlay && map) { map.removeLayer(vegState.overlay); vegState.overlay = null; }
+      if (vegState.leakLayer && map) { map.removeLayer(vegState.leakLayer); vegState.leakLayer = null; }
+      if (vegState.greenSubLayer && map) { map.removeLayer(vegState.greenSubLayer); vegState.greenSubLayer = null; }
+      vegState.maskCanvas = null; vegState.maskBounds = null;
+      document.getElementById('veg-status-box').style.display = 'none';
+      showToast('لایه فضای سبز پاک شد');
+    }
+
+    function computePixelGreenMask(srcCanvas, mode, thresh) {
+      const W = srcCanvas.width, H = srcCanvas.height;
+      const srcCtx = srcCanvas.getContext('2d');
+      const imgData = srcCtx.getImageData(0, 0, W, H);
+      const d = imgData.data;
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = W; outCanvas.height = H;
+      const outCtx = outCanvas.getContext('2d');
+      const outImg = outCtx.createImageData(W, H);
+      const o = outImg.data;
+      const greenMask = new Uint8Array(W * H);
+      let greenPixels = 0, validPixels = 0;
+
+      for (let i = 0, p = 0; i < d.length; i += 4, p++) {
+        if (d[i + 3] < 20) continue;
+        validPixels++;
+        const r = d[i], g = d[i + 1], b = d[i + 2];
+        const sum = r + g + b + 1;
+        // VARI = (G - R) / (G + R - B + eps), ExG = (2G - R - B) / (R + G + B)
+        const vari = (g - r) / (g + r - b + 12);
+        const exg  = (2 * g - r - b) / sum;
+        let isGreen = false, strength = 0;
+
+        if (mode === 'VARI') { isGreen = (g > r + 4 && g > b + 2 && vari >= thresh); strength = vari; }
+        else if (mode === 'ExG') { isGreen = (g > r + 4 && exg >= thresh * 0.85); strength = exg; }
+        else { isGreen = (g > r + 4 && vari >= thresh * 0.85 && exg >= thresh * 0.65); strength = (vari + exg) / 2; }
+
+        if (isGreen) {
+          greenMask[p] = 1;
+          greenPixels++;
+          const intensity = Math.min(1, Math.max(0.35, strength * 3.5));
+          o[i]     = Math.round(16 + (1 - intensity) * 40);  // R
+          o[i + 1] = Math.round(185 + intensity * 65);       // G (vivid emerald)
+          o[i + 2] = Math.round(80 + (1 - intensity) * 30);  // B
+          o[i + 3] = Math.round(115 + intensity * 85);       // Alpha
+        }
+      }
+      outCtx.putImageData(outImg, 0, 0);
+      return { outCanvas, greenMask, W, H, greenPct: validPixels ? (greenPixels / validPixels) * 100 : 0 };
+    }
+
+    // Live Offline Pixel-Level Green Index (Reads Cached Esri Aerial Tiles directly from DOM/Cache!)
+    async function runLiveGreenIndex() {
+      if (!map) return showToast('ابتدا نقشه را باز کنید');
+      if (currentBasemapIdx !== 0) {
+        map.removeLayer(basemaps[currentBasemapIdx].layer);
+        currentBasemapIdx = 0;
+        basemaps[0].layer.addTo(map);
+      }
+      const mode = document.getElementById('veg-index-mode').value;
+      const thresh = parseFloat(document.getElementById('veg-thresh').value) || 0.08;
+      const statusBox = document.getElementById('veg-status-box');
+      statusBox.style.display = 'block';
+      statusBox.innerHTML = '⏳ در حال محاسبه پیکسل‌به‌پیکسل شاخص فضای سبز روی تصویر هوایی...';
+
+      const mapEl = document.getElementById('map');
+      const mapRect = mapEl.getBoundingClientRect();
+      const scale = 0.5; // Fast & smooth on iPad/Android/Windows
+      const cW = Math.max(160, Math.round(mapRect.width * scale));
+      const cH = Math.max(160, Math.round(mapRect.height * scale));
+
+      const compCanvas = document.createElement('canvas');
+      compCanvas.width = cW; compCanvas.height = cH;
+      const ctx = compCanvas.getContext('2d');
+
+      const tileImgs = Array.from(mapEl.querySelectorAll('.leaflet-tile-loaded'));
+      let drawn = 0;
+      for (const img of tileImgs) {
+        try {
+          const r = img.getBoundingClientRect();
+          if (r.width <= 0 || r.height <= 0) continue;
+          ctx.drawImage(img, (r.left - mapRect.left) * scale, (r.top - mapRect.top) * scale, r.width * scale, r.height * scale);
+          drawn++;
+        } catch {}
+      }
+
+      if (!drawn) {
+        statusBox.innerHTML = '⚠️ کاشی هوایی در نما یافت نشد. ابتدا نقشه هوایی را زوم کنید یا از دکمه «🛰️ ورود تصویر هوایی آفلاین» استفاده کنید.';
+        return;
+      }
+
+      try {
+        const res = computePixelGreenMask(compCanvas, mode, thresh);
+        const bounds = map.getBounds();
+        if (vegState.overlay) map.removeLayer(vegState.overlay);
+        vegState.overlay = L.imageOverlay(res.outCanvas.toDataURL('image/png'), bounds, { opacity: 0.78, interactive: false }).addTo(map);
+        vegState.maskCanvas = res;
+        vegState.maskBounds = bounds;
+        statusBox.innerHTML = `✅ شاخص <b>${mode}</b> روی تصویر هوایی محاسبه شد!<br/>پوشش فضای سبز در این محدوده: <b>${res.greenPct.toFixed(1)}٪</b> — اکنون می‌توانید دکمه‌های پایش نشتی خط انتقال یا مغایرت فضای سبز منازل را بزنید.`;
+      } catch (err) {
+        statusBox.innerHTML = `⚠️ مرورگر اجازه خواندن پیکسل مستقیم از این کاشی را نداد. برای اجرای ۱۰۰٪ آفلاین روی هر دستگاه، دکمه <b>«⬇️ ذخیره آفلاین نقشه»</b> را بزنید یا تصویر ماهواره‌ای / فایل SAVI را از دکمه پایین وارد کنید.`;
+      }
+    }
+
+    function sampleGreenPctAtLatLon(lat, lon, radiusPx = 5) {
+      if (!vegState.maskCanvas || !vegState.maskBounds) return 0;
+      const b = vegState.maskBounds;
+      if (!b.contains([lat, lon])) return 0;
+      const { greenMask, W, H } = vegState.maskCanvas;
+      const fx = (lon - b.getWest()) / (b.getEast() - b.getWest());
+      const fy = (b.getNorth() - lat) / (b.getNorth() - b.getSouth());
+      const cx = Math.round(fx * W), cy = Math.round(fy * H);
+      let hit = 0, tot = 0;
+      for (let dy = -radiusPx; dy <= radiusPx; dy++) {
+        for (let dx = -radiusPx; dx <= radiusPx; dx++) {
+          const x = cx + dx, y = cy + dy;
+          if (x >= 0 && x < W && y >= 0 && y < H) {
+            tot++;
+            if (greenMask[y * W + x]) hit++;
+          }
+        }
+      }
+      return tot ? Math.round((hit / tot) * 100) : 0;
+    }
+
+    // 1. Scan Transmission Lines / Pipes for Abnormal Green Space (Suspected Pipeline Leak!)
+    async function scanTransmissionLineLeaks() {
+      const pipeGJ = state.gisLayers['Pipe'];
+      if (!pipeGJ || !pipeGJ.features.length) return showToast('ابتدا فایل خطوط لوله (Pipe.geojson) را وارد کنید');
+      if (!vegState.maskCanvas && !vegState.saviPoints.length) await runLiveGreenIndex();
+      if (!vegState.maskCanvas && !vegState.saviPoints.length) return;
+
+      if (vegState.leakLayer) map.removeLayer(vegState.leakLayer);
+      vegState.leakLayer = L.layerGroup();
+
+      const suspects = [];
+      pipeGJ.features.forEach(f => {
+        const isTrans = /انتقال|اصلی|main|trans/i.test(String(f.properties.type || '')) || (parseInt(f.properties.diameter, 10) >= 150);
+        const lines = f.geometry.type === 'MultiLineString' ? f.geometry.coordinates : [f.geometry.coordinates];
+        lines.forEach(line => {
+          for (let i = 0; i < line.length; i += Math.max(1, Math.floor(line.length / 4))) {
+            const lon = line[i][0], lat = line[i][1];
+            let gPct = sampleGreenPctAtLatLon(lat, lon, 6);
+            // Also check imported Sentinel-2 SAVI/NDMI anomalies within 40m
+            if (vegState.saviPoints.length) {
+              const near = vegState.saviPoints.find(sp => haversineMeters(lat, lon, sp.lat, sp.lon) <= 45);
+              if (near) gPct = Math.max(gPct, Math.round((near.savi || 0.35) * 100));
+            }
+            if (gPct >= 22) {
+              suspects.push({ pipeId: f.properties._uid, type: f.properties.type || (isTrans ? 'خط انتقال/اصلی' : 'شبکه'), diam: f.properties.diameter || '؟', gPct, lat, lon, isTrans });
+              break;
+            }
+          }
+        });
+      });
+
+      suspects.sort((a, b) => (b.isTrans - a.isTrans) || (b.gPct - a.gPct));
+      const top = suspects.slice(0, 120);
+      top.forEach(sp => {
+        L.circleMarker([sp.lat, sp.lon], { pane: 'pane_facilities', radius: 9, color: '#fff', weight: 2.2, fillColor: '#059669', fillOpacity: 0.95 })
+          .bindPopup(`<b>💧 مشکوک به نشتی کنار خط (${escAttr(sp.type)})</b><br/>لوله: ${escAttr(sp.pipeId)} (Ø${escAttr(sp.diam)})<br/>شدت سبزینگی غیرعادی: <b>${sp.gPct}٪</b><br/>مختصات: ${sp.lat.toFixed(5)}, ${sp.lon.toFixed(5)}`)
+          .addTo(vegState.leakLayer);
+      });
+      vegState.leakLayer.addTo(map);
+
+      const st = document.getElementById('veg-status-box');
+      st.style.display = 'block';
+      st.innerHTML = `💧 پایش نشتی خطوط انجام شد: <b>${top.length} نقطه دارای سبزینگی قابل توجه کنار خطوط لوله</b> (سبز پررنگ) روی نقشه علامت‌گذاری شد.`;
+    }
+
+    // 2. Cross-Check House Yard Green Space against 5-Year Subscriber Billed Consumption!
+    async function scanHouseGreenVsSubscribers() {
+      const a = computeSubscribersAnalytics();
+      if (!a || !a.subscribers.length) return showToast('ابتدا اکسل مشترکین را وارد کنید');
+      if (!vegState.maskCanvas && !vegState.saviPoints.length) await runLiveGreenIndex();
+      if (!vegState.maskCanvas && !vegState.saviPoints.length) return;
+
+      if (vegState.greenSubLayer) map.removeLayer(vegState.greenSubLayer);
+      vegState.greenSubLayer = L.layerGroup();
+
+      let greenHomes = 0, mismatchHomes = 0;
+      a.subscribers.forEach(s => {
+        if (s.lat === null || s.lon === null) return;
+        let gPct = sampleGreenPctAtLatLon(s.lat, s.lon, 4);
+        if (vegState.saviPoints.length) {
+          const near = vegState.saviPoints.find(sp => haversineMeters(s.lat, s.lon, sp.lat, sp.lon) <= 25);
+          if (near) gPct = Math.max(gPct, Math.round((near.savi || 0.3) * 100));
+        }
+        if (gPct >= 15) {
+          greenHomes++;
+          vegState.subGreenMap[s.subId] = gPct;
+          const isLowBill = s.latestMonthly < a.medianDomMonthly * 0.5;
+          if (isLowBill) mismatchHomes++;
+          L.circleMarker([s.lat, s.lon], {
+            pane: 'pane_facilities', radius: isLowBill ? 8.5 : 5.5,
+            color: '#fff', weight: 2, fillColor: isLowBill ? '#dc2626' : '#22c55e', fillOpacity: 0.92
+          }).bindPopup(`<b>${isLowBill ? '🚨 مغایرت فضای سبز با قبض آب!' : '🏡 ملک دارای فضای سبز'}</b><br/>اشتراک: ${escAttr(s.subId)} (${escAttr(s.name || '—')})<br/>پوشش سبز حیاط: <b>${gPct}٪</b> | مصرف ماهانه: <b>${s.latestMonthly.toFixed(1)} m³</b>`)
+            .addTo(vegState.greenSubLayer);
+        }
+      });
+      vegState.greenSubLayer.addTo(map);
+      computeSubscribersAnalytics(); // Refresh risk scores with greenMismatch flags!
+
+      const st = document.getElementById('veg-status-box');
+      st.style.display = 'block';
+      st.innerHTML = `🏡 <b>${greenHomes} ملک دارای فضای سبز</b> در این محدوده شناسایی شد.<br/>🚨 <b style="color:#dc2626;">${mismatchHomes} مورد دارای فضای سبز با قبض آب ناچیز/صفر</b> (مشکوک به آبیاری غیرمجاز) به لیست بازرسی «👥 مشترکین» اضافه شدند!`;
+    }
+
+    // 3. Offline Importer for Sentinel-2 SAVI/NDMI GeoJSON, CSV, or Local Aerial Image!
+    async function handleOfflineVegImport(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      inputEl.value = '';
+      if (!file || !map) return;
+
+      const st = document.getElementById('veg-status-box');
+      st.style.display = 'block';
+
+      if (/\.(png|jpe?g)$/i.test(file.name)) {
+        const img = await loadImageSafe(file);
+        const c = document.createElement('canvas');
+        const sc = Math.min(1, 900 / Math.max(img.width, img.height));
+        c.width = Math.round(img.width * sc); c.height = Math.round(img.height * sc);
+        c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+        const mode = document.getElementById('veg-index-mode').value;
+        const thresh = parseFloat(document.getElementById('veg-thresh').value) || 0.08;
+        const res = computePixelGreenMask(c, mode, thresh);
+        const bounds = map.getBounds();
+        if (vegState.overlay) map.removeLayer(vegState.overlay);
+        vegState.overlay = L.imageOverlay(res.outCanvas.toDataURL('image/png'), bounds, { opacity: 0.8 }).addTo(map);
+        vegState.maskCanvas = res; vegState.maskBounds = bounds;
+        st.innerHTML = `✅ تصویر آفلاین «${escAttr(file.name)}» با شاخص <b>${mode}</b> پردازش شد (فضای سبز: <b>${res.greenPct.toFixed(1)}٪</b>).`;
+        return;
+      }
+
+      if (/\.(geo)?json$/i.test(file.name)) {
+        try {
+          const gj = JSON.parse(await file.text());
+          vegState.saviPoints = [];
+          const grp = L.geoJSON(gj, {
+            style: { color: '#10b981', weight: 2, fillColor: '#22c55e', fillOpacity: 0.45 },
+            pointToLayer: (f, ll) => {
+              const savi = parseFloat(f.properties?.SAVI || f.properties?.savi || f.properties?.NDVI || f.properties?.ndvi || f.properties?.NDMI || 0.35);
+              vegState.saviPoints.push({ lat: ll.lat, lon: ll.lng, savi });
+              return L.circleMarker(ll, { radius: 6, color: '#fff', weight: 1.5, fillColor: '#10b981', fillOpacity: 0.85 });
+            }
+          });
+          if (vegState.overlay) map.removeLayer(vegState.overlay);
+          vegState.overlay = grp.addTo(map);
+          if (grp.getBounds().isValid()) map.fitBounds(grp.getBounds(), { padding: [25, 25], maxZoom: 16 });
+          st.innerHTML = `🛰️ لایه آفلاین Sentinel-2 (<b>${escAttr(file.name)}</b>) با ${gj.features.length} عارضه روی نقشه بارگذاری شد ✓`;
+        } catch { st.innerHTML = '❌ فایل GeoJSON معتبر نیست'; }
+        return;
+      }
+
+      if (/\.csv$/i.test(file.name)) {
+        const rows = parseCSVText(await file.text());
+        vegState.saviPoints = [];
+        const grp = L.layerGroup();
+        const b = L.latLngBounds([]);
+        rows.forEach(r => {
+          const ll = extractLatLonFromRow(r, file.name);
+          if (!ll) return;
+          const savi = parseCoordVal(r.SAVI || r.savi || r.NDVI || r.ndvi || r.NDMI || r.ndmi || 0.35);
+          vegState.saviPoints.push({ lat: ll.lat, lon: ll.lon, savi });
+          L.circleMarker([ll.lat, ll.lon], { radius: 5, color: '#fff', weight: 1, fillColor: savi > 0.3 ? '#059669' : '#34d399', fillOpacity: 0.85 }).addTo(grp);
+          b.extend([ll.lat, ll.lon]);
+        });
+        if (vegState.overlay) map.removeLayer(vegState.overlay);
+        vegState.overlay = grp.addTo(map);
+        if (b.isValid()) map.fitBounds(b, { padding: [25, 25], maxZoom: 16 });
+        st.innerHTML = `🛰️ ${vegState.saviPoints.length} نقطه SAVI/NDMI از فایل CSV روی نقشه بارگذاری شد ✓`;
+      }
+    }
+
+    // Update Offline Tile Cache Counter on Startup
+    async function refreshOfflineCacheBadge() {
+      const el = document.getElementById('offline-cache-badge');
+      if (!el || typeof caches === 'undefined') return;
+      try {
+        const c = await caches.open('sayal-fanavar-tous-tiles-v8');
+        const keys = await c.keys();
+        el.textContent = `وضعیت آفلاین: آماده ✓ (${keys.length} قطعه نقشه هوایی در حافظه دستگاه ذخیره است)`;
+      } catch {}
     }
 
     async function bootstrap() {
@@ -5115,6 +6293,7 @@
       try { await loadMapLibraries(); initLeafletMap(); }
       catch { showToast('حالت آفلاین: ابزارها، شرح خدمات و جداول فعال هستند (برای نقشه یک‌بار اینترنت نیاز است)'); }
       await loadActiveProjectData();
+      refreshOfflineCacheBadge();
     }
 
     bootstrap();
