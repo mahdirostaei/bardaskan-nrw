@@ -1,6 +1,6 @@
-const APP_CACHE = 'sayal-fanavar-tous-app-v6';
-const LIB_CACHE = 'sayal-fanavar-tous-libs-v6';
-const TILE_CACHE = 'sayal-fanavar-tous-tiles-v6';
+const APP_CACHE = 'sayal-fanavar-tous-app-v7';
+const LIB_CACHE = 'sayal-fanavar-tous-libs-v7';
+const TILE_CACHE = 'sayal-fanavar-tous-tiles-v7';
 
 const CORE_ASSETS = [
   './',

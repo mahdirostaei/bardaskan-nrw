@@ -510,6 +510,187 @@
       .print-photos { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 8px; }
       .print-photos img { width: 245px; height: 184px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; }
     }
+
+    /* ==================== 5. LIQUID GLASS & CROSS-PLATFORM POLISH (v7) ==================== */
+    html, body {
+      height: 100%; height: 100dvh; width: 100%;
+      overscroll-behavior: none;
+    }
+    button, .tool-tile, .proj-card, .add-proj-card, .fab, .rank-item {
+      touch-action: manipulation;
+    }
+    /* Crisp cross-platform scrollbars for Windows / Desktop */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(148,163,184,0.12); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(14,165,233,0.42); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(2,132,199,0.68); }
+
+    /* Ambient luminous background for Liquid Glass depth on Home Screen */
+    #home-screen {
+      background:
+        radial-gradient(circle at 82% 8%, rgba(56,189,248,0.42) 0%, transparent 38%),
+        radial-gradient(circle at 12% 16%, rgba(14,165,233,0.34) 0%, transparent 42%),
+        linear-gradient(180deg, #032247 0%, #09589e 225px, #e8f1fb 225px, #eef5fc 100%);
+    }
+
+    /* Liquid Glass Topbar */
+    .topbar {
+      background: linear-gradient(135deg, rgba(4,43,87,0.84) 0%, rgba(10,83,148,0.82) 100%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border-bottom: 1px solid rgba(255,255,255,0.22);
+      box-shadow: 0 8px 28px rgba(2,24,51,0.22), inset 0 1px 0 rgba(255,255,255,0.28);
+    }
+
+    /* Liquid Glass Cards & Panels */
+    .panel-card, .proj-card, .phase-card {
+      background: linear-gradient(155deg, rgba(255,255,255,0.84) 0%, rgba(246,251,255,0.74) 100%);
+      backdrop-filter: blur(22px) saturate(185%);
+      -webkit-backdrop-filter: blur(22px) saturate(185%);
+      border: 1.5px solid rgba(255,255,255,0.78);
+      box-shadow:
+        0 10px 30px rgba(15,35,66,0.09),
+        0 2px 8px rgba(14,165,233,0.08),
+        inset 0 1.5px 1px rgba(255,255,255,0.95),
+        inset 0 -1px 2px rgba(14,165,233,0.12);
+    }
+    .proj-card { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+    .proj-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(4,43,87,0.14), inset 0 1.5px 1px rgba(255,255,255,0.98);
+    }
+
+    .add-proj-card {
+      background: linear-gradient(150deg, rgba(255,255,255,0.68), rgba(224,242,254,0.52));
+      backdrop-filter: blur(18px) saturate(180%);
+      -webkit-backdrop-filter: blur(18px) saturate(180%);
+      border: 2px dashed rgba(14,165,233,0.55);
+      box-shadow: inset 0 1.5px 1px rgba(255,255,255,0.9), 0 8px 24px rgba(14,165,233,0.09);
+      transition: transform .18s ease, background .18s ease;
+    }
+    .add-proj-card:hover { transform: translateY(-2px); background: rgba(240,249,255,0.85); }
+
+    /* Authentic Liquid Glass Icon Orbs & Squircles */
+    .home-logo, .brand-icon, .proj-icon-badge, .tool-ic, .sec-ic, .add-plus-circle {
+      position: relative;
+      overflow: hidden;
+      backdrop-filter: blur(14px) saturate(190%);
+      -webkit-backdrop-filter: blur(14px) saturate(190%);
+      border: 1.25px solid rgba(255,255,255,0.72);
+      box-shadow:
+        0 8px 18px rgba(4,43,87,0.16),
+        inset 0 2px 3px rgba(255,255,255,0.85),
+        inset 0 -2px 5px rgba(2,132,199,0.22);
+    }
+    .home-logo::after, .brand-icon::after, .proj-icon-badge::after, .tool-ic::after, .sec-ic::after, .add-plus-circle::after, .fab::after {
+      content: '';
+      position: absolute;
+      top: 0; left: -12%; right: -12%; height: 48%;
+      background: linear-gradient(180deg, rgba(255,255,255,0.62) 0%, rgba(255,255,255,0.08) 100%);
+      border-radius: 0 0 50% 50% / 0 0 100% 100%;
+      pointer-events: none;
+    }
+    .home-logo, .brand-icon {
+      background: linear-gradient(145deg, rgba(255,255,255,0.94), rgba(224,242,254,0.82));
+    }
+    .proj-icon-badge {
+      background: linear-gradient(145deg, rgba(56,189,248,0.88), rgba(3,105,161,0.92));
+    }
+    .add-plus-circle {
+      background: linear-gradient(145deg, rgba(56,189,248,0.92), rgba(2,132,199,0.92));
+    }
+
+    /* Liquid Glass Toolbox Tiles & Action Buttons */
+    .tool-tile {
+      background: linear-gradient(145deg, rgba(255,255,255,0.78) 0%, rgba(241,248,255,0.62) 100%);
+      backdrop-filter: blur(14px) saturate(175%);
+      -webkit-backdrop-filter: blur(14px) saturate(175%);
+      border: 1.25px solid rgba(255,255,255,0.82);
+      box-shadow: 0 4px 14px rgba(15,35,66,0.06), inset 0 1px 1px rgba(255,255,255,0.95);
+      transition: transform .16s ease, box-shadow .18s ease, border-color .18s ease;
+    }
+    .tool-tile:hover {
+      transform: translateY(-2px);
+      border-color: rgba(14,165,233,0.55);
+      box-shadow: 0 10px 22px rgba(14,165,233,0.14), inset 0 1.5px 1px rgba(255,255,255,0.98);
+    }
+
+    .proj-act-btn {
+      background: linear-gradient(145deg, rgba(255,255,255,0.85), rgba(241,245,249,0.72));
+      border: 1px solid rgba(203,213,225,0.75);
+      box-shadow: 0 2px 8px rgba(15,23,42,0.05), inset 0 1px 0 rgba(255,255,255,0.92);
+      transition: transform .14s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .proj-act-btn:hover { border-color: rgba(14,165,233,0.6); box-shadow: 0 5px 14px rgba(14,165,233,0.15); }
+    .proj-act-btn.primary {
+      background: linear-gradient(145deg, rgba(10,83,148,0.92), rgba(4,43,87,0.96));
+      box-shadow: 0 5px 14px rgba(4,43,87,0.28), inset 0 1px 1px rgba(255,255,255,0.38);
+    }
+
+    .btn-glass {
+      background: linear-gradient(145deg, rgba(255,255,255,0.24), rgba(255,255,255,0.11));
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border: 1px solid rgba(255,255,255,0.32);
+      box-shadow: inset 0 1px 0 rgba(255,255,255,0.35);
+    }
+    .btn-glass:hover { background: rgba(255,255,255,0.28); }
+
+    /* Liquid Glass Floating Map Action Buttons (FABs), Legend & Drawers */
+    .fab {
+      position: relative; overflow: hidden;
+      background: linear-gradient(145deg, rgba(255,255,255,0.82) 0%, rgba(236,247,255,0.68) 100%);
+      backdrop-filter: blur(20px) saturate(195%);
+      -webkit-backdrop-filter: blur(20px) saturate(195%);
+      border: 1.4px solid rgba(255,255,255,0.88);
+      box-shadow:
+        0 8px 22px rgba(4,43,87,0.22),
+        inset 0 1.5px 2px rgba(255,255,255,0.95),
+        inset 0 -2px 4px rgba(14,165,233,0.14);
+      transition: transform .15s ease, box-shadow .18s ease;
+    }
+    .fab:hover { transform: scale(1.06); box-shadow: 0 12px 26px rgba(4,43,87,0.28), inset 0 1.5px 2px rgba(255,255,255,1); }
+    .fab:active { transform: scale(0.94); }
+    .fab.active {
+      background: linear-gradient(145deg, rgba(14,165,233,0.92), rgba(2,132,199,0.95));
+      border-color: rgba(255,255,255,0.75);
+      color: #fff;
+    }
+
+    .legend-box, .elev-panel {
+      background: linear-gradient(155deg, rgba(255,255,255,0.82), rgba(240,249,255,0.74));
+      backdrop-filter: blur(20px) saturate(185%);
+      -webkit-backdrop-filter: blur(20px) saturate(185%);
+      border: 1.4px solid rgba(255,255,255,0.84);
+      box-shadow: 0 10px 28px rgba(4,43,87,0.18), inset 0 1.5px 1px rgba(255,255,255,0.92);
+    }
+    .drawer {
+      background: rgba(248,251,255,0.92);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+    }
+    .modal-card {
+      background: linear-gradient(160deg, rgba(255,255,255,0.94), rgba(243,249,255,0.9));
+      backdrop-filter: blur(24px) saturate(185%);
+      -webkit-backdrop-filter: blur(24px) saturate(185%);
+      border: 1.5px solid rgba(255,255,255,0.85);
+    }
+
+    /* Authentic Shapefile Iran Map Styling */
+    .iran-map-box {
+      background: radial-gradient(circle at 50% 42%, rgba(224,242,254,0.72) 0%, rgba(186,230,253,0.42) 100%);
+      border: 1.5px solid rgba(255,255,255,0.88);
+      box-shadow: inset 0 2px 10px rgba(2,132,199,0.12);
+      padding: 6px;
+    }
+    .iran-map-svg { max-height: 390px; }
+    .prov-path {
+      transition: fill .18s ease, filter .18s ease;
+      cursor: pointer;
+    }
+    .prov-path:hover {
+      fill: #bae6fd !important;
+      filter: drop-shadow(0 1px 3px rgba(2,132,199,0.32));
+    }
   </style>
 </head>
 <body>
@@ -564,7 +745,7 @@
             <span id="iran-proj-count" class="count-pill">۱ پروژه</span>
           </div>
           <div class="iran-map-box">
-            <svg id="iran-map-svg" class="iran-map-svg" viewBox="0 0 440 360" xmlns="http://www.w3.org/2000/svg"></svg>
+            <svg id="iran-map-svg" class="iran-map-svg" viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg"></svg>
           </div>
           <div id="iran-map-caption" style="font-size:11.5px; color:var(--muted); margin-top:8px; text-align:center;">
             با لمس هر استان یا پین پروژه روی نقشه، جزئیات و درصد پیشرفت آن نمایش داده می‌شود.
@@ -951,6 +1132,9 @@
     <button class="fab" title="ذخیره آفلاین نقشه این محدوده برای میدان" onclick="cacheCurrentViewportTiles()">
       <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
     </button>
+    <button class="fab" id="btn-fit-view" title="نمای کل کشور ایران / زوم روی لایه‌ها" onclick="toggleIranOrDataView()">
+      <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg>
+    </button>
     <button class="fab" title="تغییر نقشه پایه" onclick="cycleBasemap()">
       <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
     </button>
@@ -1003,10 +1187,11 @@
           </button>
           <div style="margin-top:8px; display:flex; align-items:center; justify-content:space-between; font-size:11.5px;">
             <label>زون UTM (برای مختصات متری):</label>
-            <select id="utm-zone-select" class="input" style="width:135px; padding:4px 7px; font-size:11.5px;">
-              <option value="40" selected>زون 40N (خراسان)</option>
-              <option value="39">زون 39N (مرکز/تهران)</option>
+            <select id="utm-zone-select" class="input" style="width:165px; padding:4px 7px; font-size:11.5px;">
+              <option value="AUTO" selected>خودکار (هوشمند کل ایران)</option>
               <option value="38">زون 38N (غرب ایران)</option>
+              <option value="39">زون 39N (مرکز/تهران/فارس)</option>
+              <option value="40">زون 40N (خراسان/کرمان)</option>
               <option value="41">زون 41N (شرق/سیستان)</option>
             </select>
           </div>
@@ -1220,7 +1405,7 @@
 
   <script>
     const EMBEDDED_LOGO_B64 = "data:image/png;base64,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";
-    const IRAN_MAP_GEO = {"provinces":[{"name":"آذربایجان غربی","pts":"71.7,92.3 56.0,106.7 55.4,106.2 43.6,82.6 36.7,60.0 29.8,37.5 43.2,30.1 53.6,35.9 71.7,92.3","cx":52.6,"cy":71.3},{"name":"آذربایجان شرقی","pts":"98.3,77.1 89.0,89.9 71.7,92.3 53.6,35.9 56.4,37.5 77.1,47.1 90.5,39.7 98.3,77.1","cx":78.6,"cy":62.1},{"name":"اردبیل","pts":"119.7,73.9 98.3,77.1 90.5,39.7 105.7,31.3 113.6,41.6 124.0,56.1 127.8,64.0 119.7,73.9","cx":105.6,"cy":48.9},{"name":"گیلان","pts":"119.7,73.9 127.8,64.0 129.3,67.2 144.1,76.4 158.9,82.0 160.0,82.6 157.0,85.8 131.1,95.6 119.7,73.9","cx":137.0,"cy":79.2},{"name":"زنجان","pts":"98.3,77.1 119.7,73.9 131.1,95.6 126.2,110.7 106.0,111.9 89.0,89.9 98.3,77.1","cx":110.4,"cy":92.8},{"name":"کردستان","pts":"71.7,92.3 89.0,89.9 106.0,111.9 98.9,131.5 66.0,125.3 70.2,119.5 56.0,106.7 71.7,92.3","cx":81.4,"cy":109.3},{"name":"کرمانشاه","pts":"98.9,131.5 101.8,142.5 96.4,153.6 57.1,150.2 56.4,149.2 58.4,135.9 66.0,125.3 98.9,131.5","cx":79.4,"cy":139.2},{"name":"ایلام","pts":"96.4,153.6 102.1,184.1 95.6,193.2 93.9,187.2 70.2,168.7 57.1,150.2 96.4,153.6","cx":90.4,"cy":176.4},{"name":"همدان","pts":"98.9,131.5 106.0,111.9 126.2,110.7 137.1,122.9 124.6,144.2 101.8,142.5 98.9,131.5","cx":117.5,"cy":127.2},{"name":"لرستان","pts":"101.8,142.5 124.6,144.2 137.9,170.9 135.6,175.0 102.1,184.1 96.4,153.6 101.8,142.5","cx":115.8,"cy":162.3},{"name":"قزوین","pts":"131.1,95.6 157.0,85.8 151.5,120.0 145.2,123.9 137.1,122.9 126.2,110.7 131.1,95.6","cx":141.4,"cy":103.2},{"name":"البرز","pts":"157.0,85.8 160.0,82.6 174.8,91.2 176.6,98.1 166.1,120.0 151.5,120.0 157.0,85.8","cx":162.3,"cy":109.0},{"name":"تهران","pts":"166.1,120.0 176.6,98.1 207.3,126.0 207.0,136.1 188.3,139.6 166.1,120.0","cx":180.0,"cy":109.0},{"name":"مازندران","pts":"220.6,91.4 207.3,126.0 176.6,98.1 174.8,91.2 176.6,92.2 198.3,91.8 219.7,88.4 220.6,91.4","cx":202.3,"cy":112.1},{"name":"گلستان","pts":"271.4,108.1 220.6,91.4 219.7,88.4 223.9,87.7 223.4,77.9 240.3,78.5 254.5,66.2 267.4,63.7 271.4,108.1","cx":246.4,"cy":83.1},{"name":"سمنان","pts":"207.3,126.0 220.6,91.4 271.4,108.1 281.3,122.3 281.9,139.7 274.5,152.3 224.3,154.5 207.0,136.1 207.3,126.0","cx":244.7,"cy":124.2},{"name":"قم","pts":"145.2,123.9 151.5,120.0 166.1,120.0 188.3,139.6 163.6,159.6 160.1,159.4 145.2,123.9","cx":166.0,"cy":149.5},{"name":"مرکزی","pts":"124.6,144.2 137.1,122.9 145.2,123.9 160.1,159.4 137.9,170.9 124.6,144.2","cx":142.6,"cy":151.8},{"name":"اصفهان","pts":"184.8,193.9 163.6,159.6 188.3,139.6 207.0,136.1 224.3,154.5 203.3,202.7 184.8,193.9","cx":194.4,"cy":176.8},{"name":"چهارمحال و بختیاری","pts":"137.9,170.9 160.1,159.4 163.6,159.6 184.8,193.9 147.7,203.6 135.6,175.0 137.9,170.9","cx":159.3,"cy":184.4},{"name":"خوزستان","pts":"102.1,184.1 135.6,175.0 147.7,203.6 140.7,226.4 129.3,221.0 117.5,230.2 105.7,220.0 99.8,207.7 95.6,193.2 102.1,184.1","cx":121.3,"cy":198.4},{"name":"کهگیلویه و بویراحمد","pts":"203.3,202.7 203.5,203.4 186.8,230.1 154.2,237.9 149.1,230.2 140.7,226.4 147.7,203.6 184.8,193.9 203.3,202.7","cx":170.2,"cy":215.0},{"name":"بوشهر","pts":"186.8,230.1 204.5,287.2 196.4,281.5 173.7,269.2 162.3,250.1 154.2,237.9 186.8,230.1","cx":182.0,"cy":259.7},{"name":"فارس","pts":"203.5,203.4 247.9,232.1 249.5,245.3 216.3,295.4 204.5,287.2 186.8,230.1 203.5,203.4","cx":216.8,"cy":266.2},{"name":"یزد","pts":"224.3,154.5 274.5,152.3 282.6,187.8 247.9,232.1 203.5,203.4 203.3,202.7 224.3,154.5","cx":241.7,"cy":195.2},{"name":"خراسان شمالی","pts":"281.3,122.3 271.4,108.1 267.4,63.7 270.3,63.1 290.9,62.1 312.6,70.3 326.5,75.3 281.3,122.3","cx":290.4,"cy":91.7},{"name":"خراسان رضوی","pts":"281.9,139.7 281.3,122.3 326.5,75.3 335.3,78.5 352.0,92.8 366.4,94.9 366.8,114.0 353.4,123.6 359.9,138.0 358.0,144.0 281.9,139.7","cx":332.6,"cy":104.4},{"name":"خراسان جنوبی","pts":"281.9,139.7 358.0,144.0 354.6,154.4 359.9,170.8 358.9,198.5 377.1,201.5 376.0,205.0 337.4,221.1 282.6,187.8 274.5,152.3 281.9,139.7","cx":320.2,"cy":179.3},{"name":"کرمان","pts":"282.6,187.8 337.4,221.1 312.9,274.3 249.5,245.3 247.9,232.1 282.6,187.8","cx":293.6,"cy":226.6},{"name":"هرمزگان","pts":"249.5,245.3 312.9,274.3 320.0,320.9 311.6,319.4 299.4,317.8 285.0,300.0 273.2,287.0 257.4,289.7 240.7,300.0 217.0,295.9 216.3,295.4 249.5,245.3","cx":270.0,"cy":280.7},{"name":"سیستان و بلوچستان","pts":"312.9,274.3 337.4,221.1 376.0,205.0 373.7,212.8 360.3,232.1 375.7,246.6 398.4,268.2 408.2,287.7 389.5,306.1 375.1,328.1 356.0,326.0 334.3,323.5 320.0,320.9 312.9,274.3","cx":353.8,"cy":257.4}],"caspian":"124.0,56.1 129.3,67.2 144.1,76.4 158.9,82.0 176.6,92.2 198.3,91.8 223.9,87.7 223.4,77.9 223.0,57.0 215.1,36.5 201.3,19.0 134.3,19.0 125.4,36.5 124.0,56.1","southSea":"117.5,230.2 129.3,221.0 149.1,230.2 162.3,250.1 173.7,269.2 196.4,281.5 217.0,295.9 240.7,300.0 257.4,289.7 273.2,287.0 285.0,300.0 299.4,317.8 311.6,319.4 334.3,323.5 356.0,326.0 375.1,328.1 414.1,339.9 96.8,339.9 102.7,251.8 117.5,230.2","urmia":"52.5,62.1 58.4,64.1 60.4,74.4 56.4,82.0 51.5,77.5 51.1,68.2","qeshm":"250.5,298.5 269.3,291.6 266.3,294.8 253.5,299.8"};
+    const IRAN_MAP_GEO = {"vb":[0,0,460,440],"box":[43.6,63.8,23.6,40.6,12.0],"provinces":[{"n":"سیستان و بلوچستان","c":"زاهدان","d":"M405.6,246.6L404.5,248.4L404.9,251.1L384.9,274.8L395.6,286.9L395.4,288.9L400.0,298.2L405.3,304.7L410.2,307.9L417.7,309.8L422.3,314.3L426.5,313.6L425.8,320.4L427.7,333.4L426.1,338.5L429.5,339.8L434.9,338.4L436.8,339.5L437.9,341.8L436.2,342.7L435.0,353.4L426.3,353.4L418.8,355.4L415.9,356.6L414.8,358.4L415.1,361.3L413.8,362.7L409.9,361.1L406.8,363.1L405.3,369.9L406.8,372.0L405.3,373.0L405.7,375.6L402.5,376.8L400.8,389.3L398.3,389.4L396.9,392.2L389.1,388.9L379.3,386.8L379.1,383.6L377.6,382.9L374.8,384.6L376.1,386.7L372.0,384.2L370.3,384.6L370.3,385.8L367.6,384.4L363.9,385.4L362.1,383.8L357.7,384.2L354.3,382.2L349.3,383.0L349.2,375.5L344.4,370.9L346.2,368.0L341.0,357.5L344.4,357.1L345.3,355.8L344.2,350.7L341.3,348.9L342.6,344.8L340.8,339.0L342.7,319.5L347.5,316.8L347.7,314.1L345.6,310.1L349.7,308.6L356.4,308.4L356.5,301.6L355.1,296.6L356.6,293.6L354.4,286.6L353.8,274.7L354.5,258.7L364.2,253.3L365.4,248.9L370.7,248.2L372.5,246.3L371.5,243.7L374.2,241.5L381.4,239.3L384.7,235.1L402.8,237.8L404.4,239.6Z","x":384.6,"y":313.6},{"n":"تهران","c":"تهران","d":"M187.2,123.8L195.3,130.3L198.7,130.1L204.5,126.1L218.4,129.5L201.8,140.8L192.3,135.1L192.1,139.9L190.8,142.4L194.2,147.1L192.6,152.4L182.3,146.4L174.7,144.6L169.4,145.2L171.0,137.9L158.1,135.1L158.9,133.3L173.8,131.4L173.8,129.2L177.0,126.1L180.7,127.2L181.6,121.2Z","x":179.1,"y":136.8},{"n":"یزد","c":"یزد","d":"M266.8,189.2L275.4,203.0L283.8,207.4L294.1,220.2L292.7,222.7L292.2,229.5L285.3,233.3L280.5,232.9L278.2,237.9L266.8,243.2L257.0,246.3L252.2,245.2L248.1,246.6L248.6,257.1L243.9,262.0L248.5,267.1L248.7,280.5L241.7,281.3L238.5,275.9L238.6,272.8L233.8,266.5L235.2,262.8L234.5,256.5L224.9,253.4L223.4,251.3L214.1,246.3L211.5,242.5L214.2,240.5L214.4,238.6L210.6,234.8L215.5,234.6L219.3,232.5L215.1,226.0L216.3,214.2L215.3,210.0L219.2,207.1L224.2,205.6L233.1,205.7L235.6,202.9L241.4,200.5L244.1,196.7L252.7,196.4L256.0,193.6L258.1,194.9L264.5,189.5Z","x":245.5,"y":235.2},{"n":"زنجان","c":"زنجان","d":"M115.7,94.1L119.5,97.6L123.2,95.6L124.3,96.7L127.1,95.8L130.2,98.8L134.7,104.6L132.8,106.1L130.7,105.9L128.1,111.3L131.1,114.1L138.0,116.5L137.6,123.3L130.3,126.4L129.7,127.7L126.5,125.1L122.8,130.4L123.7,132.4L122.5,135.6L111.3,131.2L111.0,129.9L108.3,129.4L107.1,126.3L104.6,126.9L107.0,125.2L105.2,124.6L107.1,121.2L105.9,116.9L94.3,114.5L91.8,107.8L89.2,105.2L96.4,100.1L96.9,98.5L98.6,99.2L99.9,97.7L102.2,98.2L103.8,96.0L107.2,97.1L110.3,94.6Z","x":116.4,"y":114.8},{"n":"خوزستان","c":"اهواز","d":"M113.2,198.1L120.4,198.5L122.5,200.7L123.5,198.8L126.4,200.8L128.7,200.1L136.5,201.8L148.2,214.7L148.9,218.0L158.2,228.2L158.3,230.9L159.8,231.9L155.6,236.2L156.7,238.3L149.4,240.9L149.9,243.9L147.8,247.7L151.4,250.9L154.8,249.3L155.4,252.7L159.0,253.7L161.6,256.4L161.1,258.4L158.5,258.6L161.4,261.8L161.5,267.3L154.7,264.3L152.6,267.6L149.0,266.3L140.6,271.4L139.2,270.0L139.2,267.9L133.8,268.1L133.6,265.1L132.5,266.3L128.7,264.9L126.7,261.8L125.4,263.7L127.3,267.1L126.6,271.3L122.3,274.3L116.8,271.5L115.1,268.5L115.5,266.3L112.7,263.2L111.2,263.5L110.4,261.0L107.0,260.0L106.9,249.3L100.3,249.4L100.0,237.1L104.0,227.7L99.7,221.3L103.4,219.2L107.9,213.7L107.3,209.6L104.8,208.6L106.7,207.4L106.3,206.3L108.9,205.6L108.0,202.7L109.8,200.1L110.9,200.4Z","x":128.0,"y":236.2},{"n":"کهگیلویه و بویراحمد","c":"یاسوج","d":"M158.6,236.7L164.2,236.5L174.8,243.1L176.6,241.4L178.6,242.0L179.9,247.0L190.9,256.5L190.0,260.2L188.0,262.2L185.2,260.4L180.1,259.8L179.4,257.6L175.5,255.4L174.9,257.5L178.2,262.0L176.9,263.2L177.6,264.5L170.9,267.6L168.7,272.1L165.0,271.5L162.4,273.0L161.7,272.0L162.8,268.2L161.4,266.9L161.4,261.8L158.5,258.6L161.0,258.5L161.6,256.6L159.0,253.7L155.4,252.7L154.8,249.3L151.4,250.9L147.8,247.7L149.9,243.9L149.4,240.9L156.3,238.7L155.6,236.5L156.6,235.2Z","x":173.9,"y":254.2},{"n":"کردستان","c":"سنندج","d":"M70.7,115.3L80.9,114.1L83.8,116.7L89.6,118.6L93.3,117.4L93.6,113.9L105.9,116.8L107.1,121.2L105.2,124.6L107.0,125.2L104.4,126.7L107.2,126.3L108.3,129.4L112.6,131.4L104.6,135.6L111.1,145.0L111.1,149.0L104.4,150.9L101.7,147.6L94.4,147.6L92.2,149.2L92.0,150.8L88.9,149.8L89.2,151.4L87.1,151.9L88.2,153.8L86.7,154.4L87.5,155.0L80.4,155.3L80.0,153.0L75.6,150.7L71.9,145.0L67.5,142.1L63.8,137.2L64.4,132.4L70.1,131.2L71.5,129.0L67.7,129.5L66.0,127.8L59.0,129.4L54.4,124.6L54.5,122.7L56.9,122.0L57.4,118.8L63.3,118.3L62.9,115.2L63.8,114.2L67.8,113.3Z","x":85.8,"y":134.4},{"n":"لرستان","c":"خرم آباد","d":"M105.1,167.6L108.0,168.2L110.8,171.4L115.3,173.5L117.4,173.3L118.5,170.9L119.8,172.0L122.6,170.5L125.6,173.5L130.2,173.2L127.6,175.1L128.6,176.2L128.1,179.1L128.9,181.3L132.3,181.1L133.1,183.2L135.9,182.3L136.1,180.2L139.9,181.2L141.9,179.8L141.5,182.1L145.8,187.2L150.6,189.0L147.3,193.3L148.4,196.3L143.3,196.4L142.6,197.7L143.8,198.4L142.3,198.6L144.7,202.3L139.7,204.7L136.5,201.8L128.7,200.1L126.4,200.8L123.5,198.8L122.4,200.7L120.5,198.5L113.2,198.1L108.0,202.7L108.9,205.6L106.3,206.3L105.0,204.7L107.2,203.1L105.6,200.4L85.7,188.6L85.7,187.3L81.9,184.5L82.9,182.8L86.2,183.7L86.9,180.6L94.3,180.0L96.4,177.8L96.5,174.3L94.8,171.5L96.1,172.0L96.7,169.8L100.6,166.8L100.6,164.3Z","x":113.9,"y":185.3},{"n":"مرکزی","c":"اراک","d":"M161.5,135.5L171.0,137.9L169.8,143.5L164.7,148.8L165.4,152.3L160.8,152.5L158.9,155.2L153.8,153.5L152.2,159.6L153.5,162.0L157.6,162.8L160.0,168.7L164.3,167.2L169.6,168.8L172.9,173.1L172.6,178.4L169.5,180.7L165.3,180.2L162.4,182.7L155.2,183.3L154.3,185.0L149.8,186.1L148.8,188.6L142.6,183.6L141.4,181.8L141.9,179.8L139.9,181.2L136.1,180.2L136.5,181.3L134.5,183.4L133.0,183.2L131.4,180.6L128.9,181.3L127.8,177.7L128.6,176.1L127.6,175.1L132.7,170.8L130.9,169.7L131.5,167.5L127.6,163.9L129.9,161.3L128.7,158.9L131.5,158.8L130.9,155.3L132.1,152.5L136.9,151.2L137.8,149.1L134.5,148.0L135.6,147.0L137.8,148.1L138.5,146.8L138.9,144.7L136.4,142.2L137.3,139.6L143.4,138.1L143.6,136.0L150.6,136.8Z","x":141.3,"y":161.8},{"n":"مازندران","c":"ساری","d":"M163.1,101.0L173.9,106.6L191.3,110.6L219.2,104.2L232.0,102.5L225.1,104.3L229.0,105.6L233.2,105.3L233.3,108.0L238.5,109.4L239.2,112.4L234.9,113.9L233.8,115.5L235.3,116.8L235.0,118.1L229.8,122.0L223.2,123.0L219.8,126.4L216.2,126.7L214.8,128.6L204.1,126.1L198.7,130.1L195.3,130.3L184.3,122.3L168.9,117.5L167.5,113.9L158.0,109.0L159.5,106.8L159.5,103.7Z","x":201.3,"y":115.7},{"n":"قزوین","c":"قزوین","d":"M134.7,104.6L139.1,109.7L144.2,110.6L155.5,108.0L167.5,113.9L168.8,116.8L159.5,116.9L159.8,118.6L165.1,121.8L159.3,124.7L156.0,129.9L155.6,133.2L154.0,133.8L155.4,135.8L143.5,136.0L143.5,138.1L139.4,139.4L132.1,137.0L129.7,134.0L122.8,130.9L124.0,127.5L126.5,125.1L129.8,127.7L130.3,126.4L136.4,124.5L137.9,122.8L138.0,116.5L131.1,114.1L128.1,111.2L131.0,105.7L132.8,106.1Z","x":150.9,"y":122.0},{"n":"قم","c":"قم","d":"M179.5,145.6L192.6,152.4L189.9,161.2L173.5,163.4L172.0,164.5L171.8,167.9L170.1,169.7L167.7,167.7L164.4,167.3L160.0,168.7L157.6,162.8L153.5,162.0L152.2,159.6L153.8,153.5L158.9,155.2L160.8,152.5L165.4,152.3L164.7,148.8L168.9,144.9Z","x":171.9,"y":157.2},{"n":"سمنان","c":"سمنان","d":"M278.0,95.2L279.9,94.4L281.1,96.2L279.7,97.2L280.6,98.8L279.2,100.3L280.0,104.2L284.5,102.6L287.5,106.1L287.5,107.9L296.3,107.5L296.4,109.5L298.4,110.5L298.4,111.9L295.0,115.1L297.2,118.7L295.1,124.7L295.3,127.8L302.3,135.8L301.2,138.7L302.4,141.2L301.2,144.0L298.3,144.3L295.2,147.6L290.9,148.3L288.7,150.3L278.0,167.5L212.4,167.5L205.0,163.5L196.9,163.8L189.9,161.2L194.1,149.0L194.1,146.8L190.8,142.4L192.1,139.9L192.3,135.1L201.9,140.8L218.4,129.5L215.5,128.8L216.1,126.8L219.8,126.4L222.7,123.2L229.6,122.1L234.1,119.0L235.4,117.0L233.8,115.5L235.1,113.7L247.8,111.8L250.5,109.5L253.8,109.8L258.4,105.8L266.7,104.6L270.3,101.8L273.8,93.3L277.7,92.0Z","x":257.3,"y":129.8},{"n":"گلستان","c":"گرگان","d":"M275.8,72.6L286.1,73.6L286.4,77.8L284.4,79.1L281.0,86.1L280.1,91.1L273.8,93.3L270.2,102.0L266.7,104.6L258.3,105.9L253.8,109.8L250.5,109.5L247.7,111.9L239.2,112.4L238.5,109.4L233.2,107.9L233.2,105.3L237.4,103.9L237.3,101.1L235.9,100.6L236.8,99.6L234.4,91.6L241.9,92.1L249.3,88.8L251.3,89.2L253.9,87.2L254.5,82.3L261.2,76.9L267.4,73.6Z","x":254.9,"y":92.5},{"n":"همدان","c":"همدان","d":"M123.3,131.2L131.6,135.3L132.1,137.0L138.0,138.6L136.4,142.2L138.9,144.9L137.8,148.1L134.6,147.6L135.0,148.9L137.8,149.1L136.9,151.2L132.1,152.5L130.9,155.3L131.4,158.9L128.7,159.0L129.9,161.3L127.6,164.1L131.5,167.5L130.9,169.6L132.4,171.3L130.7,173.1L125.7,173.5L122.8,170.5L119.7,172.0L118.5,170.9L117.4,173.3L115.3,173.5L110.8,171.4L108.0,168.2L105.0,167.6L106.9,163.7L108.8,163.3L109.2,160.6L108.0,158.2L107.0,159.1L104.2,158.1L102.7,153.0L105.1,151.8L105.9,149.7L110.1,149.8L111.4,146.8L104.7,135.3L112.5,131.4L122.4,135.6Z","x":119.0,"y":152.3},{"n":"هرمزگان","c":"بندرعباس","d":"M236.0,355.3L237.3,356.9L234.5,356.7L234.3,355.8ZM283.4,345.0L285.7,346.3L283.5,346.9L278.4,352.4L276.6,351.3L264.0,355.7L263.7,353.2L271.0,351.4L273.3,346.4L277.2,347.3ZM280.8,299.0L280.6,311.0L282.0,314.5L289.4,317.1L293.9,316.8L296.2,313.8L301.2,314.3L301.4,320.9L305.3,322.8L310.1,322.9L311.5,325.4L308.0,327.7L306.1,330.9L309.1,330.8L308.1,335.8L309.2,337.7L313.1,340.2L318.3,346.1L331.9,351.2L336.8,355.8L341.0,357.5L346.2,368.0L344.4,370.9L349.2,375.5L349.3,383.0L345.1,383.7L339.9,379.6L330.9,379.2L325.7,380.4L321.6,376.7L317.8,378.2L317.2,375.6L307.8,374.5L305.3,368.0L306.1,365.2L304.1,363.1L302.4,358.2L302.4,351.7L299.5,345.8L300.9,344.4L298.7,344.3L296.5,341.2L287.7,340.0L282.6,341.1L278.6,344.3L271.9,345.3L270.3,346.9L270.2,349.4L268.2,350.8L263.6,350.1L254.8,356.5L249.9,357.0L248.6,354.8L244.9,354.4L243.5,351.6L236.7,350.6L230.5,352.1L225.5,348.5L224.8,345.3L213.9,341.4L209.1,338.1L213.6,336.6L222.4,340.0L223.7,342.1L225.5,342.3L226.5,340.9L232.1,343.6L237.0,339.4L235.9,336.2L239.7,334.5L248.7,333.4L261.2,334.1L270.6,325.1L266.7,320.5L267.9,306.8L263.5,302.0L269.6,303.3Z","x":258.8,"y":341.3},{"n":"ایلام","c":"ایلام","d":"M65.0,172.6L69.7,174.6L70.1,173.6L78.9,179.5L82.4,180.0L85.0,179.8L86.5,177.5L91.9,178.6L93.8,176.9L92.3,174.4L95.9,175.0L96.5,177.6L94.3,180.0L86.9,180.6L86.2,183.7L82.9,182.8L82.0,184.5L85.7,187.3L85.7,188.6L106.8,201.8L107.1,203.6L105.0,204.7L106.7,207.4L104.8,208.6L107.3,209.7L107.9,213.6L106.5,215.8L99.7,221.3L96.8,219.0L97.5,216.9L93.6,210.9L88.9,211.2L73.6,199.7L66.0,198.7L65.7,197.2L67.2,196.0L64.7,194.5L66.3,194.8L68.0,192.9L65.5,189.1L56.7,181.2L58.7,180.6L60.6,177.2L62.4,177.3L60.5,175.2L60.8,173.7L63.1,174.2Z","x":82.6,"y":197.0},{"n":"کرمان","c":"کرمان","d":"M328.6,233.3L345.9,246.8L346.1,249.1L354.6,259.1L353.7,274.4L354.4,286.6L356.6,293.6L355.1,296.6L356.5,301.6L356.5,308.4L349.7,308.6L345.6,310.1L347.7,314.1L347.5,316.8L342.7,319.5L340.8,339.8L342.6,344.8L341.3,348.9L344.2,350.7L345.3,355.8L344.3,357.1L337.7,356.2L331.9,351.2L327.0,350.2L322.7,346.9L318.5,346.2L313.1,340.2L309.9,338.5L308.1,336.0L309.1,330.8L306.1,330.9L308.0,327.7L311.5,325.4L310.1,322.9L305.3,322.8L301.4,320.9L301.2,314.3L296.2,313.8L293.9,316.8L289.4,317.1L282.2,314.7L280.6,311.0L280.9,298.8L269.6,303.3L263.5,302.0L263.2,298.8L259.3,296.2L262.0,290.0L254.3,281.5L248.7,280.6L248.5,267.1L243.9,262.1L248.6,257.1L248.3,246.5L252.2,245.2L257.0,246.3L274.2,240.0L278.3,237.8L280.5,232.9L285.3,233.3L292.2,229.5L293.1,224.2L301.2,223.8L321.4,229.7Z","x":308.6,"y":290.4},{"n":"کرمانشاه","c":"کرمانشاه","d":"M67.5,142.1L71.9,145.0L76.0,151.0L80.0,153.0L80.7,155.5L87.5,155.0L86.7,154.4L88.2,153.8L87.1,151.8L89.2,151.4L89.1,149.8L92.0,150.8L93.8,147.8L101.7,147.6L103.6,148.9L102.7,149.5L103.4,150.4L105.4,150.9L102.7,153.0L104.1,157.8L107.0,159.1L108.0,158.2L109.3,162.2L104.8,167.2L100.5,164.4L100.6,166.8L96.7,169.8L96.1,172.0L94.8,171.4L96.4,174.8L92.3,174.4L93.8,176.9L91.9,178.7L87.7,177.4L85.4,178.1L84.9,179.8L79.6,179.8L70.1,173.6L69.6,174.6L65.0,172.6L63.1,174.2L60.8,173.8L60.5,175.2L62.4,177.3L60.6,177.2L58.7,180.6L56.7,181.2L53.0,175.0L50.9,174.3L54.5,169.8L54.8,166.5L52.7,165.2L51.5,162.3L53.3,161.7L53.6,158.7L58.1,160.3L56.2,155.8L57.0,153.6L58.9,152.9L59.2,151.2L60.8,151.6L62.4,146.8L65.3,148.2L68.1,146.5L67.4,145.2L68.4,144.2L66.5,143.3Z","x":81.1,"y":161.6},{"n":"خراسان شمالی","c":"بجنورد","d":"M296.2,69.0L302.1,71.2L306.5,68.9L309.4,73.6L308.9,76.0L326.5,80.9L329.6,84.0L330.8,86.2L329.9,91.4L332.3,94.0L328.4,95.6L326.6,98.1L329.6,100.2L328.7,102.1L325.0,103.3L324.7,109.9L320.2,109.9L313.3,106.3L301.9,103.3L294.4,105.4L290.5,108.4L287.5,107.9L287.5,106.1L284.5,102.6L280.0,104.2L279.2,100.3L280.6,98.8L279.7,97.2L281.1,96.2L279.9,94.4L277.7,95.0L277.7,92.0L280.1,91.1L281.0,86.1L284.4,79.1L286.4,77.8L286.6,71.3L288.7,69.4Z","x":305.2,"y":89.6},{"n":"خراسان رضوی","c":"مشهد","d":"M338.5,84.5L340.5,82.9L348.8,87.5L351.7,87.3L354.5,94.9L357.1,95.4L357.7,97.1L360.8,97.0L366.5,99.4L373.5,109.2L390.9,109.3L390.7,116.8L392.6,121.6L390.1,125.5L392.9,127.3L392.4,132.4L393.8,136.1L391.8,139.3L391.9,141.9L389.8,142.6L391.0,147.0L389.0,150.7L387.7,157.9L382.1,160.7L386.0,166.2L380.9,165.8L376.3,171.4L377.0,173.6L373.2,174.0L369.1,177.0L366.0,173.4L357.8,173.1L356.3,171.0L350.2,169.9L338.2,171.0L336.4,173.0L330.2,165.9L324.6,167.8L318.1,165.2L313.3,159.0L318.3,153.6L312.5,147.4L304.2,147.5L297.7,150.2L297.0,152.7L294.1,155.2L289.4,156.8L284.7,156.2L290.3,148.8L295.2,147.6L298.3,144.3L301.2,144.0L302.4,141.2L301.2,138.7L302.3,135.8L295.3,127.8L295.1,124.7L297.2,118.7L295.0,115.1L297.4,113.3L298.4,110.6L296.4,109.5L296.3,107.5L291.5,107.8L294.4,105.4L301.9,103.3L313.3,106.3L320.2,109.9L324.6,110.0L325.0,103.3L328.7,102.1L329.6,100.2L326.6,98.1L328.4,95.6L332.3,94.0L329.9,91.4L330.8,86.2L329.6,84.0L333.3,84.7L334.9,82.8Z","x":344.9,"y":129.9},{"n":"خراسان جنوبی","c":"بیرجند","d":"M304.2,147.5L313.3,147.6L318.3,153.6L313.3,159.0L318.1,165.2L324.6,167.8L330.2,165.9L336.5,173.0L338.2,171.0L350.2,169.9L356.3,171.0L357.8,173.1L366.0,173.4L369.1,177.0L373.2,174.0L377.0,173.6L377.8,180.2L380.4,184.9L386.5,185.5L384.4,186.0L384.8,187.7L378.7,194.8L385.1,217.5L383.7,225.1L384.5,235.8L381.2,239.5L374.2,241.5L371.7,243.5L372.4,246.4L370.4,248.3L365.4,248.9L364.7,252.8L362.5,254.6L354.5,258.7L346.1,249.1L345.7,246.6L325.2,231.3L300.4,223.6L292.7,224.4L294.1,220.3L291.9,217.1L283.8,207.4L275.4,203.0L266.6,189.1L268.9,185.2L268.7,167.5L278.0,167.5L284.7,156.2L289.4,156.8L294.1,155.2L297.0,152.7L297.7,150.2Z","x":328.0,"y":202.7},{"n":"البرز","c":"البرز","d":"M159.8,116.5L181.4,121.0L180.8,127.0L177.0,126.1L173.8,129.2L173.8,131.4L158.9,133.3L158.1,135.1L155.4,135.8L154.0,133.8L155.6,133.2L156.0,129.9L159.3,124.7L165.1,121.8L159.8,118.6Z","x":169.8,"y":126.0},{"n":"اردبیل","c":"اردبیل","d":"M106.0,33.7L114.8,41.9L109.8,44.6L110.1,46.2L113.5,48.4L114.1,50.8L107.3,53.4L107.3,55.0L112.2,57.9L113.7,60.9L116.7,60.8L119.5,64.5L119.5,67.0L121.4,68.5L121.7,71.9L119.3,77.9L119.8,80.5L121.1,81.0L119.9,83.3L123.2,89.4L126.7,92.4L127.1,95.8L125.7,96.6L123.2,95.6L119.5,97.6L110.3,90.1L110.4,88.5L108.4,87.7L108.6,85.8L107.4,85.1L110.2,80.3L107.1,78.2L104.7,78.8L105.6,76.9L104.0,75.6L102.2,69.5L95.7,71.2L95.6,69.7L91.6,68.2L97.5,60.6L94.4,57.3L98.0,55.5L96.2,53.3L97.3,51.8L96.1,51.3L96.2,44.0L94.6,43.4L93.5,39.8Z","x":106.6,"y":65.6},{"n":"آذربایجان شرقی","c":"تبریز","d":"M89.2,105.2L88.4,104.1L85.5,106.3L82.8,105.5L83.2,102.5L81.1,98.8L74.1,99.5L74.9,97.7L73.7,97.5L68.1,101.6L63.8,96.1L58.7,95.6L58.7,93.6L62.8,91.1L56.5,84.6L59.4,84.9L59.9,83.7L55.7,81.2L53.2,82.5L51.9,81.6L51.0,78.4L53.7,76.6L53.2,72.3L49.9,69.4L44.5,69.2L44.0,67.4L49.5,63.8L47.3,59.3L47.9,54.6L50.3,52.0L54.5,51.7L66.6,55.1L71.1,53.3L75.4,54.3L81.9,47.8L85.7,47.1L87.8,44.1L93.0,40.8L96.2,44.0L96.1,51.3L97.3,51.8L96.2,53.3L98.0,55.7L94.3,57.7L97.5,60.6L91.6,68.2L95.6,69.7L95.7,71.2L102.3,69.6L104.0,75.6L105.6,76.9L104.7,78.8L107.1,78.2L110.2,80.3L107.5,84.2L108.7,86.2L108.1,87.2L110.4,88.5L110.3,90.1L114.4,93.9L110.3,94.6L107.2,97.1L104.2,95.9L102.2,98.2L96.9,98.5L96.4,100.1Z","x":78.6,"y":73.7},{"n":"آذربایجان غربی","c":"ارومیه","d":"M52.1,51.4L47.9,54.6L47.3,59.4L49.5,63.8L44.1,67.3L44.5,69.2L42.2,71.8L46.7,72.7L46.3,74.8L43.6,75.9L43.2,77.4L44.0,79.3L47.8,81.7L47.3,84.2L49.9,95.2L55.3,98.2L57.4,93.0L59.3,94.5L58.7,95.7L64.8,96.8L68.1,101.6L73.7,97.5L74.9,97.7L74.1,99.5L81.1,98.8L83.2,102.5L82.8,105.5L85.5,106.3L88.4,104.1L91.8,107.8L94.0,116.3L92.6,118.2L87.3,118.4L80.9,114.1L70.9,115.4L66.2,113.4L63.0,115.1L62.9,118.6L57.3,118.9L56.9,122.0L54.5,122.7L54.4,124.6L49.8,124.8L50.5,122.5L48.1,118.4L48.1,114.9L44.0,114.1L42.3,111.4L43.7,109.1L42.9,106.4L38.7,105.2L40.1,103.5L40.2,99.8L36.8,97.3L37.9,92.6L33.2,89.2L33.9,85.4L32.9,84.3L33.9,82.3L32.6,81.0L30.4,81.3L29.0,79.0L25.5,78.4L29.1,69.9L31.2,67.9L30.3,66.3L27.3,66.3L27.5,60.6L26.2,58.2L27.0,55.7L24.3,51.2L25.4,48.8L22.7,46.2L22.9,44.2L21.5,42.0L29.9,41.0L31.1,34.3L34.0,32.2L39.6,36.2L41.0,40.1L44.1,42.5L45.4,46.1L49.9,47.0Z","x":35.9,"y":78.8},{"n":"بوشهر","c":"بوشهر","d":"M154.7,264.3L162.8,268.4L161.8,272.2L165.6,274.5L164.3,276.0L177.7,278.7L178.8,283.8L184.5,286.3L192.5,300.1L196.3,316.1L201.7,320.4L205.9,330.3L213.6,336.6L209.1,338.1L205.7,335.5L207.6,335.1L207.8,333.8L202.7,329.1L197.6,327.7L194.3,324.3L184.3,324.1L178.2,319.9L177.7,314.7L173.7,308.3L172.3,300.2L169.3,300.3L167.5,297.8L168.2,295.9L170.1,297.3L170.3,294.2L168.1,292.5L164.7,292.7L164.3,285.2L153.2,272.6L153.7,270.4L152.6,267.6Z","x":182.6,"y":301.2},{"n":"چهارمحال و بختیاری","c":"شهرکرد","d":"M144.7,203.3L150.2,207.1L153.6,206.3L157.2,209.4L160.8,208.0L161.3,207.0L160.1,206.3L161.5,205.0L162.4,205.9L169.3,205.3L171.7,209.1L171.4,213.0L179.3,219.1L181.0,222.4L180.6,225.8L177.9,227.1L179.9,229.6L178.3,230.5L177.3,235.7L178.6,237.2L178.9,242.1L176.7,241.4L175.3,243.2L172.5,242.5L170.3,239.6L167.4,239.3L164.9,236.8L158.2,236.7L156.6,235.2L159.8,231.9L158.3,230.9L158.2,228.2L139.4,205.0L141.4,203.1Z","x":167.6,"y":222.9},{"n":"اصفهان","c":"اصفهان","d":"M193.2,162.8L204.0,163.2L212.4,167.5L268.7,167.5L268.9,185.2L266.6,189.1L262.9,190.1L258.1,194.9L256.0,193.6L252.7,196.4L244.7,196.4L241.4,200.5L235.6,202.9L233.1,205.7L224.2,205.6L215.6,209.6L216.3,218.6L215.1,226.0L219.3,232.6L211.9,234.9L201.9,233.4L198.8,230.6L195.8,231.1L192.1,236.8L192.8,242.2L189.9,249.5L190.4,251.9L188.8,254.2L179.4,245.9L178.6,237.2L177.3,235.7L178.3,230.5L179.9,229.6L178.0,227.0L180.6,225.8L181.0,222.4L179.3,219.1L171.4,213.0L171.8,209.7L169.9,206.1L164.9,205.0L162.4,205.9L162.1,204.8L160.1,206.3L161.4,207.1L160.8,208.0L156.5,209.3L153.6,206.3L150.2,207.1L145.1,203.8L142.3,198.6L143.8,198.4L142.6,197.7L144.1,196.0L148.4,196.3L147.3,193.3L150.2,190.5L150.6,189.0L149.0,188.5L150.0,185.9L154.3,185.0L155.2,183.3L162.4,182.7L165.3,180.2L169.5,180.7L172.3,178.8L172.9,173.1L170.1,169.7L171.8,167.9L172.4,163.9L189.3,161.2Z","x":194.3,"y":207.7},{"n":"فارس","c":"شیراز","d":"M235.1,257.5L233.8,266.5L238.6,272.8L238.5,275.9L241.7,281.3L246.9,280.1L253.7,281.1L262.0,290.0L259.4,294.1L259.3,296.3L263.2,298.8L263.6,302.6L267.9,306.8L266.7,320.5L270.6,325.0L261.0,334.2L244.0,333.5L236.1,336.0L237.0,339.4L232.1,343.6L226.5,340.9L225.5,342.3L223.7,342.1L222.4,340.0L215.1,337.6L206.2,330.5L201.7,320.4L198.7,319.0L196.0,315.6L192.5,300.1L184.5,286.3L178.8,283.8L177.7,278.7L164.3,276.0L165.6,274.5L163.2,272.8L165.0,271.5L168.7,272.1L170.9,267.6L177.6,264.5L176.9,263.2L178.2,262.0L174.9,257.5L175.5,255.4L179.4,257.6L180.1,259.8L185.2,260.4L188.0,262.2L189.7,260.5L191.0,256.6L188.8,254.2L190.4,251.9L189.9,249.5L192.8,242.2L192.1,236.8L194.3,232.6L197.3,230.5L201.3,233.2L210.6,234.8L213.4,236.9L214.4,240.0L211.4,242.2L214.1,246.3L223.4,251.3L224.9,253.4L233.3,255.4Z","x":221.9,"y":287.0},{"n":"گیلان","c":"رشت","d":"M121.1,65.9L125.9,64.9L127.5,78.4L129.0,82.2L132.2,85.4L137.2,88.0L148.9,88.6L154.5,90.8L156.6,96.4L163.1,101.0L159.5,103.7L159.5,106.8L158.0,109.0L155.0,107.9L145.4,110.6L139.4,109.9L127.1,96.2L126.7,92.4L123.2,89.4L119.9,83.3L121.1,81.0L119.8,80.5L119.3,77.9L121.8,70.3L119.3,64.8Z","x":128.9,"y":87.5}],"waters":[{"n":"خلیج فارس و دریای عمان","d":"M205.8,335.8L214.3,341.9L225.4,345.9L226.0,348.9L231.0,352.4L236.8,351.1L239.7,352.1L243.0,351.7L245.6,354.7L249.0,355.1L250.4,357.3L254.2,357.3L265.1,350.2L268.6,350.9L270.4,349.6L270.4,347.4L272.2,345.5L274.4,345.6L276.0,344.1L278.7,344.4L282.8,341.3L284.4,341.7L287.8,340.2L296.7,341.4L299.8,345.2L300.8,344.4L299.8,345.9L303.2,352.7L303.4,360.0L304.5,363.0L306.5,365.0L305.9,368.1L307.7,370.9L307.7,374.0L310.3,375.2L317.2,375.7L318.1,376.8L317.8,378.3L321.6,376.9L325.4,380.4L328.3,379.1L332.4,379.6L334.5,378.7L339.8,379.8L345.0,383.8L346.7,384.1L349.4,383.1L347.2,383.6L346.4,382.8L347.2,383.2L347.4,381.9L349.4,381.1L350.7,382.6L350.1,383.1L352.3,382.0L357.9,384.5L361.3,383.8L363.7,385.5L367.6,384.5L370.3,385.9L370.4,384.7L372.3,384.0L372.9,385.8L376.0,386.7L374.6,384.9L377.2,383.0L379.1,383.6L379.3,386.8L389.6,389.2L391.6,390.9L396.5,392.4L399.1,389.1L402.3,389.6L404.4,384.4L402.7,389.2L404.4,389.8L403.4,392.8L404.2,393.4L405.8,393.1L406.5,391.7L411.4,391.7L410.8,389.9L412.5,389.1L415.6,389.3L416.2,390.9L415.3,391.7L417.1,391.8L416.9,390.0L420.4,387.8L430.4,388.9L433.7,387.7L438.3,388.5L433.7,420.1L300.2,411.0L290.0,393.7L289.5,381.3L288.9,379.6L287.1,379.1L287.0,377.2L288.9,374.6L289.1,371.2L290.4,371.2L288.5,368.4L290.4,367.3L288.3,367.4L288.1,366.2L287.4,367.2L287.1,365.7L288.4,364.6L288.3,365.8L289.0,364.9L289.4,366.2L290.7,366.2L289.5,364.8L290.6,364.7L290.7,363.8L289.6,363.9L288.6,362.6L291.3,361.6L288.1,360.1L287.9,361.8L287.0,362.1L288.3,363.3L286.9,362.5L286.6,364.1L288.3,363.6L289.0,364.5L287.8,364.4L286.5,365.1L284.3,363.7L282.0,368.1L281.1,372.8L281.9,371.8L280.4,375.4L279.6,376.2L280.1,374.6L276.1,378.5L273.5,382.5L271.9,383.0L272.1,381.4L270.3,386.1L269.6,385.6L268.4,387.0L262.2,396.5L256.5,400.8L256.4,403.2L252.1,410.2L185.3,410.3L188.5,401.7L187.7,395.4L185.6,395.0L185.5,391.3L184.4,389.8L184.5,387.4L185.6,386.4L184.7,385.4L185.9,384.7L186.2,385.5L186.4,384.4L185.2,384.0L186.4,382.6L185.4,379.9L182.2,379.1L180.4,375.7L176.9,374.4L176.3,366.4L174.9,366.3L171.2,369.2L170.3,371.3L169.8,370.6L169.7,374.8L169.5,375.6L168.0,375.4L167.8,377.5L168.3,379.2L169.8,378.9L168.3,379.8L168.1,381.8L166.6,378.4L165.8,379.7L166.8,383.1L165.4,381.3L164.6,383.7L165.4,394.7L166.9,396.7L166.9,399.0L170.8,403.9L176.0,406.7L172.3,410.9L170.0,407.0L165.6,402.6L163.8,397.5L162.9,397.3L160.8,393.1L160.5,393.9L159.2,385.5L153.8,380.5L152.8,377.9L154.1,379.4L154.2,378.4L150.6,372.6L151.4,371.5L149.3,368.9L149.0,370.0L148.5,369.5L148.2,367.2L149.3,365.2L151.4,369.1L152.1,365.6L153.0,365.8L153.3,360.6L150.0,358.5L148.3,351.6L149.5,353.0L151.2,352.8L148.8,349.9L141.0,344.7L139.5,342.4L139.7,340.9L138.3,340.5L138.6,342.2L135.2,341.9L136.0,340.2L134.1,340.6L134.2,337.3L132.0,337.4L132.6,335.0L131.7,335.7L130.0,334.9L132.1,334.0L133.2,334.5L133.5,333.7L133.9,334.5L132.9,332.4L129.2,331.5L128.6,332.3L127.1,329.9L125.5,331.1L125.4,329.7L123.9,329.9L124.9,328.2L124.2,328.9L123.3,326.8L122.8,327.6L123.3,324.7L123.3,326.5L124.4,325.4L124.0,327.3L124.9,324.9L122.0,321.7L122.9,320.6L120.5,319.8L119.6,318.3L120.0,315.7L117.4,312.4L117.9,310.4L114.7,305.4L114.9,302.0L112.6,300.9L112.8,298.6L111.5,298.1L109.7,294.3L108.9,287.2L106.4,286.2L103.4,287.6L103.3,286.1L100.3,286.4L106.1,280.4L110.4,282.8L109.0,277.8L107.2,275.2L106.9,272.4L110.4,270.9L108.8,270.4L106.7,272.2L106.1,271.3L108.8,270.0L109.9,270.0L117.3,273.3L119.9,273.1L122.4,270.2L126.4,270.6L127.4,267.0L125.8,262.3L126.9,261.1L130.8,260.6L130.2,259.9L131.2,259.4L133.5,261.1L133.4,259.7L134.7,260.0L134.9,260.9L133.0,262.7L129.8,261.3L127.1,261.9L132.4,265.9L133.5,264.9L133.8,267.9L138.8,267.6L139.5,270.5L140.7,271.4L148.4,266.5L151.7,266.8L153.3,270.5L153.1,272.9L163.9,285.4L164.2,288.7L164.9,288.9L164.1,289.4L164.8,289.5L164.0,290.5L164.4,293.0L168.2,292.8L169.7,294.3L169.7,296.0L167.7,296.2L167.1,297.9L168.7,300.4L170.7,300.6L170.4,299.6L171.5,300.2L174.0,309.8L177.6,314.9L177.2,317.2L177.9,319.4L178.9,320.9L178.2,319.0L179.1,319.7L181.0,324.4L181.1,322.0L184.5,324.6L194.1,324.6L197.4,327.9L203.9,330.3L208.0,334.4Z"},{"n":"دریای خزر","d":"M209.0,16.7L209.6,27.3L212.4,28.9L215.2,33.0L216.5,32.6L213.9,30.9L212.2,26.9L216.7,27.9L218.5,27.2L221.7,28.5L224.0,26.8L227.7,27.5L223.7,32.8L224.6,33.3L224.1,34.3L224.8,35.4L225.0,34.1L226.5,35.4L227.4,35.0L227.1,36.3L228.5,36.0L229.1,37.6L230.4,37.7L230.7,38.4L228.5,39.1L227.7,38.0L227.6,39.7L223.6,38.1L220.1,38.6L221.1,35.2L217.4,40.8L219.1,46.6L219.6,42.4L225.5,44.1L226.4,43.6L226.7,45.4L227.6,44.9L227.3,46.9L227.5,46.0L229.6,49.5L229.4,47.7L230.2,46.5L230.1,50.4L230.5,49.7L231.1,51.1L233.1,50.7L236.0,53.7L236.8,52.6L232.9,61.1L233.8,69.2L232.4,77.4L234.5,91.6L236.9,99.7L236.3,100.7L237.3,101.8L237.0,105.0L223.7,105.5L220.4,104.4L227.3,104.4L226.0,103.7L236.5,102.5L237.0,101.8L236.3,101.0L235.7,102.1L220.2,104.0L194.7,110.2L186.3,110.0L180.6,107.7L171.8,106.1L165.4,102.7L157.3,97.1L154.8,90.8L149.9,89.8L148.8,88.6L146.7,89.3L139.0,88.4L140.3,89.4L138.7,90.3L137.6,88.9L135.2,88.4L138.2,88.2L132.9,86.1L128.7,82.1L126.7,75.1L125.7,67.4L125.8,57.4L124.3,53.3L125.8,51.0L126.6,46.3L128.6,45.1L130.8,46.4L131.3,48.3L133.2,47.9L133.4,49.2L131.3,52.4L134.1,48.9L134.5,43.4L137.8,44.0L137.8,41.8L135.8,40.5L135.1,38.4L136.5,34.9L137.9,34.2L137.3,31.9L138.5,31.4L138.6,30.0L137.9,28.2L139.5,27.0L138.3,25.4L139.1,19.6Z"},{"n":"دریاچه ارومیه","d":"M51.6,81.3L55.6,81.1L59.8,83.6L57.8,87.3L55.5,88.7L59.8,88.9L62.6,91.0L57.8,93.9L57.0,92.7L55.0,98.2L53.6,96.9L52.2,97.4L49.1,93.8L49.1,90.1L47.3,84.1L47.8,81.7L44.0,79.3L43.1,77.5L43.5,75.9L46.3,74.7L46.6,72.7L42.4,72.3L43.3,69.5L44.6,68.6L48.0,69.0L52.4,71.1L53.6,73.0L53.6,76.5L51.1,79.0ZM57.8,84.8L57.5,85.4L58.6,85.2ZM57.2,85.3L56.7,85.3L57.5,85.4ZM52.6,81.9L52.7,81.9L52.7,81.8Z"}]};
 
     // =========================================================================
     // 0. Natural Crystal-Clear Animated Water Canvas (Splash Screen)
@@ -2065,58 +2250,89 @@
     function renderIranProjectsMap() {
       const svg = document.getElementById('iran-map-svg'); if (!svg) return;
       document.getElementById('iran-proj-count').textContent = `${projectsList.length} پروژه`;
-      const projX = lon => 18 + ((lon - 43.5) / (64.0 - 43.5)) * 404;
-      const projY = lat => 342 - ((lat - 24.5) / (40.3 - 24.5)) * 324;
 
-      const palette = ['#f8fafc', '#f0f9ff', '#eef2ff', '#ecfeff', '#f1f5f9'];
+      const [lonMin, lonMax, latMin, latMax, pad] = IRAN_MAP_GEO.box || [43.6, 63.8, 23.6, 40.6, 12];
+      const W = (IRAN_MAP_GEO.vb && IRAN_MAP_GEO.vb[2]) || 460;
+      const H = (IRAN_MAP_GEO.vb && IRAN_MAP_GEO.vb[3]) || 440;
+      const projX = lon => pad + ((lon - lonMin) / (lonMax - lonMin)) * (W - 2 * pad);
+      const projY = lat => (H - pad) - ((lat - latMin) / (latMax - latMin)) * (H - 2 * pad);
+
+      // Authentic water bodies from water_body.shp (Persian Gulf & Sea of Oman, Caspian Sea, Lake Urmia)
+      const waters = IRAN_MAP_GEO.waters || [];
+      const southSeaPath = waters[0] ? `<path d="${waters[0].d}" fill="url(#seaGradS)" stroke="#0284c7" stroke-width="0.9" stroke-linejoin="round"/>` : '';
+      const caspianPath  = waters[1] ? `<path d="${waters[1].d}" fill="url(#seaGradN)" stroke="#0284c7" stroke-width="0.9" stroke-linejoin="round"/>` : '';
+      const urmiaPath    = waters[2] ? `<path d="${waters[2].d}" fill="url(#lakeGrad)" stroke="#0284c7" stroke-width="0.7" stroke-linejoin="round" onclick="showToast('دریاچه ارومیه')"/>` : '';
+
+      // Authentic 31 provinces from Sotan_iran.shp
+      const palette = ['#f8fbff', '#eef6ff', '#f3f9ff', '#e8f4fd', '#f5f8fc'];
       const provsSvg = (IRAN_MAP_GEO.provinces || []).map((pr, idx) => {
         const fill = palette[idx % palette.length];
-        return `<polygon class="prov-poly" points="${pr.pts}" fill="${fill}" stroke="#64748b" stroke-width="0.75" onclick="showToast('استان ${escAttr(pr.name)}')"><title>${escAttr(pr.name)}</title></polygon>`;
+        return `<path class="prov-path" d="${pr.d}" fill="${fill}" stroke="#47729c" stroke-width="0.75" stroke-linejoin="round" fill-rule="evenodd" onclick="showToast('استان ${escAttr(pr.n)} — مرکز: ${escAttr(pr.c)}')"><title>استان ${escAttr(pr.n)} (${escAttr(pr.c)})</title></path>`;
       }).join('');
 
-      const provLabels = ['خراسان رضوی','تهران','اصفهان','فارس','خوزستان','کرمان','سیستان و بلوچستان','آذربایجان شرقی','یزد','سمنان','مازندران','هرمزگان'];
-      const labelsSvg = (IRAN_MAP_GEO.provinces || []).filter(pr => provLabels.includes(pr.name)).map(pr =>
-        `<text x="${pr.cx}" y="${pr.cy}" text-anchor="middle" font-size="6.8" fill="#475569" font-weight="600" pointer-events="none" font-family="Tahoma, sans-serif">${pr.name.replace('آذربایجان شرقی','آ. شرقی').replace('سیستان و بلوچستان','سیستان و ب.')}</text>`
+      const majorLabels = new Set(['خراسان رضوی','خراسان جنوبی','خراسان شمالی','تهران','اصفهان','فارس','خوزستان','کرمان','سیستان و بلوچستان','یزد','سمنان','هرمزگان','آذربایجان شرقی','آذربایجان غربی','کردستان','مازندران','گلستان','بوشهر']);
+      const shortName = n => n
+        .replace('سیستان و بلوچستان', 'سیستان و ب.')
+        .replace('آذربایجان شرقی', 'آ. شرقی')
+        .replace('آذربایجان غربی', 'آ. غربی')
+        .replace('خراسان رضوی', 'خراسان رضوی')
+        .replace('خراسان جنوبی', 'خ. جنوبی')
+        .replace('خراسان شمالی', 'خ. شمالی');
+      const labelsSvg = (IRAN_MAP_GEO.provinces || []).filter(pr => majorLabels.has(pr.n)).map(pr =>
+        `<text x="${pr.x}" y="${pr.y}" text-anchor="middle" font-size="6.8" fill="#1e3a5f" font-weight="700" pointer-events="none" opacity="0.82" font-family="Tahoma, sans-serif">${shortName(pr.n)}</text>`
       ).join('');
 
       const pinsSvg = projectsList.map(p => {
         const lat = Number(p.lat) || 35.258, lon = Number(p.lon) || 57.975;
         const x = projX(lon), y = projY(lat), pr = calcProjectProgress(p);
+        const boxX = Math.max(8, Math.min(W - 108, x - 50));
+        const boxY = Math.max(8, y - 30);
         return `
           <g class="iran-pin" onclick="selectIranPin('${escAttr(p.id)}')">
-            <circle class="iran-pin-pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="9" fill="#0ea5e9" fill-opacity="0.48"/>
+            <circle class="iran-pin-pulse" cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="10" fill="#0ea5e9" fill-opacity="0.5"/>
             <circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="6.5" fill="#dc2626" stroke="#ffffff" stroke-width="2.2"/>
-            <rect x="${(x - 50).toFixed(1)}" y="${(y - 27).toFixed(1)}" width="100" height="19" rx="6" fill="#042b57" fill-opacity="0.93"/>
-            <text x="${x.toFixed(1)}" y="${(y - 14).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#ffffff" font-family="Tahoma, sans-serif">${escAttr((p.city || p.name).slice(0,13))} (${pr.pct}٪)</text>
+            <rect x="${boxX.toFixed(1)}" y="${boxY.toFixed(1)}" width="100" height="20" rx="7" fill="rgba(4,43,87,0.9)" stroke="rgba(255,255,255,0.65)" stroke-width="1"/>
+            <text x="${(boxX + 50).toFixed(1)}" y="${(boxY + 13.5).toFixed(1)}" text-anchor="middle" font-size="9" font-weight="bold" fill="#ffffff" font-family="Tahoma, sans-serif">${escAttr((p.city || p.name).slice(0,12))} (${pr.pct}٪)</text>
           </g>`;
       }).join('');
 
       svg.innerHTML = `
         <defs>
           <linearGradient id="seaGradN" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#0284c7" stop-opacity="0.72"/>
-            <stop offset="100%" stop-color="#38bdf8" stop-opacity="0.58"/>
+            <stop offset="0%" stop-color="#0369a1" stop-opacity="0.88"/>
+            <stop offset="65%" stop-color="#0ea5e9" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#7dd3fc" stop-opacity="0.72"/>
           </linearGradient>
           <linearGradient id="seaGradS" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.62"/>
-            <stop offset="100%" stop-color="#0369a1" stop-opacity="0.82"/>
+            <stop offset="0%" stop-color="#38bdf8" stop-opacity="0.72"/>
+            <stop offset="55%" stop-color="#0284c7" stop-opacity="0.86"/>
+            <stop offset="100%" stop-color="#0c4a6e" stop-opacity="0.92"/>
           </linearGradient>
+          <linearGradient id="lakeGrad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#38bdf8"/>
+            <stop offset="100%" stop-color="#0284c7"/>
+          </linearGradient>
+          <filter id="mapDrop" x="-5%" y="-5%" width="110%" height="110%">
+            <feDropShadow dx="0" dy="3" stdDeviation="3.5" flood-color="#042b57" flood-opacity="0.16"/>
+          </filter>
         </defs>
-        <!-- Caspian Sea (North) -->
-        <polygon points="${IRAN_MAP_GEO.caspian}" fill="url(#seaGradN)" stroke="#0284c7" stroke-width="1"/>
-        <text x="176" y="45" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff" font-family="Tahoma, sans-serif">دریای خزر</text>
 
-        <!-- Persian Gulf & Sea of Oman (South) -->
-        <polygon points="${IRAN_MAP_GEO.southSea}" fill="url(#seaGradS)" stroke="#0284c7" stroke-width="1"/>
-        <text x="178" y="314" text-anchor="middle" font-size="10" font-weight="bold" fill="#ffffff" font-family="Tahoma, sans-serif">خلیج فارس</text>
-        <text x="310" y="334" text-anchor="middle" font-size="9.5" font-weight="bold" fill="#ffffff" font-family="Tahoma, sans-serif">دریای عمان</text>
+        <!-- Authentic Caspian Sea (North) & Persian Gulf / Sea of Oman (South) -->
+        ${caspianPath}
+        ${southSeaPath}
 
-        <!-- 31 Political Provinces of Iran -->
-        ${provsSvg}
+        <!-- Sea Labels -->
+        <text x="180" y="62" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff" opacity="0.95" pointer-events="none" font-family="Tahoma, sans-serif">دریای خزر</text>
+        <text x="208" y="384" text-anchor="middle" font-size="11" font-weight="bold" fill="#ffffff" opacity="0.95" pointer-events="none" font-family="Tahoma, sans-serif">خلیج فارس</text>
+        <text x="364" y="408" text-anchor="middle" font-size="10.5" font-weight="bold" fill="#ffffff" opacity="0.95" pointer-events="none" font-family="Tahoma, sans-serif">دریای عمان</text>
 
-        <!-- Lake Urmia & Qeshm Island -->
-        <polygon points="${IRAN_MAP_GEO.urmia}" fill="#38bdf8" stroke="#0284c7" stroke-width="0.7"/>
-        <polygon points="${IRAN_MAP_GEO.qeshm}" fill="#f1f5f9" stroke="#475569" stroke-width="0.7"/>
+        <!-- Authentic 31 Political Provinces + Islands (from Sotan_iran.shp) -->
+        <g filter="url(#mapDrop)">
+          ${provsSvg}
+        </g>
+
+        <!-- Lake Urmia (from water_body.shp) -->
+        ${urmiaPath}
 
         ${labelsSvg}
         ${pinsSvg}`;
@@ -2180,9 +2396,11 @@
         setTimeout(() => {
           map.invalidateSize();
           if (Object.keys(state.gisLayers).length === 0 && state.incidents.length === 0) {
-            map.setView([p.lat || 35.258, p.lon || 57.975], 13);
+            fitWholeIran(false);
             document.getElementById('panel-right').classList.add('open');
             switchTab('tab-files', document.getElementById('tabbtn-files'));
+          } else {
+            fitAllLoadedData(false);
           }
         }, 120);
       }
@@ -3346,23 +3564,37 @@
     const DB_NAME = 'SayalFanavarTous_DB_v6';
     let db = null;
 
+    const memFallback = { state: {}, edits: {}, photos: {} };
     function openDB() {
-      return new Promise((resolve, reject) => {
-        const req = indexedDB.open(DB_NAME, 1);
-        req.onupgradeneeded = e => {
-          const d = e.target.result;
-          if (!d.objectStoreNames.contains('state')) d.createObjectStore('state', { keyPath: 'key' });
-          if (!d.objectStoreNames.contains('edits')) d.createObjectStore('edits', { keyPath: 'key' });
-          if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos', { keyPath: 'id' });
-        };
-        req.onsuccess = e => { db = e.target.result; resolve(db); };
-        req.onerror = e => reject(e);
+      return new Promise(resolve => {
+        if (typeof indexedDB === 'undefined') return resolve(null);
+        try {
+          const req = indexedDB.open(DB_NAME, 1);
+          req.onupgradeneeded = e => {
+            const d = e.target.result;
+            if (!d.objectStoreNames.contains('state')) d.createObjectStore('state', { keyPath: 'key' });
+            if (!d.objectStoreNames.contains('edits')) d.createObjectStore('edits', { keyPath: 'key' });
+            if (!d.objectStoreNames.contains('photos')) d.createObjectStore('photos', { keyPath: 'id' });
+          };
+          req.onsuccess = e => { db = e.target.result; resolve(db); };
+          req.onerror = () => resolve(null);
+        } catch { resolve(null); }
       });
     }
     const pKey = k => `${currentProjectId}::${k}`;
-    function dbPut(store, obj) { return new Promise((res, rej) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).put(obj); tx.oncomplete = () => res(); tx.onerror = e => rej(e); }); }
-    function dbGetAll(store) { return new Promise((res, rej) => { const tx = db.transaction(store, 'readonly'); const req = tx.objectStore(store).getAll(); req.onsuccess = () => res(req.result); req.onerror = e => rej(e); }); }
-    function dbDelete(store, key) { return new Promise((res, rej) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete = () => res(); tx.onerror = e => rej(e); }); }
+    function dbPut(store, obj) {
+      const k = obj.key || obj.id;
+      if (!db) { memFallback[store][k] = obj; return Promise.resolve(); }
+      return new Promise((res, rej) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).put(obj); tx.oncomplete = () => res(); tx.onerror = e => rej(e); });
+    }
+    function dbGetAll(store) {
+      if (!db) return Promise.resolve(Object.values(memFallback[store]));
+      return new Promise((res, rej) => { const tx = db.transaction(store, 'readonly'); const req = tx.objectStore(store).getAll(); req.onsuccess = () => res(req.result); req.onerror = e => rej(e); });
+    }
+    function dbDelete(store, key) {
+      if (!db) { delete memFallback[store][key]; return Promise.resolve(); }
+      return new Promise((res, rej) => { const tx = db.transaction(store, 'readwrite'); tx.objectStore(store).delete(key); tx.oncomplete = () => res(); tx.onerror = e => rej(e); });
+    }
 
     // =========================================================================
     // 11. Layer Metadata, Field Dictionary & State
@@ -3379,7 +3611,15 @@
       'company_building':       { title: 'ساختمان تأسیسات', color: '#9333ea', radius: 10, defaultFields: ['name','building_u','parcel_are','building_a'] },
       'real_estate':            { title: 'املاک و حریم تأسیسات', color: '#78716c', radius: 10, defaultFields: ['code','name','area','building_a','currentusa','titledeeds','telephon'] },
       'Pipe':                   { title: 'شبکه توزیع و خطوط انتقال', color: '#0284c7', radius: 0, defaultFields: ['code','type','material','diameter','length','depth','pn','ground_material','remarks'] },
-      'pressure_zone':          { title: 'زون‌های فشاری', color: '#4f46e5', radius: 0, defaultFields: ['number','name','pressure_domain','area'] }
+      'pressure_zone':          { title: 'زون‌های فشاری / DMA', color: '#4f46e5', radius: 0, defaultFields: ['number','name','pressure_domain','area'] },
+      'fire_hydrant':           { title: 'شیرهای آتش‌نشانی (هیدرانت)', color: '#e11d48', radius: 8.5, defaultFields: ['code','type','diameter','pressure','status','address','remarks'] },
+      'pressure_point':         { title: 'نقاط فشارسنجی و PRV', color: '#0284c7', radius: 9.5, defaultFields: ['code','name','zone','pressure_bar','elevation','status','remarks'] },
+      'subscribers':            { title: 'انشعابات و مشترکین', color: '#16a34a', radius: 6.5, defaultFields: ['code','subscription_id','name','diameter','usage','address','remarks'] },
+      'manhole':                { title: 'منهول‌های فاضلاب', color: '#6d28d9', radius: 7.5, defaultFields: ['code','type','depth','diameter','invert_level','ground_level','status','remarks'] },
+      'sewer_pipe':             { title: 'شبکه جمع‌آوری فاضلاب', color: '#9333ea', radius: 0, defaultFields: ['code','material','diameter','length','slope','depth','remarks'] },
+      'treatment_plant':        { title: 'تصفیه‌خانه آب و فاضلاب', color: '#0f766e', radius: 12, defaultFields: ['code','name','capacity','type','status','remarks'] },
+      'dam_source':             { title: 'سد، چشمه و منابع سطحی', color: '#0369a1', radius: 11.5, defaultFields: ['code','name','type','flow_ls','volume','status','remarks'] },
+      'piezometer_station':     { title: 'پیزومتر / ایستگاه پایش و هواشناسی', color: '#ea580c', radius: 9.5, defaultFields: ['code','name','water_level','elevation','status','remarks'] }
     };
     const EXTRA_COLORS = ['#ec4899', '#14b8a6', '#f97316', '#6366f1', '#84cc16', '#06b6d4', '#e11d48'];
 
@@ -3449,8 +3689,60 @@
     let map = null, pipeRenderer = null, facRenderer = null, highlightLayer = null;
     let basemaps = [], currentBasemapIdx = 0;
 
+    const IRAN_CENTER = [32.4279, 53.6880];
+    const IRAN_BOUNDS = [[24.8, 43.8], [39.9, 63.6]];
+
+    function fitWholeIran(animate = true) {
+      if (!map) return;
+      map.fitBounds(IRAN_BOUNDS, { padding: [18, 18], animate });
+    }
+
+    function getAllLoadedBounds() {
+      if (!map) return null;
+      const b = L.latLngBounds([]);
+      Object.values(state.leafletLayers).forEach(l => {
+        if (l && l.getBounds && l.getBounds().isValid()) b.extend(l.getBounds());
+      });
+      if (state.incidents.length) {
+        const step = Math.max(1, Math.floor(state.incidents.length / 800));
+        for (let i = 0; i < state.incidents.length; i += step) {
+          b.extend([state.incidents[i].lat, state.incidents[i].lon]);
+        }
+      }
+      return b.isValid() ? b : null;
+    }
+
+    function fitAllLoadedData(animate = true) {
+      if (!map) return false;
+      const b = getAllLoadedBounds();
+      if (b) {
+        map.fitBounds(b, { padding: [32, 32], maxZoom: 16, animate });
+        return true;
+      }
+      return false;
+    }
+
+    let showingWholeIranToggle = false;
+    function toggleIranOrDataView() {
+      if (!map) return;
+      const hasData = !!getAllLoadedBounds();
+      if (hasData && !showingWholeIranToggle && map.getZoom() > 7) {
+        fitWholeIran(true);
+        showingWholeIranToggle = true;
+        showToast('نمایش نقشه کل کشور ایران 🇮🇷');
+      } else if (hasData) {
+        fitAllLoadedData(true);
+        showingWholeIranToggle = false;
+        showToast('زوم روی محدوده شهر و داده‌های بارگذاری‌شده ✓');
+      } else {
+        fitWholeIran(true);
+        showToast('نمایش نقشه کل کشور ایران 🇮🇷');
+      }
+    }
+
     function initLeafletMap() {
-      map = L.map('map', { center: [35.258, 57.975], zoom: 14, maxZoom: 22, zoomControl: false, preferCanvas: true });
+      map = L.map('map', { center: IRAN_CENTER, zoom: 5, maxZoom: 22, zoomControl: false, preferCanvas: true });
+      setTimeout(() => fitWholeIran(false), 60);
       L.control.zoom({ position: 'topleft' }).addTo(map);
 
       map.createPane('pane_zones');      map.getPane('pane_zones').style.zIndex = 350;
@@ -3534,7 +3826,7 @@
       }
       showToast(`در حال ذخیره آفلاین ${urls.length} قطعه نقشه در حافظه آیپد...`);
       let ok = 0;
-      const cache = typeof caches !== 'undefined' ? await caches.open('sayal-fanavar-tous-tiles-v6') : null;
+      const cache = typeof caches !== 'undefined' ? await caches.open('sayal-fanavar-tous-tiles-v7') : null;
       for (let i = 0; i < urls.length; i += 8) {
         const batch = urls.slice(i, i + 8);
         await Promise.all(batch.map(async u => {
@@ -3687,7 +3979,7 @@
             showToast('قطب‌نمای واقعی آیپد فعال شد 🧭');
           } else showToast('دسترسی به قطب‌نما رد شد');
         } catch { showToast('خطا در فعال‌سازی قطب‌نما'); }
-      } else showToast('قطب‌نمای واقعی فعال است 🧭');
+      } else if (!('ondeviceorientation' in window) && !('ondeviceorientationabsolute' in window)) { showToast('این دستگاه حسگر قطب‌نما ندارد؛ می‌توانید زاویه شمال را دستی وارد کنید 🧭'); } else showToast('قطب‌نمای واقعی فعال است 🧭');
     }
 
     function quickGetGPS(timeoutMs = 2500) {
@@ -3917,50 +4209,142 @@
       return [lat * 180 / Math.PI, lon * 180 / Math.PI];
     }
 
-    function extractLatLonFromRow(row) {
+    function normalizeDigits(v) {
+      return String(v ?? '')
+        .replace(/[۰-۹]/g, ch => '۰۱۲۳۴۵۶۷۸۹'.indexOf(ch))
+        .replace(/[٠-٩]/g, ch => '٠١٢٣٤٥٦٧٨٩'.indexOf(ch))
+        .replace(/[٬،]/g, ',')
+        .replace(/٫/g, '.')
+        .trim();
+    }
+
+    function parseCoordVal(raw) {
+      const s = normalizeDigits(raw);
+      if (!s) return NaN;
+      // DMS support e.g. 35°15'28.5"N
+      const dms = s.match(/(\d{1,3})\s*[°º]\s*(\d{1,2})\s*['′]\s*(\d{1,2}(?:\.\d+)?)\s*["″]?\s*([NSEW])?/i);
+      if (dms) {
+        let deg = parseFloat(dms[1]) + parseFloat(dms[2]) / 60 + parseFloat(dms[3]) / 3600;
+        if (dms[4] && /[SW]/i.test(dms[4])) deg = -deg;
+        return deg;
+      }
+      const cleaned = s.replace(/[^\d.\-]/g, '');
+      return cleaned ? parseFloat(cleaned) : NaN;
+    }
+
+    function inferUtmZone(row, contextHint) {
+      const sel = document.getElementById('utm-zone-select')?.value || 'AUTO';
+      if (sel !== 'AUTO' && !isNaN(Number(sel))) return Number(sel);
+
+      // 1. Check explicit UTM zone column in row
+      for (const [k, v] of Object.entries(row || {})) {
+        const kl = k.trim().toLowerCase();
+        if (kl === 'zone' || kl === 'utm_zone' || kl.includes('زون')) {
+          const m = normalizeDigits(v).match(/\b(38|39|40|41)\b/);
+          if (m) return parseInt(m[1], 10);
+        }
+      }
+
+      // 2. Match city or province name in row values or filename/sheetName
+      const haystack = (String(contextHint || '') + ' ' + Object.values(row || {}).slice(0, 12).join(' '))
+        .replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+      for (const [city, coords] of Object.entries(IRAN_CITIES)) {
+        if (city.length >= 3 && haystack.includes(city)) {
+          return Math.floor((coords[1] + 180) / 6) + 1;
+        }
+      }
+
+      // 3. Fallback to active project city's longitude zone
+      const activeProj = getProjectById(currentProjectId);
+      if (activeProj && activeProj.lon) return Math.floor((Number(activeProj.lon) + 180) / 6) + 1;
+      return 39;
+    }
+
+    function parseWKTPolygonOrLine(str) {
+      const s = normalizeDigits(str);
+      if (!/^(POINT|LINESTRING|MULTILINESTRING|POLYGON)\s*\(/i.test(s)) return null;
+      const mPt = s.match(/^POINT\s*\(\s*([\d.\-]+)\s+([\d.\-]+)\s*\)/i);
+      if (mPt) {
+        const a = parseFloat(mPt[1]), b = parseFloat(mPt[2]);
+        if (b >= 24 && b <= 42 && a >= 44 && a <= 64) return { type: 'Point', coordinates: [a, b] };
+        if (a >= 24 && a <= 42 && b >= 44 && b <= 64) return { type: 'Point', coordinates: [b, a] };
+      }
+      return null;
+    }
+
+    function extractLatLonFromRow(row, contextHint) {
       const keys = Object.keys(row);
-      const findKey = patterns => keys.find(k => patterns.includes(k.trim().toLowerCase()));
-      const xKey = findKey(['point_x', 'longitude', 'lon', 'lng', 'x', 'easting', 'طول جغرافیایی', 'طول']);
-      const yKey = findKey(['point_y', 'latitude', 'lat', 'y', 'northing', 'عرض جغرافیایی', 'عرض']);
-      if (xKey && yKey) {
-        const vx = parseFloat(row[xKey]), vy = parseFloat(row[yKey]);
+      const normK = k => k.trim().toLowerCase().replace(/[\s_\-\.]+/g, '');
+
+      const xExact = new Set(['pointx','longitude','lon','lng','long','x','easting','utmx','coordx','xcoord','e','طولجغرافیایی','طول','مختصاتx','شرقی']);
+      const yExact = new Set(['pointy','latitude','lat','y','northing','utmy','coordy','ycoord','n','عرضجغرافیایی','عرض','مختصاتy','شمالی']);
+
+      let xKey = keys.find(k => xExact.has(normK(k)));
+      let yKey = keys.find(k => yExact.has(normK(k)));
+      if (!xKey) xKey = keys.find(k => /(^|_|\s)(lon|lng|east|point_?x|utm_?x)|طول/.test(k.trim().toLowerCase()));
+      if (!yKey) yKey = keys.find(k => /(^|_|\s)(lat|north|point_?y|utm_?y)|عرض/.test(k.trim().toLowerCase()));
+
+      if (xKey && yKey && xKey !== yKey) {
+        const vx = parseCoordVal(row[xKey]), vy = parseCoordVal(row[yKey]);
         if (!isNaN(vx) && !isNaN(vy) && vx !== 0 && vy !== 0) {
           if (vy >= 24 && vy <= 42 && vx >= 44 && vx <= 64) return { lat: vy, lon: vx };
           if (vx >= 24 && vx <= 42 && vy >= 44 && vy <= 64) return { lat: vx, lon: vy };
-          if (vx > 100000 && vx < 900000 && vy > 2500000 && vy < 4600000) {
-            const [lat, lon] = utmToLatLon(vx, vy, Number(document.getElementById('utm-zone-select')?.value || 40));
-            if (lat >= 24 && lat <= 42 && lon >= 44 && lon <= 64) return { lat, lon };
+          let east = vx, north = vy;
+          if (vy > 100000 && vy < 900000 && vx > 2500000 && vx < 4600000) { east = vy; north = vx; }
+          if (east > 100000 && east < 900000 && north > 2500000 && north < 4600000) {
+            const zPref = inferUtmZone(row, contextHint);
+            const tryZones = [zPref, 39, 40, 38, 41].filter((v, i, a) => a.indexOf(v) === i);
+            for (const z of tryZones) {
+              const [lat, lon] = utmToLatLon(east, north, z);
+              if (lat >= 24 && lat <= 41.5 && lon >= 43.8 && lon <= 63.8) return { lat, lon };
+            }
           }
         }
       }
-      const locKey = keys.find(k => k.includes('مکان') || k.trim().toLowerCase() === 'location' || k.trim().toLowerCase() === 'coords');
+
+      const locKey = keys.find(k => /مکان|مختصات|location|coord|geom|wkt|gps|point/i.test(k));
       if (locKey && row[locKey]) {
-        const parts = String(row[locKey]).split(/[,،\s]+/).map(s => parseFloat(s.trim())).filter(n => !isNaN(n));
+        const wkt = parseWKTPolygonOrLine(row[locKey]);
+        if (wkt && wkt.type === 'Point') return { lat: wkt.coordinates[1], lon: wkt.coordinates[0] };
+        const parts = normalizeDigits(row[locKey]).split(/[,;\s]+/).map(s => parseCoordVal(s)).filter(n => !isNaN(n));
         if (parts.length >= 2) {
           const [a, b] = parts;
           if (a >= 24 && a <= 42 && b >= 44 && b <= 64) return { lat: a, lon: b };
           if (b >= 24 && b <= 42 && a >= 44 && a <= 64) return { lat: b, lon: a };
+          if (a > 100000 && a < 900000 && b > 2500000 && b < 4600000) {
+            const [lat, lon] = utmToLatLon(a, b, inferUtmZone(row, contextHint));
+            if (lat >= 24 && lat <= 42 && lon >= 43.8 && lon <= 63.8) return { lat, lon };
+          }
         }
       }
       return null;
     }
 
-    function detectLayerName(filename, sheetName) {
-      const combined = (filename + ' ' + sheetName).toLowerCase();
+    function detectLayerName(filename, sheetName, sampleRows) {
+      const sampleCols = (sampleRows && sampleRows[0]) ? Object.keys(sampleRows[0]).join(' ') : '';
+      const combined = (filename + ' ' + sheetName + ' ' + sampleCols).toLowerCase().replace(/ي/g, 'ی').replace(/ك/g, 'ک');
       if (combined.includes('valve_room') || combined.includes('حوضچه')) return 'valve_room_box';
-      if (combined.includes('water_valve') || combined.includes('شیر')) return 'water_valve';
-      if (combined.includes('reservior') || combined.includes('reservoir') || combined.includes('مخزن')) return 'Reservior';
-      if (combined.includes('pump_station') || combined.includes('پمپاژ')) return 'pump_station_bardaskan';
-      if (combined.includes('junction') || combined.includes('اتصال')) return 'Junction';
+      if (combined.includes('hydrant') || combined.includes('هیدرانت') || combined.includes('آتش نشانی') || combined.includes('آتش‌نشانی')) return 'fire_hydrant';
+      if (combined.includes('water_valve') || combined.includes('valve_function') || /(^|[\s_])(شیر|شیرآلات)/.test(combined)) return 'water_valve';
+      if (combined.includes('reservior') || combined.includes('reservoir') || combined.includes('مخزن') || combined.includes('مخازن')) return 'Reservior';
+      if (combined.includes('pump_station') || combined.includes('پمپاژ') || combined.includes('پمپ')) return 'pump_station_bardaskan';
+      if (combined.includes('manhole') || combined.includes('منهول')) return 'manhole';
+      if (combined.includes('sewer') || combined.includes('فاضلاب')) return 'sewer_pipe';
+      if (combined.includes('treatment') || combined.includes('تصفیه')) return 'treatment_plant';
+      if (combined.includes('pressure_zone') || combined.includes('dma') || combined.includes('زون') || combined.includes('زیرپهنه')) return 'pressure_zone';
+      if (combined.includes('prv') || combined.includes('فشارسنج') || combined.includes('azp') || combined.includes('pressure_point')) return 'pressure_point';
+      if (combined.includes('volumetric') || combined.includes('flow_meter') || combined.includes('flowmeter') || combined.includes('کنتور حجمی') || combined.includes('فلومتر')) return 'volumetric_flow_meter';
+      if (combined.includes('مشترک') || combined.includes('انشعاب') || combined.includes('subscriber')) return 'subscribers';
       if (combined.includes('qanat') || combined.includes('قنات')) return 'qanat_bardaskan';
-      if (combined.includes('volumetric') || combined.includes('flow_meter') || combined.includes('کنتور')) return 'volumetric_flow_meter';
       if (combined.includes('well') || combined.includes('چاه')) return 'Well';
+      if (combined.includes('dam') || combined.includes('چشمه') || combined.includes('سد')) return 'dam_source';
+      if (combined.includes('piezo') || combined.includes('پیزومتر') || combined.includes('هواشناسی') || combined.includes('باران')) return 'piezometer_station';
+      if (combined.includes('junction') || combined.includes('اتصال')) return 'Junction';
       if (combined.includes('company_building') || combined.includes('ساختمان')) return 'company_building';
       if (combined.includes('real_estate') || combined.includes('املاک')) return 'real_estate';
-      if (combined.includes('pressure_zone') || combined.includes('زون')) return 'pressure_zone';
-      if (combined.includes('pipe') || combined.includes('لوله')) return 'Pipe';
+      if (combined.includes('pipe') || combined.includes('لوله') || combined.includes('خط انتقال')) return 'Pipe';
       const base = filename.replace(/\.(xlsx?|csv|geojson|json)$/i, '').trim();
-      return sheetName && sheetName !== 'Sheet1' && sheetName !== base ? `${base}_${sheetName}` : (base || sheetName || 'custom_layer');
+      return sheetName && !/^sheet\d*$/i.test(sheetName) && sheetName !== base ? `${base}_${sheetName}` : (base || sheetName || 'custom_layer');
     }
 
     function getLayerMeta(layerName) {
@@ -4009,7 +4393,7 @@
             state.gisLayers[layerName] = gj; state.layerVisible[layerName] = true;
             renderGISLayer(layerName);
             const lyr = state.leafletLayers[layerName];
-            if (lyr && lyr.getBounds().isValid()) lastBounds = lyr.getBounds();
+            if (lyr && lyr.getBounds().isValid()) lastBounds = lastBounds ? lastBounds.extend(lyr.getBounds()) : lyr.getBounds();
             totalMapItems += gj.features.length;
             appendImportLog(`✅ GeoJSON «<b>${escAttr(getLayerMeta(layerName).title)}</b>»: ${gj.features.length} عارضه روی نقشه آمد.`, 'log-ok');
             continue;
@@ -4029,10 +4413,22 @@
             }
           });
 
-          // Detect if Incidents Workbook
-          if (wb.SheetNames.some(s => s.includes('1402') || s.includes('1403') || s.includes('8 ماهه')) || file.name.includes('اتفاق') || file.name.includes('حادث')) {
-            await processIncidentWorkbook(wb);
-            appendImportLog(`🚨 فایل اتفاقات «${escAttr(file.name)}»: تمام شیت‌ها پردازش و روی نقشه نمایش داده شد.`, 'log-ok');
+          // Smart Incident Workbook Detection (by filename, sheet names, OR column headers!)
+          const firstSheetRows = wb._directRows ? wb._directRows[wb.SheetNames[0]] : BuiltInSheetReader.rowsToObjects(wb.sheets[wb.SheetNames[0]]);
+          const firstColsStr = (firstSheetRows && firstSheetRows[0]) ? Object.keys(firstSheetRows[0]).join(' ') : '';
+          const isIncidentFile =
+            /اتفاق|حادث|نشتی|ترکیدگی|incident|leak|burst/i.test(file.name) ||
+            wb.SheetNames.some(s => /140[0-9]|8 ماهه|اتفاق|حادث/i.test(s)) ||
+            (/شماره حادثه|قطعه حادثه|علت بروز|موضوع خدمت/.test(firstColsStr));
+
+          if (isIncidentFile) {
+            const addedInc = await processIncidentWorkbook(wb, file.name);
+            totalMapItems += addedInc;
+            if (state.incidents.length && map) {
+              const ib = L.latLngBounds(state.incidents.slice(0, 600).map(i => [i.lat, i.lon]));
+              if (ib.isValid()) lastBounds = lastBounds ? lastBounds.extend(ib) : ib;
+            }
+            appendImportLog(`🚨 فایل اتفاقات «${escAttr(file.name)}»: ${addedInc} نقطه روی نقشه آمد و کل شیت‌ها در «📑 شیت‌ها» قابل ویرایش شدند.`, 'log-ok');
             continue;
           }
 
@@ -4040,7 +4436,7 @@
           for (const sheetName of wb.SheetNames) {
             const rows = wb._directRows ? wb._directRows[sheetName] : BuiltInSheetReader.rowsToObjects(wb.sheets[sheetName]);
             if (!rows || !rows.length) continue;
-            const layerName = detectLayerName(file.name, sheetName);
+            const layerName = detectLayerName(file.name, sheetName, rows);
 
             if (layerName === 'Pipe' && state.gisLayers['Pipe']) {
               const byObjId = {};
@@ -4058,7 +4454,7 @@
             const features = [];
             let missingCoords = 0;
             rows.forEach((row, idx) => {
-              const ll = extractLatLonFromRow(row);
+              const ll = extractLatLonFromRow(row, file.name + ' ' + sheetName);
               if (!ll) { missingCoords++; return; }
               const props = { _uid: `${layerName}_${idx}`, _layer: layerName };
               Object.entries(row).forEach(([k, v]) => { if (!k.startsWith('__EMPTY')) props[k] = cleanCell(v); });
@@ -4073,7 +4469,7 @@
               renderGISLayer(layerName);
               totalMapItems += features.length;
               const lyr = state.leafletLayers[layerName];
-              if (lyr && lyr.getBounds && lyr.getBounds().isValid()) lastBounds = lyr.getBounds();
+              if (lyr && lyr.getBounds && lyr.getBounds().isValid()) lastBounds = lastBounds ? lastBounds.extend(lyr.getBounds()) : lyr.getBounds();
               appendImportLog(`✅ <b>${escAttr(getLayerMeta(layerName).title)}</b>: ${features.length} نقطه روی نقشه + قابل ویرایش در «📑 شیت‌ها»`, 'log-ok');
             } else {
               appendImportLog(`📋 شیت «${escAttr(sheetName)}» (${rows.length} ردیف): فاقد مختصات نقطه‌ای بود اما کامل در بخش <b>«📑 شیت‌ها»</b> برای ویرایش و خروجی ذخیره شد.`, 'log-warn');
@@ -4087,11 +4483,14 @@
       if (state.gisLayers['Pipe'] && state.incidents.length) await computePipeIncidentStats();
       await saveProjectState();
       updateLayersList(); updateStats();
-      if (lastBounds) map.fitBounds(lastBounds, { padding: [30, 30], maxZoom: 16 });
+      if (lastBounds && map) {
+        showingWholeIranToggle = false;
+        map.fitBounds(lastBounds, { padding: [36, 36], maxZoom: 16, animate: true });
+      }
       showToast(totalMapItems ? `${totalMapItems} عارضه روی نقشه و تمام شیت‌ها آماده ویرایش شد ✓` : 'شیت‌های فایل در بخش «📑 شیت‌ها» برای ویرایش ذخیره شدند ✓');
     }
 
-    async function processIncidentWorkbook(wb) {
+    async function processIncidentWorkbook(wb, fileHint) {
       const filterToNet = document.getElementById('chk-filter-city').checked;
       let netBounds = null;
       if (filterToNet && state.leafletLayers['Pipe'] && state.leafletLayers['Pipe'].getBounds().isValid()) {
@@ -4102,7 +4501,7 @@
         const rows2d = wb.sheets[sheetName]; if (!rows2d || !rows2d.length) return;
         const rows = BuiltInSheetReader.rowsToObjects(rows2d);
         rows.forEach((r, idx) => {
-          const ll = extractLatLonFromRow(r); if (!ll) return;
+          const ll = extractLatLonFromRow(r, (fileHint || '') + ' ' + sheetName); if (!ll) return;
           if (netBounds && !netBounds.contains([ll.lat, ll.lon])) return;
           let address = cleanCell(r['آدرس محل حادثه'] || r['آدرس'] || r['Address'] || r['address']);
           if (sheetName === '1404' && cleanCell(r['شهری']) !== 'شهری' && cleanCell(r['شهری']) !== 'روستایی') {
@@ -4133,8 +4532,9 @@
       populateIncidentYearFilter(); renderIncidents();
       if (parsed.length && !state.gisLayers['Pipe'] && map) {
         const b = L.latLngBounds(parsed.slice(0, 500).map(i => [i.lat, i.lon]));
-        if (b.isValid()) map.fitBounds(b, { padding: [30, 30], maxZoom: 15 });
+        if (b.isValid()) map.fitBounds(b, { padding: [32, 32], maxZoom: 15 });
       }
+      return parsed.length;
     }
 
     function populateIncidentYearFilter() {
@@ -4642,10 +5042,15 @@
     }
 
     function downloadFile(content, filename, mime) {
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(new Blob([content], { type: mime }));
-      a.download = filename; document.body.appendChild(a); a.click();
-      setTimeout(() => { URL.revokeObjectURL(a.href); document.body.removeChild(a); }, 1000);
+      a.href = url;
+      a.download = filename;
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      setTimeout(() => { try { URL.revokeObjectURL(url); } catch {} try { document.body.removeChild(a); } catch {} }, 1800);
     }
 
     // =========================================================================
@@ -4680,8 +5085,7 @@
       if (state.incidentCluster) { map.removeLayer(state.incidentCluster); state.incidentCluster = null; }
       Object.keys(state.gisLayers).forEach(name => renderGISLayer(name));
       populateIncidentYearFilter(); renderIncidents(); updateLayersList(); renderPipeRanking(); updateStats();
-      const grp = L.featureGroup(Object.values(state.leafletLayers).filter(l => l.getBounds && l.getBounds().isValid()));
-      if (grp.getBounds().isValid()) map.fitBounds(grp.getBounds(), { padding: [20, 20], maxZoom: 16 });
+      if (!fitAllLoadedData(false)) fitWholeIran(false);
     }
 
     async function loadActiveProjectData() {
