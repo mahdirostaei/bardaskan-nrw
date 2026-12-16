@@ -728,6 +728,110 @@
     .risk-pill-med  { background: #fef3c7; color: #b45309; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
     .risk-pill-veg  { background: #d1fae5; color: #065f46; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
     .risk-pill-ok   { background: #e0f2fe; color: #0369a1; padding: 2px 7px; border-radius: 99px; font-size: 10.5px; font-weight: 800; white-space: nowrap; }
+
+    /* ==================== 7. CLIMATE BACKDROPS, EXPORT BUTTON COLORS & FORMULA MODAL (v9) ==================== */
+    #home-screen {
+      background-color: #032247;
+      background-size: cover;
+      background-position: center bottom;
+      background-attachment: fixed;
+      background-repeat: no-repeat;
+      transition: background-image .45s ease;
+    }
+    #home-screen.climate-arid {
+      background-image: linear-gradient(180deg, rgba(4,43,87,0.82) 0%, rgba(9,88,158,0.60) 195px, rgba(246,249,253,0.16) 245px, rgba(246,249,253,0.10) 100%), url('bg-arid.jpg');
+    }
+    #home-screen.climate-humid {
+      background-image: linear-gradient(180deg, rgba(4,48,82,0.82) 0%, rgba(13,104,116,0.58) 195px, rgba(240,253,247,0.16) 245px, rgba(240,253,247,0.10) 100%), url('bg-humid.jpg');
+    }
+    #home-screen.climate-mountain {
+      background-image: linear-gradient(180deg, rgba(4,43,87,0.82) 0%, rgba(14,82,140,0.60) 195px, rgba(244,248,254,0.16) 245px, rgba(244,248,254,0.10) 100%), url('bg-mountain.jpg');
+    }
+
+    /* Official Color-Coded Export Buttons: Word = Blue, Excel = Green, PDF = Red */
+    .btn-word {
+      background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255,255,255,0.28) !important;
+      box-shadow: 0 4px 12px rgba(37,99,235,0.28);
+    }
+    .btn-excel {
+      background: linear-gradient(135deg, #16a34a 0%, #15803d 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255,255,255,0.28) !important;
+      box-shadow: 0 4px 12px rgba(22,163,74,0.28);
+    }
+    .btn-pdf {
+      background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+      color: #ffffff !important;
+      border: 1px solid rgba(255,255,255,0.28) !important;
+      box-shadow: 0 4px 12px rgba(220,38,38,0.28);
+    }
+    .btn-img {
+      background: linear-gradient(135deg, rgba(255,255,255,0.92), rgba(224,242,254,0.85));
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+      padding: 4px 8px;
+      font-size: 10.5px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-family: inherit;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .btn-img:hover { background: #e0f2fe; }
+
+    /* Interactive Clickable KPI Cards for Formula Defense */
+    .kpi-card.clickable {
+      cursor: pointer;
+      transition: transform .16s ease, border-color .18s ease, box-shadow .18s ease;
+      position: relative;
+    }
+    .kpi-card.clickable:hover {
+      transform: translateY(-2px);
+      border-color: #0ea5e9;
+      box-shadow: 0 10px 24px rgba(14,165,233,0.16);
+    }
+    .kpi-formula-hint {
+      font-size: 9.8px; color: #0284c7; font-weight: 700; margin-top: 6px;
+      display: flex; align-items: center; gap: 3px; opacity: 0.85;
+    }
+
+    /* Formula Defense Modal Styling */
+    .formula-box {
+      background: linear-gradient(135deg, #042b57 0%, #0a4f8f 100%);
+      color: #ffffff; border-radius: 14px; padding: 14px 16px;
+      font-family: 'Cambria Math', 'Times New Roman', Georgia, serif;
+      font-size: 15.5px; text-align: center; direction: ltr;
+      margin: 10px 0 12px; letter-spacing: 0.3px;
+      box-shadow: 0 8px 20px rgba(4,43,87,0.22);
+      overflow-x: auto;
+    }
+    .formula-calc-step {
+      background: #f0f9ff; border: 1.5px solid #bae6fd; border-radius: 12px;
+      padding: 11px 13px; margin: 10px 0; font-size: 12.5px; line-height: 1.85;
+    }
+    .formula-defense {
+      background: #ecfdf5; border: 1.5px solid #6ee7b7; border-radius: 12px;
+      padding: 10px 13px; font-size: 12px; color: #065f46; line-height: 1.75;
+    }
+
+    /* Executive Final Water Balance Banner (Produced / Consumed / Lost / NRW) */
+    .wb-final-grid {
+      display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin-bottom: 14px;
+    }
+    @media (max-width: 780px) { .wb-final-grid { grid-template-columns: repeat(2, 1fr); } }
+    .wb-stat-card {
+      border-radius: 16px; padding: 13px; color: #fff; cursor: pointer;
+      box-shadow: 0 8px 22px rgba(15,23,42,0.14);
+      transition: transform .16s ease;
+    }
+    .wb-stat-card:hover { transform: translateY(-2px); }
+    .wb-stat-lbl { font-size: 11.5px; opacity: 0.92; font-weight: 700; }
+    .wb-stat-val { font-size: 20px; font-weight: 900; margin: 4px 0 2px; }
+    .wb-stat-sub { font-size: 10.5px; opacity: 0.9; line-height: 1.45; }
   </style>
 </head>
 <body>
@@ -744,7 +848,7 @@
   </div>
 
   <!-- ======================== 2. HOME DASHBOARD ======================== -->
-  <section id="home-screen">
+  <section id="home-screen" class="climate-arid">
     <div class="home-wrap">
       <div class="home-header">
         <div class="home-brand">
@@ -762,7 +866,7 @@
           <span class="sec-ic">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>
           </span>
-          پروژه‌های در حال اجرا و روند پیشرفت وزنی
+          پروژه‌های در حال اجرا
         </div>
       </div>
 
@@ -777,9 +881,9 @@
               <span class="sec-ic" style="background:#e0f2fe; color:#0284c7;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 22s-7-5.5-7-12a7 7 0 1 1 14 0c0 6.5-7 12-7 12z"/><circle cx="12" cy="10" r="2.5"/></svg>
               </span>
-              نقشه سیاسی ایران و پراکنش پروژه‌ها
+              پراکنش پروژه‌ها
             </div>
-            <span id="iran-proj-count" class="count-pill">۱ پروژه</span>
+            <div style="display:flex;align-items:center;gap:6px;"><span id="iran-proj-count" class="count-pill">۱ پروژه</span><button class="btn-img" title="ذخیره عکس نقشه پراکنش پروژه‌ها" onclick="saveSvgChartAsPng('iran-map-svg', 'پراکنش پروژه‌های مهندسین مشاور سیال فناور طوس', 'Iran_Projects_Map')">📷 ذخیره عکس</button></div>
           </div>
           <div class="iran-map-box">
             <svg id="iran-map-svg" class="iran-map-svg" viewBox="0 0 460 440" xmlns="http://www.w3.org/2000/svg"></svg>
@@ -796,7 +900,7 @@
               <span class="sec-ic" style="background:#fef3c7; color:#d97706;">
                 <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
               </span>
-              جعبه ابزار مهندس آب
+              جعبه ابزار مهندسی آب
             </div>
           </div>
           <div class="toolbox-grid">
@@ -867,7 +971,7 @@
               <div class="tool-ic" style="background:#ccfbf1; color:#0f766e;">
                 <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
               </div>
-              <div><div class="tool-name">تقویم شمسی ↔ میلادی</div><div class="tool-sub">تبدیل دقیق تاریخ و محاسبه بازه</div></div>
+              <div><div class="tool-name">تقویم خورشیدی ↔ میلادی</div><div class="tool-sub">تبدیل دقیق تاریخ و محاسبه بازه</div></div>
             </div>
 
             <div class="tool-tile" style="grid-column: span 2; background: linear-gradient(135deg, #f0f9ff, #e0f2fe); border-color: #7dd3fc;" onclick="openElevationFromHome()">
@@ -922,16 +1026,16 @@
 
           <div style="display:flex; flex-wrap:wrap; gap:7px; margin-top:12px; align-items:center;">
             <button class="btn btn-primary" onclick="generateAIProgressReport()">🤖 تولید گزارش پیشرفت (AI)</button>
-            <button class="btn btn-accent" onclick="exportProgressWord()">📝 خروجی Word (.doc)</button>
-            <button class="btn btn-success" onclick="exportProgressPDF()">📄 خروجی PDF</button>
-            <button class="btn btn-outline" onclick="exportScopeExcel()">📊 خروجی اکسل</button>
+            <button class="btn btn-word" onclick="exportProgressWord()">📘 خروجی Word (.doc)</button>
+            <button class="btn btn-pdf" onclick="exportProgressPDF()">📕 خروجی PDF</button>
+            <button class="btn btn-excel" onclick="exportScopeExcel()">📗 خروجی اکسل</button>
             <button class="btn btn-outline" onclick="addPhaseToCurrentProject()">➕ افزودن فاز</button>
             <div style="margin-right:auto; display:flex; align-items:center; gap:5px; font-size:11.5px;">
               <span>تقویم:</span>
               <select id="cal-mode-select" class="input" style="width:140px; padding:5px 8px; font-size:11.5px;" onchange="changeCalendarMode(this.value)">
-                <option value="jalali">شمسی (هجری)</option>
+                <option value="jalali">خورشیدی (هجری)</option>
                 <option value="gregorian">میلادی (Gregorian)</option>
-                <option value="both">هر دو (شمسی + میلادی)</option>
+                <option value="both">هر دو (خورشیدی + میلادی)</option>
               </select>
             </div>
           </div>
@@ -943,8 +1047,8 @@
             <span>🤖 گزارش روند پیشرفت پروژه (قابل ویرایش)</span>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
               <button class="btn btn-outline" style="padding:4px 9px; font-size:11px;" onclick="copyAIReport()">📋 کپی</button>
-              <button class="btn btn-accent" style="padding:4px 9px; font-size:11px;" onclick="exportProgressWord()">📝 خروجی Word</button>
-              <button class="btn btn-success" style="padding:4px 9px; font-size:11px;" onclick="exportProgressPDF()">📄 خروجی PDF</button>
+              <button class="btn btn-word" style="padding:4px 9px; font-size:11px;" onclick="exportProgressWord()">📘 خروجی Word</button>
+              <button class="btn btn-pdf" style="padding:4px 9px; font-size:11px;" onclick="exportProgressPDF()">📕 خروجی PDF</button>
               <button class="btn btn-danger" style="padding:4px 9px; font-size:11px;" onclick="deleteAIReport()">🗑️ حذف گزارش</button>
             </div>
           </div>
@@ -958,7 +1062,7 @@
         <!-- Real Timeline Schedule Table (Jalali <-> Gregorian) -->
         <div class="panel-card" style="margin-bottom:14px;">
           <div class="card-title">
-            <span>📅 جدول زمانی واقعی پیشرفت پروژه (برنامه در برابر اجرا)</span>
+            <span>📅 جدول زمانی پیشرفت پروژه</span>
             <span style="font-size:11px; color:var(--muted);" id="timeline-today-badge"></span>
           </div>
           <div class="data-table-wrap" id="timeline-table-container"></div>
@@ -992,15 +1096,43 @@
         <div class="panel-card" style="margin-bottom:14px;">
           <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:8px;">
             <div>
-              <div style="font-size:15.5px; font-weight:900; color:var(--primary);">محاسبه و تحلیل جامع ۱۸ شاخص آب بدون درآمد (IWA / آبفا)</div>
-              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">مقادیر طول شبکه، شیرآلات، هیدرانت، کنتورهای حجمی، حوادث، نقاط AZP و فلومترهای مرزی به‌طور خودکار از داده‌های نقشه استخراج می‌شوند.</div>
+              <div style="font-size:16px; font-weight:900; color:var(--primary);">محاسبه شاخص‌ها</div>
+              <div style="font-size:11.5px; color:var(--muted); margin-top:2px;">با ورود فایل تولید (سپتا)، اکسل مشترکین و لایه‌های نقشه، خروجی نهایی موازنه آب و تمام شاخص‌ها خودکار محاسبه می‌شوند. روی هر شاخص کلیک کنید تا فرمول اصلی آن نمایش داده شود.</div>
             </div>
             <div style="display:flex; gap:6px; flex-wrap:wrap;">
-              <button class="btn btn-primary" onclick="autoFillNRWFromMap()">🔄 همگام‌سازی با نقشه GIS</button>
-              <button class="btn btn-accent" onclick="exportNRWWord()">📝 خروجی Word</button>
-              <button class="btn btn-success" onclick="exportNRWExcel()">📊 خروجی اکسل</button>
-              <button class="btn btn-outline" onclick="exportNRWPDF()">📄 خروجی PDF</button>
+              <input type="file" id="input-prod-excel" accept=".xls,.xlsx,.csv" style="display:none" onchange="handleProductionExcelFile(this)" />
+              <button class="btn btn-primary" onclick="document.getElementById('input-prod-excel').click()">🏭 ورود اکسل تولید (سپتا)</button>
+              <button class="btn btn-outline" onclick="autoFillNRWFromMap()">🔄 همگام‌سازی از اکسل‌ها و GIS</button>
+              <button class="btn btn-word" onclick="exportNRWWord()">📘 خروجی Word</button>
+              <button class="btn btn-excel" onclick="exportNRWExcel()">📗 خروجی اکسل</button>
+              <button class="btn btn-pdf" onclick="exportNRWPDF()">📕 خروجی PDF</button>
             </div>
+          </div>
+
+          <div id="prod-selector-bar" style="display:none; margin-top:10px; padding-top:10px; border-top:1px dashed #cbd5e1; align-items:center; flex-wrap:wrap; gap:8px; font-size:12px;">
+            <b style="color:#0369a1;">🏭 داده تولید بارگذاری‌شده (سپتا):</b>
+            <select id="prod-city-select" class="input" style="width:185px; padding:5px 8px; font-size:11.5px;" onchange="applySelectedProduction()"></select>
+            <select id="prod-year-select" class="input" style="width:130px; padding:5px 8px; font-size:11.5px;" onchange="applySelectedProduction()"></select>
+            <span id="prod-source-breakdown" style="font-size:11px; color:var(--muted);"></span>
+          </div>
+        </div>
+
+        <div class="wb-final-grid" id="wb-final-grid"></div>
+
+        <div class="charts-grid" style="margin-bottom:14px;">
+          <div class="chart-box">
+            <div class="chart-title">
+              <span>💧 نمودار نهایی موازنه آب (تولید، مصرف، هدررفت و NRW)</span>
+              <button class="btn-img" onclick="saveSvgChartAsPng('chart-water-balance', 'نمودار نهایی موازنه آب — تولید، مصرف، هدررفت و آب بدون درآمد', 'Water_Balance_Chart')">📷 ذخیره عکس</button>
+            </div>
+            <div id="chart-water-balance"></div>
+          </div>
+          <div class="chart-box">
+            <div class="chart-title">
+              <span>🏭 روند تولید سالانه و تفکیک منابع تأمین (سپتا)</span>
+              <button class="btn-img" onclick="saveSvgChartAsPng('chart-prod-trend', 'روند سالانه تولید آب و تفکیک منابع تأمین', 'Production_Trend_Chart')">📷 ذخیره عکس</button>
+            </div>
+            <div id="chart-prod-trend"></div>
           </div>
         </div>
 
@@ -1110,9 +1242,9 @@
               <input type="file" id="input-subs-excel" accept=".xls,.xlsx,.csv" multiple style="display:none" onchange="handleSubscriberExcelFiles(this)" />
               <button class="btn btn-primary" onclick="document.getElementById('input-subs-excel').click()">📂 ورود اکسل ۵ ساله مشترکین</button>
               <button class="btn btn-success" onclick="showHighRiskSubsOnMap()">🗺️ نمایش پرخطرها روی نقشه</button>
-              <button class="btn btn-accent" onclick="exportSubsWord()">📝 خروجی Word</button>
-              <button class="btn btn-outline" onclick="exportSubsExcel()">📊 اکسل</button>
-              <button class="btn btn-outline" onclick="exportSubsPDF()">📄 PDF</button>
+              <button class="btn btn-word" onclick="exportSubsWord()">📘 خروجی Word</button>
+              <button class="btn btn-excel" onclick="exportSubsExcel()">📗 اکسل</button>
+              <button class="btn btn-pdf" onclick="exportSubsPDF()">📕 PDF</button>
             </div>
           </div>
         </div>
@@ -1122,10 +1254,10 @@
 
         <!-- 4 Offline Native SVG Charts -->
         <div class="charts-grid" id="subs-charts-grid">
-          <div class="chart-box"><div class="chart-title"><span>📈 روند سالانه مصرف و تعداد مشترکین</span><span class="count-pill" id="ch-yr-badge">—</span></div><div id="chart-yearly"></div></div>
-          <div class="chart-box"><div class="chart-title"><span>🎯 منحنی پارتو ۸۰/۲۰ (مشتریان کلیدی پرمصرف)</span><span class="count-pill" id="ch-pareto-badge">—</span></div><div id="chart-pareto"></div></div>
-          <div class="chart-box"><div class="chart-title"><span>🏢 سهم مصرف کل به تفکیک کاربری</span><span class="count-pill" id="ch-usage-badge">—</span></div><div id="chart-usage"></div></div>
-          <div class="chart-box"><div class="chart-title"><span>⏱️ عمر کنتورها و وضعیت سلامت کنتور</span><span class="count-pill" id="ch-age-badge">—</span></div><div id="chart-meter-age"></div></div>
+          <div class="chart-box"><div class="chart-title"><span>📈 روند سالانه مصرف و تعداد مشترکین</span><div style="display:flex;gap:5px;align-items:center;"><span class="count-pill" id="ch-yr-badge">—</span><button class="btn-img" onclick="saveSvgChartAsPng('chart-yearly','روند سالانه مصرف و تعداد مشترکین','Yearly_Consumption')">📷 عکس</button></div></div><div id="chart-yearly"></div></div>
+          <div class="chart-box"><div class="chart-title"><span>🎯 منحنی پارتو ۸۰/۲۰ (مشتریان کلیدی پرمصرف)</span><div style="display:flex;gap:5px;align-items:center;"><span class="count-pill" id="ch-pareto-badge">—</span><button class="btn-img" onclick="saveSvgChartAsPng('chart-pareto','منحنی پارتو ۸۰/۲۰ توزیع مصرف مشترکین','Pareto_Curve')">📷 عکس</button></div></div><div id="chart-pareto"></div></div>
+          <div class="chart-box"><div class="chart-title"><span>🏢 سهم مصرف کل به تفکیک کاربری</span><div style="display:flex;gap:5px;align-items:center;"><span class="count-pill" id="ch-usage-badge">—</span><button class="btn-img" onclick="saveSvgChartAsPng('chart-usage','سهم مصرف کل به تفکیک کاربری','Usage_Breakdown')">📷 عکس</button></div></div><div id="chart-usage"></div></div>
+          <div class="chart-box"><div class="chart-title"><span>⏱️ عمر کنتورها و وضعیت سلامت کنتور</span><div style="display:flex;gap:5px;align-items:center;"><span class="count-pill" id="ch-age-badge">—</span><button class="btn-img" onclick="saveSvgChartAsPng('chart-meter-age','توزیع عمر و وضعیت سلامت کنتورها','Meter_Age_Health')">📷 عکس</button></div></div><div id="chart-meter-age"></div></div>
         </div>
 
         <!-- Individual Subscriber 5-Year Profile Viewer -->
@@ -1182,8 +1314,8 @@
             <select id="sheet-selector" class="input" style="flex:1; min-width:210px;" onchange="renderSelectedEditableSheet()"></select>
             <input id="sheet-search" class="input" style="width:190px;" placeholder="🔍 جستجو در ردیف‌ها..." oninput="renderSelectedEditableSheet()" />
             <button class="btn btn-primary" onclick="addRowToActiveSheet()">➕ ردیف جدید</button>
-            <button class="btn btn-success" onclick="exportActiveSheetExcel()">📊 اکسل</button>
-            <button class="btn btn-accent" onclick="exportActiveSheetWord()">📝 ورد</button>
+            <button class="btn btn-excel" onclick="exportActiveSheetExcel()">📗 اکسل</button>
+            <button class="btn btn-word" onclick="exportActiveSheetWord()">📘 ورد</button>
             <button class="btn btn-outline" onclick="exportActiveSheetCSV()">📄 CSV</button>
           </div>
         </div>
@@ -1464,11 +1596,11 @@
         <div class="card">
           <div class="card-title">خروجی‌های رسمی سیال فناور طوس</div>
           <div style="display:flex; flex-direction:column; gap:8px;">
-            <button class="btn btn-success" style="justify-content:center; padding:10px;" onclick="exportExcel()">📊 خروجی اکسل کامل (چندشیته .xls)</button>
-            <button class="btn btn-accent" style="justify-content:center; padding:10px;" onclick="exportFieldWord()">📝 خروجی Word بازدید میدانی (.doc)</button>
-            <button class="btn btn-primary" style="justify-content:center; padding:10px;" onclick="exportPDFReport()">📄 خروجی PDF بازدید میدانی</button>
-            <button class="btn btn-outline" style="justify-content:center; padding:10px;" onclick="exportProgressWord()">📋 خروجی Word گزارش پیشرفت و زمانبندی</button>
-            <button class="btn btn-outline" style="justify-content:center; padding:10px;" onclick="exportNRWWord()">📈 خروجی Word شاخص‌های ۱۸گانه NRW</button>
+            <button class="btn btn-excel" style="justify-content:center; padding:10px;" onclick="exportExcel()">📗 خروجی اکسل کامل (چندشیته .xls)</button>
+            <button class="btn btn-word" style="justify-content:center; padding:10px;" onclick="exportFieldWord()">📘 خروجی Word بازدید میدانی (.doc)</button>
+            <button class="btn btn-pdf" style="justify-content:center; padding:10px;" onclick="exportPDFReport()">📕 خروجی PDF بازدید میدانی</button>
+            <button class="btn btn-word" style="justify-content:center; padding:10px;" onclick="exportProgressWord()">📘 خروجی Word گزارش پیشرفت و زمانبندی</button>
+            <button class="btn btn-word" style="justify-content:center; padding:10px;" onclick="exportNRWWord()">📘 خروجی Word محاسبه شاخص‌ها</button>
             <button class="btn btn-outline" style="justify-content:center; padding:10px;" onclick="exportGeoJSON()">🗺️ خروجی GeoJSON برای ArcGIS / QGIS</button>
           </div>
         </div>
@@ -1501,36 +1633,47 @@
   <div class="modal-backdrop" id="new-proj-modal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3>➕ تعریف پروژه جدید — سیال فناور طوس</h3>
+        <h3>➕ تعریف پروژه جدید</h3>
         <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeModal('new-proj-modal')">✕</button>
       </div>
       <div class="field-group">
         <label class="field-label">نام پروژه</label>
-        <input id="np-name" class="input" placeholder="مثلاً: طرح کاهش آب بدون درآمد شهر نیشابور" />
+        <input id="np-name" class="input" />
       </div>
       <div class="field-group">
-        <label class="field-label">نام شهر / محل اجرا (برای نمایش روی نقشه ایران)</label>
-        <input id="np-city" class="input" list="iran-cities-datalist" placeholder="مثلاً: نیشابور، مشهد، اصفهان، شیراز..." />
+        <label class="field-label">نام شهر / محل اجرا</label>
+        <input id="np-city" class="input" list="iran-cities-datalist" />
         <datalist id="iran-cities-datalist"></datalist>
       </div>
       <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
         <div class="field-group">
-          <label class="field-label">کارفرما / شرکت آبفا</label>
-          <input id="np-client" class="input" placeholder="آبفای استان ..." />
+          <label class="field-label">کارفرما</label>
+          <input id="np-client" class="input" />
         </div>
         <div class="field-group">
           <label class="field-label">قالب شرح خدمات</label>
           <select id="np-template" class="input">
+            <option value="empty" selected>خالی</option>
             <option value="nrw">طرح کاهش آب بدون درآمد (۱۲ گام وزنی + اجرا)</option>
             <option value="water">طراحی شبکه آب / خط انتقال</option>
             <option value="wastewater">طراحی شبکه فاضلاب</option>
-            <option value="empty">خالی (تعریف دستی شرح خدمات)</option>
           </select>
         </div>
       </div>
       <div style="display:flex; gap:8px; margin-top:8px;">
-        <button class="btn btn-success" style="flex:1; justify-content:center; padding:11px;" onclick="submitNewProject()">✅ ایجاد پروژه و ثبت روی نقشه ایران</button>
+        <button class="btn btn-success" style="flex:1; justify-content:center; padding:11px;" onclick="submitNewProject()">✅ ایجاد پروژه</button>
       </div>
+    </div>
+  </div>
+
+  <!-- Formula & Calculation Defense Modal -->
+  <div class="modal-backdrop" id="formula-modal">
+    <div class="modal-card" style="width:540px;">
+      <div class="modal-head">
+        <h3 id="fm-title">📐 فرمول و نحوه محاسبه شاخص</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeModal('formula-modal')">✕</button>
+      </div>
+      <div id="fm-body"></div>
     </div>
   </div>
 
@@ -1538,7 +1681,7 @@
   <div class="modal-backdrop" id="toolbox-modal">
     <div class="modal-card">
       <div class="modal-head">
-        <h3 id="tb-title">جعبه ابزار مهندس آب</h3>
+        <h3 id="tb-title">جعبه ابزار مهندسی آب</h3>
         <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeModal('toolbox-modal')">✕</button>
       </div>
       <div id="tb-body"></div>
@@ -2413,13 +2556,12 @@
         <div class="add-proj-card" onclick="openModal('new-proj-modal')">
           <div class="add-plus-circle">+</div>
           <div style="font-size:14.5px; font-weight:900;">افزودن پروژه جدید</div>
-          <div style="font-size:11.5px; color:var(--muted); text-align:center; padding:0 16px;">
-            ثبت پروژه جدید در هر شهر ایران همراه با شرح خدمات، تقویم زمانبندی و نمایش روی نقشه
-          </div>
+
         </div>`;
 
       grid.innerHTML = html;
       renderIranProjectsMap();
+      applyProjectClimateTheme(getProjectById(currentProjectId));
     }
 
     // Beautiful Political Iran Map (31 Provinces + Caspian Sea + Persian Gulf & Oman Sea + Lake Urmia + Qeshm)
@@ -2516,6 +2658,7 @@
 
     function selectIranPin(projId) {
       const p = getProjectById(projId), pr = calcProjectProgress(p);
+      applyProjectClimateTheme(p);
       document.getElementById('iran-map-caption').innerHTML =
         `<b style="color:var(--primary);">📍 ${escAttr(p.name)}</b> (${escAttr(p.city)}) — پیشرفت وزنی: <b>${pr.pct}٪</b> ` +
         `<button class="btn btn-accent" style="padding:3px 9px; font-size:11px; margin-right:6px;" onclick="openProjectWorkspace('${escAttr(p.id)}')">نقشه GIS</button> ` +
@@ -2691,15 +2834,15 @@
                     <input type="number" min="0" max="100" class="mini-inp" value="${sp}" onchange="updateScopeField(${phIdx},${stIdx},'pct',this.value)" />
                   </div>
                   <div>
-                    <span class="mini-lbl">شروع برنامه‌ای (شمسی)</span>
+                    <span class="mini-lbl">شروع برنامه‌ای (خورشیدی)</span>
                     <input class="mini-inp" placeholder="1405/09/01" value="${escAttr(st.startDate||'')}" onchange="updateScopeField(${phIdx},${stIdx},'startDate',this.value)" />
                   </div>
                   <div>
-                    <span class="mini-lbl">پایان برنامه‌ای (شمسی)</span>
+                    <span class="mini-lbl">پایان برنامه‌ای (خورشیدی)</span>
                     <input class="mini-inp" placeholder="1405/10/15" value="${escAttr(st.endDate||'')}" onchange="updateScopeField(${phIdx},${stIdx},'endDate',this.value)" />
                   </div>
                   <div>
-                    <span class="mini-lbl">تکمیل واقعی (شمسی)</span>
+                    <span class="mini-lbl">تکمیل واقعی (خورشیدی)</span>
                     <input class="mini-inp" placeholder="1405/10/10" value="${escAttr(st.date||'')}" onchange="updateScopeField(${phIdx},${stIdx},'date',this.value)" />
                   </div>
                 </div>
@@ -2891,7 +3034,7 @@
               <div style="font-size:11pt; color:#bae6fd; margin-top:3px;">گزارش رسمی پیشرفت وزنی و جدول زمانبندی — ${escAttr(p.name)}</div>
             </td>
             <td style="padding:12px; border:none; text-align:left; font-size:9.5pt;">
-              <div>تاریخ شمسی: ${todayJ}</div>
+              <div>تاریخ خورشیدی: ${todayJ}</div>
               <div>تاریخ میلادی: ${todayG}</div>
               <div>پیشرفت کل: <b>${pr.pct}%</b></div>
             </td>
@@ -2939,9 +3082,9 @@
         rows.push({
           'فاز': ph.title, 'گام': st.title, 'وزن (%)': Number(st.weight)||0,
           'پیشرفت (%)': st.done ? 100 : (Number(st.pct)||0),
-          'شروع شمسی': st.startDate || '', 'شروع میلادی': JalaliCal.jalaliStrToGregStr(st.startDate),
-          'پایان شمسی': st.endDate || '', 'پایان میلادی': JalaliCal.jalaliStrToGregStr(st.endDate),
-          'تکمیل واقعی شمسی': st.date || '', 'تکمیل واقعی میلادی': JalaliCal.jalaliStrToGregStr(st.date),
+          'شروع خورشیدی': st.startDate || '', 'شروع میلادی': JalaliCal.jalaliStrToGregStr(st.startDate),
+          'پایان خورشیدی': st.endDate || '', 'پایان میلادی': JalaliCal.jalaliStrToGregStr(st.endDate),
+          'تکمیل واقعی خورشیدی': st.date || '', 'تکمیل واقعی میلادی': JalaliCal.jalaliStrToGregStr(st.date),
           'توضیحات': st.note || ''
         });
       }));
@@ -3097,15 +3240,15 @@
           <div class="calc-result" id="sw-out"></div>`;
         calcSewer();
       } else if (tool === 'calendar') {
-        titleEl.textContent = '📅 تقویم و تبدیل تاریخ شمسی ↔ میلادی';
+        titleEl.textContent = '📅 تقویم و تبدیل تاریخ خورشیدی ↔ میلادی';
         bodyEl.innerHTML = `
-          <div class="card-title">تبدیل تاریخ شمسی به میلادی</div>
+          <div class="card-title">تبدیل تاریخ خورشیدی به میلادی</div>
           <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;">
             <input id="tc-j" class="input" value="${JalaliCal.todayJalaliStr()}" placeholder="1405/09/21" />
             <button class="btn btn-primary" onclick="convertToolJ2G()">تبدیل</button>
           </div>
           <div class="calc-result" id="tc-out1" style="margin-bottom:14px;"></div>
-          <div class="card-title">تبدیل تاریخ میلادی به شمسی</div>
+          <div class="card-title">تبدیل تاریخ میلادی به خورشیدی</div>
           <div style="display:grid; grid-template-columns:1fr auto; gap:8px; margin-bottom:8px;">
             <input id="tc-g" type="date" class="input" value="${JalaliCal.todayGregorianStr()}" />
             <button class="btn btn-accent" onclick="convertToolG2J()">تبدیل</button>
@@ -3209,7 +3352,7 @@
     }
     function convertToolG2J() {
       const g = document.getElementById('tc-g').value, j = JalaliCal.gregStrToJalaliStr(g);
-      document.getElementById('tc-out2').innerHTML = j ? `معادل شمسی: <b>${j}</b>` : 'تاریخ معتبر انتخاب کنید';
+      document.getElementById('tc-out2').innerHTML = j ? `معادل خورشیدی: <b>${j}</b>` : 'تاریخ معتبر انتخاب کنید';
     }
 
     // =========================================================================
@@ -3243,6 +3386,7 @@
       document.getElementById('nrw-screen').classList.add('open');
       const p = getProjectById(currentProjectId);
       document.getElementById('nrw-proj-title').textContent = `شاخص‌های NRW — ${p.name}`;
+      renderProductionSelectorUI();
       renderNDFGrid();
       renderStepTestTable();
       recalcAllNRW();
@@ -3440,28 +3584,33 @@
         MNF, LNC_L_s, LNC_L_h, NNF_L_s, NNF_m3_h, NDF, dailyRealFromNNF
       };
 
+      nrwStore.lastInputs = { Lm, valves, hydrants, dmeters, Nc, Lp, Pavg, SIV, billed, unbilled, unauth, merr, derr, ICF, bursts, MNF, cmaDom, qDom, cmaNon, qNon, N1, Pnight };
+
       const cards = [
-        { code: 'PH8', name: 'شاخص تراکم شیرآلات', val: PH8.toFixed(2), unit: 'شیر به ازای هر کیلومتر شبکه' },
-        { code: 'PH9', name: 'شاخص تراکم شیرهای آتش‌نشانی', val: PH9.toFixed(2), unit: 'هیدرانت به ازای هر کیلومتر شبکه' },
-        { code: 'PH10', name: 'شاخص تراکم منطقه‌ای کنتور', val: PH10_conn.toFixed(2), unit: `کنتور/۱۰۰۰ انشعاب (${PH10_km.toFixed(1)} در ۱۰۰km)` },
-        { code: 'KPI • NRW%', name: 'درصد کل آب بدون درآمد', val: NRW_pct.toFixed(1) + '٪', unit: `${Math.round(NRW).toLocaleString()} m³/yr | نرخ حادثه: ${burstRate.toFixed(0)} /100km` },
-        { code: 'ILI', name: 'شاخص عملکرد نشت زیرساخت (ILI)', val: ILI.toFixed(2), unit: `${iliBand} (UARL: ${Math.round(UARL_m3_yr).toLocaleString()} m³/yr)` },
-        { code: 'ICF / TBL', name: 'نشت زمینه (TBL) و ICF', val: TBL_m3_day.toFixed(1) + ' m³/d', unit: `TBL: ${(TBL_L_h/3600).toFixed(2)} L/s | ICF = ${ICF.toFixed(1)}` },
-        { code: 'WL / Conn', name: 'هدررفت کل به ازای هر انشعاب', val: WL_per_conn.toFixed(1), unit: 'لیتر / انشعاب / روز' },
-        { code: 'WL / km', name: 'هدررفت کل به ازای طول خطوط', val: WL_per_km.toFixed(1), unit: 'مترمکعب / کیلومتر / روز' },
-        { code: 'Apparent Loss', name: 'شاخص تعیین هدررفت ظاهری', val: Math.round(ApparentLoss).toLocaleString(), unit: `m³/yr (${AL_per_conn.toFixed(1)} L/conn/d)` },
-        { code: 'AL / SIV', name: 'هدررفت ظاهری از حجم ورودی', val: Apparent_SIV_pct.toFixed(2) + '٪', unit: 'درصد از کل آب ورودی به شبکه (SIV)' },
-        { code: 'RL / Conn', name: 'هدررفت واقعی به ازای هر انشعاب', val: RL_per_conn.toFixed(1), unit: `L/conn/day (${RL_per_conn_m.toFixed(2)} L/conn/d/m)` },
-        { code: 'LNC / NNF / NDF', name: 'جریان خالص شبانه و ضریب NDF', val: NNF_L_s.toFixed(2) + ' L/s', unit: `LNC: ${LNC_L_s.toFixed(2)} L/s | NDF: ${NDF.toFixed(2)} h/day` }
+        { key: 'PH8',  code: 'PH8', name: 'شاخص تراکم شیرآلات', val: PH8.toFixed(2), unit: 'شیر به ازای هر کیلومتر شبکه' },
+        { key: 'PH9',  code: 'PH9', name: 'شاخص تراکم شیرهای آتش‌نشانی', val: PH9.toFixed(2), unit: 'هیدرانت به ازای هر کیلومتر شبکه' },
+        { key: 'PH10', code: 'PH10', name: 'شاخص تراکم منطقه‌ای کنتور', val: PH10_conn.toFixed(2), unit: `کنتور/۱۰۰۰ انشعاب (${PH10_km.toFixed(1)} در ۱۰۰km)` },
+        { key: 'NRW',  code: 'KPI • NRW%', name: 'درصد کل آب بدون درآمد', val: NRW_pct.toFixed(1) + '٪', unit: `${Math.round(NRW).toLocaleString()} m³/yr | نرخ حادثه: ${burstRate.toFixed(0)} /100km` },
+        { key: 'ILI',  code: 'ILI', name: 'شاخص عملکرد نشت زیرساخت (ILI)', val: ILI.toFixed(2), unit: `${iliBand} (UARL: ${Math.round(UARL_m3_yr).toLocaleString()} m³/yr)` },
+        { key: 'TBL',  code: 'ICF / TBL', name: 'نشت زمینه (TBL) و ICF', val: TBL_m3_day.toFixed(1) + ' m³/d', unit: `TBL: ${(TBL_L_h/3600).toFixed(2)} L/s | ICF = ${ICF.toFixed(1)}` },
+        { key: 'WL_CONN', code: 'WL / Conn', name: 'هدررفت کل به ازای هر انشعاب', val: WL_per_conn.toFixed(1), unit: 'لیتر / انشعاب / روز' },
+        { key: 'WL_KM',   code: 'WL / km', name: 'هدررفت کل به ازای طول خطوط', val: WL_per_km.toFixed(1), unit: 'مترمکعب / کیلومتر / روز' },
+        { key: 'AL',      code: 'Apparent Loss', name: 'شاخص تعیین هدررفت ظاهری', val: Math.round(ApparentLoss).toLocaleString(), unit: `m³/yr (${AL_per_conn.toFixed(1)} L/conn/d)` },
+        { key: 'AL_SIV',  code: 'AL / SIV', name: 'هدررفت ظاهری از حجم ورودی', val: Apparent_SIV_pct.toFixed(2) + '٪', unit: 'درصد از کل آب ورودی به شبکه (SIV)' },
+        { key: 'RL_CONN', code: 'RL / Conn', name: 'هدررفت واقعی به ازای هر انشعاب', val: RL_per_conn.toFixed(1), unit: `L/conn/day (${RL_per_conn_m.toFixed(2)} L/conn/d/m)` },
+        { key: 'NIGHT',   code: 'LNC / NNF / NDF', name: 'جریان خالص شبانه و ضریب NDF', val: NNF_L_s.toFixed(2) + ' L/s', unit: `LNC: ${LNC_L_s.toFixed(2)} L/s | NDF: ${NDF.toFixed(2)} h/day` }
       ];
 
       document.getElementById('nrw-kpi-grid').innerHTML = cards.map(c => `
-        <div class="kpi-card">
+        <div class="kpi-card clickable" onclick="openFormulaModal('${c.key}')">
           <span class="kpi-code">${c.code}</span>
           <div class="kpi-name">${c.name}</div>
           <div class="kpi-val">${c.val}</div>
           <div class="kpi-unit">${c.unit}</div>
+          <div class="kpi-formula-hint">📐 مشاهده فرمول و مبنای محاسبه</div>
         </div>`).join('');
+
+      renderFinalWaterBalanceSummary();
 
       document.getElementById('nrw-night-summary').innerHTML =
         `• <b>مصرف شبانه مجاز (LNC با مفهوم CMA):</b> ${LNC_L_s.toFixed(2)} L/s (${(LNC_L_h/1000).toFixed(2)} m³/h)<br/>` +
@@ -3896,6 +4045,7 @@
       incidents: [], incidentCluster: null, incidentsVisible: true,
       sheetsStore: {}, // key -> { headers: [], rows: [] }
       subsRecords: {}, // year -> parsed subscriber array (5-year support!)
+      productionData: null, // Septa production workbook parsed records
       edits: {}, photos: {}, currentFeature: null, editorFilter: 'ALL',
       addPickLayer: null, compassHeading: null
     };
@@ -4043,7 +4193,7 @@
       }
       showToast(`در حال ذخیره آفلاین ${urls.length} قطعه نقشه در حافظه آیپد...`);
       let ok = 0;
-      const cache = typeof caches !== 'undefined' ? await caches.open('sayal-fanavar-tous-tiles-v8') : null;
+      const cache = typeof caches !== 'undefined' ? await caches.open('sayal-fanavar-tous-tiles-v9') : null;
       for (let i = 0; i < urls.length; i += 8) {
         const batch = urls.slice(i, i + 8);
         await Promise.all(batch.map(async u => {
@@ -4650,6 +4800,20 @@
             continue;
           }
 
+          // Smart Detection of Septa / Water Production Excel (e.g. سرستون تولید.xlsx / تولیدتفکیک منابع)
+          const rawFirstSheet = wb.sheets ? wb.sheets[wb.SheetNames[0]] : null;
+          const topText = rawFirstSheet ? rawFirstSheet.slice(0, 11).map(r => (r || []).join(' ')).join(' ') : firstColsStr;
+          const isProdFile =
+            wb.SheetNames.some(s => /تولید|توليد|منابع|سطحی|زیر.?زمینی/i.test(s)) ||
+            /سامانه پايش تاسيسات آب|سپتا|مجموع توليد|تولید زیرزمینی|تولید سطحی|توليدتفکیک منابع/.test(topText) ||
+            /تولید|توليد|production/i.test(file.name);
+
+          if (isProdFile) {
+            const prRes = await ingestProductionWorkbook(wb, file.name);
+            appendImportLog(`🏭 فایل تولید آب «<b>${escAttr(file.name)}</b>»: <b>${prRes.citiesCount} محدوده/شهر</b> در بازه <b>${prRes.years.join('، ')}</b> شناسایی و مستقیماً به موازنه آب و محاسبه شاخص‌ها متصل شد ✓`, 'log-ok');
+            continue;
+          }
+
           // Smart Detection of Subscriber Billing Excel (47 ABFA Columns like ردیف مشترکین.xlsx!)
           const isSubsFile =
             /شماره اشتراک|میانگین مصرف ماهانه|آخرین وضعیت کنتور|عرض جغرافیایی اشتراک|تعداد واحد خانگی|جمع قبوض/.test(firstColsStr) ||
@@ -5232,7 +5396,7 @@
     }
 
     function exportFullBackup() {
-      const backup = { version: 8, projectsList, projectId: currentProjectId, gisLayers: state.gisLayers, layerMetaCustom: state.layerMetaCustom, incidents: state.incidents, sheetsStore: state.sheetsStore, subsRecords: state.subsRecords, edits: state.edits, photos: state.photos, nrwStore };
+      const backup = { version: 9, projectsList, projectId: currentProjectId, gisLayers: state.gisLayers, layerMetaCustom: state.layerMetaCustom, incidents: state.incidents, sheetsStore: state.sheetsStore, subsRecords: state.subsRecords, productionData: state.productionData, edits: state.edits, photos: state.photos, nrwStore };
       downloadFile(JSON.stringify(backup), `SayalFanavarTous_Backup_${JalaliCal.todayGregorianStr()}.json`, 'application/json');
       showToast('فایل پشتیبان کامل ذخیره شد 💾');
     }
@@ -5243,7 +5407,7 @@
         const data = JSON.parse(await file.text());
         if (Array.isArray(data.projectsList) && data.projectsList.length) { projectsList = data.projectsList; saveProjectsList(); }
         state.gisLayers = data.gisLayers || {}; state.layerMetaCustom = data.layerMetaCustom || {};
-        state.incidents = data.incidents || []; state.sheetsStore = data.sheetsStore || {}; state.subsRecords = data.subsRecords || {};
+        state.incidents = data.incidents || []; state.sheetsStore = data.sheetsStore || {}; state.subsRecords = data.subsRecords || {}; state.productionData = data.productionData || null;
         state.edits = data.edits || {}; state.photos = data.photos || {};
         if (data.nrwStore) { nrwStore = data.nrwStore; saveNRWStore(); }
         await saveProjectState();
@@ -5260,6 +5424,7 @@
       await dbPut('state', { key: pKey('incidents'), projId: currentProjectId, value: state.incidents });
       await dbPut('state', { key: pKey('sheetsStore'), projId: currentProjectId, value: state.sheetsStore });
       await dbPut('state', { key: pKey('subsRecords'), projId: currentProjectId, value: state.subsRecords });
+      await dbPut('state', { key: pKey('productionData'), projId: currentProjectId, value: state.productionData });
     }
 
     async function clearCurrentProjectData(skipConfirm) {
@@ -5268,7 +5433,7 @@
       state.gisLayers = {}; state.leafletLayers = {}; state.layerMetaCustom = {}; state.sheetsStore = {};
       state.incidents = []; state.incidentCluster = null; state.edits = {}; state.photos = {};
       await dbDelete('state', pKey('gisLayers')); await dbDelete('state', pKey('layerMetaCustom'));
-      await dbDelete('state', pKey('incidents')); await dbDelete('state', pKey('sheetsStore')); await dbDelete('state', pKey('subsRecords')); state.subsRecords = {};
+      await dbDelete('state', pKey('incidents')); await dbDelete('state', pKey('sheetsStore')); await dbDelete('state', pKey('subsRecords')); await dbDelete('state', pKey('productionData')); state.subsRecords = {}; state.productionData = null;
       for (const e of await dbGetAll('edits')) if (e.projId === currentProjectId) await dbDelete('edits', e.key);
       for (const p of await dbGetAll('photos')) if (p.projId === currentProjectId) await dbDelete('photos', p.id);
       document.getElementById('import-log').innerHTML = ''; document.getElementById('import-log').classList.remove('show');
@@ -5324,7 +5489,7 @@
     }
 
     async function loadActiveProjectData() {
-      state.gisLayers = {}; state.layerMetaCustom = {}; state.incidents = []; state.sheetsStore = {}; state.subsRecords = {}; state.edits = {}; state.photos = {};
+      state.gisLayers = {}; state.layerMetaCustom = {}; state.incidents = []; state.sheetsStore = {}; state.subsRecords = {}; state.productionData = null; state.edits = {}; state.photos = {};
       try {
         const savedNrw = localStorage.getItem(`sft_nrw_${currentProjectId}`);
         if (savedNrw) nrwStore = { ...nrwStore, ...JSON.parse(savedNrw) };
@@ -5334,6 +5499,7 @@
           if (item.key === pKey('incidents')) state.incidents = item.value || [];
           if (item.key === pKey('sheetsStore')) state.sheetsStore = item.value || {};
           if (item.key === pKey('subsRecords')) state.subsRecords = item.value || {};
+          if (item.key === pKey('productionData')) state.productionData = item.value || null;
         });
         (await dbGetAll('edits')).forEach(e => { if (e.projId === currentProjectId) state.edits[e.uid] = e; });
         (await dbGetAll('photos')).forEach(p => { if (p.projId === currentProjectId) { state.photos[p.uid] = state.photos[p.uid] || []; state.photos[p.uid].push(p); } });
@@ -5757,80 +5923,106 @@
         `سال‌های بارگذاری‌شده: ${a.years.join('، ')} | کل مشترکین یکتا: ${a.totalSubs.toLocaleString()} | میانه مصرف ماهانه خانگی: ${a.medianDomMonthly.toFixed(1)} m³ | همگام‌سازی خودکار با شاخص‌های NRW فعال است ✓`;
 
       const kpis = [
-        { code: 'کل مشترکین', name: 'تعداد انشعابات یکتا', val: a.totalSubs.toLocaleString(), unit: `خانگی: ${a.domSubs.toLocaleString()} | غیرخانگی: ${a.nonDomSubs.toLocaleString()}` },
-        { code: 'مصرف درآمدزا', name: 'کل مصرف سالانه ثبت‌شده', val: Math.round(a.annualBilledM3).toLocaleString(), unit: 'مترمکعب در سال (خودکار در موازنه آب)' },
-        { code: '🔧 هدررفت ظاهری', name: 'کنتور خراب / صفرمصرف مشکوک', val: a.brokenZeroCnt.toLocaleString(), unit: `افت ناگهانی ۵ ساله: ${a.dropCnt} | فرسوده (+۱۰ سال): ${a.oldMeterCnt}` },
-        { code: '💧 آب قابل بازیابی', name: 'پتانسیل کاهش NRW از مشترکین', val: Math.round(a.recoverableM3).toLocaleString() + ' m³', unit: `خطای کنتور: ${Math.round(a.estMeterErrorM3).toLocaleString()} | مشکوک غیرمجاز: ${Math.round(a.estUnauthM3).toLocaleString()}` }
+        { key: 'SUB_TOTAL',   code: 'کل مشترکین', name: 'تعداد انشعابات یکتا', val: a.totalSubs.toLocaleString(), unit: `خانگی: ${a.domSubs.toLocaleString()} | غیرخانگی: ${a.nonDomSubs.toLocaleString()}` },
+        { key: 'SUB_BILLED',  code: 'مصرف درآمدزا', name: 'کل مصرف سالانه ثبت‌شده', val: Math.round(a.annualBilledM3).toLocaleString(), unit: 'مترمکعب در سال (خودکار در موازنه آب)' },
+        { key: 'SUB_ANOMALY', code: '🔧 هدررفت ظاهری', name: 'کنتور خراب / صفرمصرف مشکوک', val: a.brokenZeroCnt.toLocaleString(), unit: `افت ناگهانی ۵ ساله: ${a.dropCnt} | فرسوده (+۱۰ سال): ${a.oldMeterCnt}` },
+        { key: 'SUB_RECOVER', code: '💧 آب قابل بازیابی', name: 'پتانسیل کاهش NRW از مشترکین', val: Math.round(a.recoverableM3).toLocaleString() + ' m³', unit: `خطای کنتور: ${Math.round(a.estMeterErrorM3).toLocaleString()} | مشکوک غیرمجاز: ${Math.round(a.estUnauthM3).toLocaleString()}` }
       ];
-      kpiGrid.innerHTML = kpis.map(k => `<div class="kpi-card"><span class="kpi-code">${k.code}</span><div class="kpi-name">${k.name}</div><div class="kpi-val">${k.val}</div><div class="kpi-unit">${k.unit}</div></div>`).join('');
+      kpiGrid.innerHTML = kpis.map(k => `<div class="kpi-card clickable" onclick="openFormulaModal('${k.key}')"><span class="kpi-code">${k.code}</span><div class="kpi-name">${k.name}</div><div class="kpi-val">${k.val}</div><div class="kpi-unit">${k.unit}</div><div class="kpi-formula-hint">📐 مشاهده فرمول و مبنای محاسبه</div></div>`).join('');
 
       renderSubsSVGCharts(a);
       renderSubsTable();
     }
 
+    function formatCompactM3(v) {
+      if (v >= 1000000) return (v / 1000000).toFixed(2) + 'M';
+      if (v >= 1000) return Math.round(v / 1000) + 'k';
+      return Math.round(v).toString();
+    }
+
     function renderSubsSVGCharts(a) {
-      // 1. Yearly Consumption Bar/Line Chart (100% Offline Pure SVG)
       document.getElementById('ch-yr-badge').textContent = `${a.years.length} سال`;
       const yt = a.yearlyTotals;
       const maxY = Math.max(1, ...yt.map(x => x.totalM3));
-      const bw = Math.min(54, Math.floor(290 / Math.max(1, yt.length)) - 10);
-      const stepX = 320 / Math.max(1, yt.length);
+      const slotW = 360 / Math.max(1, yt.length);
+      const bw = Math.min(54, Math.max(18, Math.floor(slotW * 0.58)));
       const yBars = yt.map((item, idx) => {
-        const h = Math.max(6, Math.round((item.totalM3 / maxY) * 115));
-        const x = 35 + idx * stepX + (stepX - bw) / 2;
-        const y = 135 - h;
-        const lbl = item.totalM3 >= 1000000 ? (item.totalM3 / 1000000).toFixed(2) + 'M' : (item.totalM3 >= 1000 ? Math.round(item.totalM3 / 1000) + 'k' : Math.round(item.totalM3));
-        return `<rect x="${x.toFixed(1)}" y="${y}" width="${bw}" height="${h}" rx="6" fill="url(#barBlue)"/>
-                <text x="${(x + bw/2).toFixed(1)}" y="${y - 4}" text-anchor="middle" font-size="9" font-weight="bold" fill="#042b57">${lbl}</text>
-                <text x="${(x + bw/2).toFixed(1)}" y="152" text-anchor="middle" font-size="9.5" fill="#475569">${escAttr(item.year)}</text>`;
+        const h = Math.max(8, Math.round((item.totalM3 / maxY) * 112));
+        const x = 40 + idx * slotW + (slotW - bw) / 2;
+        const y = 148 - h;
+        return `<rect x="${x.toFixed(1)}" y="${y}" width="${bw}" height="${h}" rx="6" fill="url(#barBlueV9)"/>
+                <text x="${(x + bw/2).toFixed(1)}" y="${y - 6}" text-anchor="middle" font-size="10" font-weight="bold" fill="#042b57" font-family="Tahoma, sans-serif">${formatCompactM3(item.totalM3)}</text>
+                <text x="${(x + bw/2).toFixed(1)}" y="166" text-anchor="middle" font-size="10" font-weight="bold" fill="#334155" font-family="Tahoma, sans-serif">${escAttr(item.year)}</text>
+                <text x="${(x + bw/2).toFixed(1)}" y="180" text-anchor="middle" font-size="8.5" fill="#64748b" font-family="Tahoma, sans-serif">(${item.count.toLocaleString()})</text>`;
       }).join('');
-      document.getElementById('chart-yearly').innerHTML = `<svg class="chart-svg" viewBox="0 0 380 165"><defs><linearGradient id="barBlue" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs><line x1="25" y1="135" x2="365" y2="135" stroke="#cbd5e1" stroke-width="1"/>${yBars}</svg>`;
-
-      // 2. Pareto 80/20 Curve
-      document.getElementById('ch-pareto-badge').textContent = `۱۰٪ اول = ${a.top10PctShare}٪ مصرف`;
-      const pPts = [{ pctSubs: 0, pctVol: 0 }, ...a.paretoCurve].map(pt => `${(34 + pt.pctSubs * 3.2).toFixed(1)},${(138 - pt.pctVol * 1.18).toFixed(1)}`);
-      const pDots = a.paretoCurve.map(pt => {
-        const x = 34 + pt.pctSubs * 3.2, y = 138 - pt.pctVol * 1.18;
-        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.2" fill="#0284c7" stroke="#fff" stroke-width="1.2"/>
-                ${pt.pctSubs === 10 || pt.pctSubs === 20 || pt.pctSubs === 50 ? `<text x="${x.toFixed(1)}" y="${(y - 6).toFixed(1)}" text-anchor="middle" font-size="8.5" font-weight="bold" fill="#dc2626">${pt.pctVol}%</text>` : ''}`;
-      }).join('');
-      document.getElementById('chart-pareto').innerHTML = `<svg class="chart-svg" viewBox="0 0 380 165">
-        <line x1="34" y1="20" x2="34" y2="138" stroke="#cbd5e1"/><line x1="34" y1="138" x2="354" y2="138" stroke="#cbd5e1"/>
-        <line x1="34" y1="43.6" x2="354" y2="43.6" stroke="#ef4444" stroke-dasharray="4,3" opacity="0.6"/>
-        <text x="352" y="39" text-anchor="end" font-size="8.5" fill="#dc2626">آستانه ۸۰٪ مصرف شهر</text>
-        <polyline points="${pPts.join(' ')}" fill="none" stroke="#0ea5e9" stroke-width="2.6"/>
-        ${pDots}
-        <text x="194" y="156" text-anchor="middle" font-size="9" fill="#475569">درصد تجمعی مشترکین (پرمصرف‌ترین‌ها از چپ)</text>
+      document.getElementById('chart-yearly').innerHTML = `<svg class="chart-svg" direction="ltr" viewBox="0 0 440 192" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="barBlueV9" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8"/><stop offset="100%" stop-color="#0369a1"/></linearGradient></defs>
+        <line x1="34" y1="36" x2="408" y2="36" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+        <line x1="34" y1="92" x2="408" y2="92" stroke="#e2e8f0" stroke-dasharray="3,3"/>
+        <line x1="34" y1="148" x2="408" y2="148" stroke="#94a3b8" stroke-width="1.2"/>
+        ${yBars}
       </svg>`;
 
-      // 3. Usage Breakdown Horizontal Bars
+      document.getElementById('ch-pareto-badge').textContent = `۱۰٪ اول = ${a.top10PctShare}٪ مصرف`;
+      const pPts = [{ pctSubs: 0, pctVol: 0 }, ...a.paretoCurve].map(pt => `${(48 + pt.pctSubs * 3.55).toFixed(1)},${(152 - pt.pctVol * 1.24).toFixed(1)}`);
+      const pArea = `48,152 ${pPts.join(' ')} 403,152`;
+      const pDots = a.paretoCurve.map(pt => {
+        const x = 48 + pt.pctSubs * 3.55, y = 152 - pt.pctVol * 1.24;
+        const showLbl = pt.pctSubs === 10 || pt.pctSubs === 20 || pt.pctSubs === 50 || pt.pctSubs === 100;
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="3.6" fill="#0284c7" stroke="#ffffff" stroke-width="1.4"/>
+                ${showLbl ? `<text x="${Math.min(395, x).toFixed(1)}" y="${(y - 8).toFixed(1)}" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#dc2626" font-family="Tahoma, sans-serif">${pt.pctVol}%</text>` : ''}
+                ${pt.pctSubs % 20 === 0 ? `<text x="${x.toFixed(1)}" y="167" text-anchor="middle" font-size="8.8" fill="#64748b" font-family="Tahoma, sans-serif">${pt.pctSubs}%</text>` : ''}`;
+      }).join('');
+      document.getElementById('chart-pareto').innerHTML = `<svg class="chart-svg" direction="ltr" viewBox="0 0 440 192" xmlns="http://www.w3.org/2000/svg">
+        <defs><linearGradient id="parGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#38bdf8" stop-opacity="0.32"/><stop offset="100%" stop-color="#38bdf8" stop-opacity="0.03"/></linearGradient></defs>
+        <line x1="48" y1="24" x2="48" y2="152" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="48" y1="152" x2="408" y2="152" stroke="#94a3b8" stroke-width="1.2"/>
+        <line x1="48" y1="52.8" x2="408" y2="52.8" stroke="#ef4444" stroke-dasharray="4,3" opacity="0.65"/>
+        <text x="40" y="56" text-anchor="end" font-size="8.5" fill="#dc2626" font-family="Tahoma, sans-serif">80%</text>
+        <text x="40" y="155" text-anchor="end" font-size="8.5" fill="#64748b" font-family="Tahoma, sans-serif">0%</text>
+        <text x="404" y="47" text-anchor="end" font-size="9" fill="#dc2626" font-family="Tahoma, sans-serif">آستانه ۸۰٪ مصرف کل</text>
+        <polygon points="${pArea}" fill="url(#parGrad)"/>
+        <polyline points="${pPts.join(' ')}" fill="none" stroke="#0284c7" stroke-width="2.8" stroke-linejoin="round"/>
+        ${pDots}
+        <text x="225" y="184" text-anchor="middle" font-size="9.5" fill="#475569" font-family="Tahoma, sans-serif">درصد تجمعی مشترکین (از پرمصرف‌ترین به کم‌مصرف‌ترین)</text>
+      </svg>`;
+
       const topU = a.usageBreakdown.slice(0, 6);
       document.getElementById('ch-usage-badge').textContent = `${a.usageBreakdown.length} کاربری`;
       const maxU = Math.max(1, ...topU.map(x => x.m3));
       const uColors = ['#0284c7','#10b981','#f59e0b','#8b5cf6','#ef4444','#14b8a6'];
       const uSvg = topU.map((u, i) => {
-        const y = 14 + i * 24, w = Math.max(4, Math.round((u.m3 / maxU) * 195));
+        const y = 14 + i * 28;
+        const barW = Math.max(6, Math.round((u.m3 / maxU) * 215));
         const pct = a.annualBilledM3 > 0 ? ((u.m3 / a.annualBilledM3) * 100).toFixed(1) : '0';
-        return `<text x="372" y="${y + 12}" text-anchor="end" font-size="9.5" font-weight="bold" fill="#334155">${escAttr(u.usage.slice(0, 14))}</text>
-                <rect x="${278 - w}" y="${y + 1}" width="${w}" height="14" rx="5" fill="${uColors[i % uColors.length]}"/>
-                <text x="${273 - w}" y="${y + 12}" text-anchor="end" font-size="8.8" fill="#042b57">${pct}٪</text>`;
+        const barX = 305 - barW;
+        return `<text x="432" y="${y + 13}" text-anchor="end" font-size="10" font-weight="bold" fill="#1e293b" font-family="Tahoma, sans-serif">${escAttr(u.usage.slice(0, 18))}</text>
+                <rect x="86" y="${y + 1}" width="219" height="17" rx="5" fill="#f1f5f9"/>
+                <rect x="${barX}" y="${y + 1}" width="${barW}" height="17" rx="5" fill="${uColors[i % uColors.length]}"/>
+                <text x="80" y="${y + 13}" text-anchor="end" font-size="9.5" font-weight="bold" fill="#042b57" font-family="Tahoma, sans-serif">${pct}% (${formatCompactM3(u.m3)})</text>`;
       }).join('');
-      document.getElementById('chart-usage').innerHTML = `<svg class="chart-svg" viewBox="0 0 380 165">${uSvg}</svg>`;
+      document.getElementById('chart-usage').innerHTML = `<svg class="chart-svg" direction="ltr" viewBox="0 0 440 192" xmlns="http://www.w3.org/2000/svg">${uSvg}</svg>`;
 
-      // 4. Meter Age & Health Breakdown
       const ageEntries = Object.entries(a.ageBuckets);
       document.getElementById('ch-age-badge').textContent = `فرسوده: ${a.oldMeterCnt}`;
       const maxA = Math.max(1, ...ageEntries.map(e => e[1]));
       const aColors = ['#10b981','#0ea5e9','#f59e0b','#ef4444','#94a3b8'];
       const aSvg = ageEntries.map(([lbl, cnt], i) => {
-        const h = Math.max(4, Math.round((cnt / maxA) * 100));
-        const x = 22 + i * 70, y = 122 - h;
-        return `<rect x="${x}" y="${y}" width="44" height="${h}" rx="6" fill="${aColors[i]}"/>
-                <text x="${x + 22}" y="${y - 4}" text-anchor="middle" font-size="9" font-weight="bold" fill="#0f172a">${cnt}</text>
-                <text x="${x + 22}" y="138" text-anchor="middle" font-size="8.5" fill="#475569">${lbl}</text>`;
+        const h = Math.max(6, Math.round((cnt / maxA) * 96));
+        const x = 28 + i * 80, y = 126 - h;
+        return `<rect x="${x}" y="${y}" width="52" height="${h}" rx="6" fill="${aColors[i]}"/>
+                <text x="${x + 26}" y="${y - 5}" text-anchor="middle" font-size="10" font-weight="bold" fill="#0f172a" font-family="Tahoma, sans-serif">${cnt.toLocaleString()}</text>
+                <text x="${x + 26}" y="143" text-anchor="middle" font-size="9.2" font-weight="bold" fill="#334155" font-family="Tahoma, sans-serif">${lbl}</text>`;
       }).join('');
-      const stStr = Object.entries(a.statusCounts).map(([k, v]) => `${k}: ${v}`).join(' | ');
-      document.getElementById('chart-meter-age').innerHTML = `<svg class="chart-svg" viewBox="0 0 380 165">${aSvg}<text x="190" y="157" text-anchor="middle" font-size="8.5" fill="#64748b">${stStr}</text></svg>`;
+      const stEntries = Object.entries(a.statusCounts);
+      const stLine1 = stEntries.slice(0, 2).map(([k, v]) => `${k}: ${v.toLocaleString()}`).join('   |   ');
+      const stLine2 = stEntries.slice(2).map(([k, v]) => `${k}: ${v.toLocaleString()}`).join('   |   ');
+      document.getElementById('chart-meter-age').innerHTML = `<svg class="chart-svg" direction="ltr" viewBox="0 0 440 192" xmlns="http://www.w3.org/2000/svg">
+        <line x1="20" y1="126" x2="420" y2="126" stroke="#94a3b8" stroke-width="1.2"/>
+        ${aSvg}
+        <text x="220" y="166" text-anchor="middle" font-size="9.2" fill="#475569" font-family="Tahoma, sans-serif">${stLine1}</text>
+        <text x="220" y="182" text-anchor="middle" font-size="9.2" fill="#64748b" font-family="Tahoma, sans-serif">${stLine2}</text>
+      </svg>`;
     }
 
     function renderSubsTable() {
@@ -5914,8 +6106,11 @@
                 <text x="${x.toFixed(1)}" y="132" text-anchor="middle" font-size="9" fill="#475569">${escAttr(yrs[i])}</text>`;
       }).join('');
       document.getElementById('sub-prof-chart').innerHTML = `
-        <div style="font-size:11px; font-weight:800; color:var(--primary); margin-bottom:4px;">نمودار روند مصرف سالانه (m³/yr):</div>
-        <svg class="chart-svg" viewBox="0 0 350 142" style="background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:5px;">
+          <span style="font-size:11px; font-weight:800; color:var(--primary);">نمودار روند مصرف سالانه (m³/yr):</span>
+          <button class="btn-img" onclick="saveSvgChartAsPng('sub-prof-chart','پروفیل مصرف اشتراک ${escAttr(s.subId)}','Sub_${escAttr(s.subId)}')">📷 ذخیره عکس</button>
+        </div>
+        <svg class="chart-svg" direction="ltr" viewBox="0 0 350 146" style="background:#f8fafc; border-radius:10px; border:1px solid #e2e8f0;" xmlns="http://www.w3.org/2000/svg">
           <line x1="25" y1="115" x2="330" y2="115" stroke="#cbd5e1"/>
           ${yrs.length > 1 ? `<polyline points="${pts.join(' ')}" fill="none" stroke="#0284c7" stroke-width="2.5"/>` : ''}
           ${dots}
@@ -6277,10 +6472,562 @@
       const el = document.getElementById('offline-cache-badge');
       if (!el || typeof caches === 'undefined') return;
       try {
-        const c = await caches.open('sayal-fanavar-tous-tiles-v8');
+        const c = await caches.open('sayal-fanavar-tous-tiles-v9');
         const keys = await c.keys();
         el.textContent = `وضعیت آفلاین: آماده ✓ (${keys.length} قطعه نقشه هوایی در حافظه دستگاه ذخیره است)`;
       } catch {}
+    }
+
+
+    // =========================================================================
+    // 20. CLIMATE-ADAPTIVE HOME BACKDROP, SVG-TO-PNG SAVER, SEPTA PRODUCTION PARSER & FORMULA DEFENSE (v9)
+    // =========================================================================
+    const HUMID_CITIES = ['رشت','ساری','گرگان','بابل','آمل','رامسر','چالوس','لاهیجان','بندر انزلی','نوشهر','قائمشهر','بهشهر','لنگرود','تالش','آستارا','بندر ترکمن','گنبد'];
+    const MOUNTAIN_CITIES = ['تهران','کرج','تبریز','ارومیه','اردبیل','سنندج','کرمانشاه','ایلام','خرم آباد','بروجرد','همدان','ملایر','زنجان','قزوین','شهرکرد','یاسوج','شیراز','اصفهان','بجنورد','قوچان','مراغه','مرند','خوی','مهاباد'];
+
+    function getProjectClimate(cityName) {
+      const clean = (cityName || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک').trim();
+      if (HUMID_CITIES.some(c => clean.includes(c))) return 'humid';
+      if (MOUNTAIN_CITIES.some(c => clean.includes(c))) return 'mountain';
+      return 'arid';
+    }
+
+    function applyProjectClimateTheme(proj) {
+      const el = document.getElementById('home-screen');
+      if (!el) return;
+      const cl = getProjectClimate(proj?.city || 'بردسکن');
+      el.classList.remove('climate-arid', 'climate-humid', 'climate-mountain');
+      el.classList.add('climate-' + cl);
+    }
+
+    function saveSvgChartAsPng(targetId, titleText, filenameBase) {
+      const el = document.getElementById(targetId);
+      if (!el) return showToast('نمودار برای ذخیره یافت نشد');
+      const svgEl = el.tagName.toLowerCase() === 'svg' ? el : el.querySelector('svg');
+      if (!svgEl) return showToast('هنوز نموداری ترسیم نشده است');
+
+      const clone = svgEl.cloneNode(true);
+      const vb = (svgEl.getAttribute('viewBox') || '0 0 440 200').split(/\s+/).map(Number);
+      const svgW = vb[2] || 440, svgH = vb[3] || 200;
+      clone.setAttribute('xmlns', 'http://www.w3.org/2000/svg');
+      clone.setAttribute('width', svgW);
+      clone.setAttribute('height', svgH);
+
+      const svgStr = new XMLSerializer().serializeToString(clone);
+      const svgBlob = new Blob([svgStr], { type: 'image/svg+xml;charset=utf-8' });
+      const url = URL.createObjectURL(svgBlob);
+
+      const img = new Image();
+      img.onload = () => {
+        const scale = 2.6;
+        const padX = 28, headerH = 52, footerH = 28;
+        const cW = Math.round((svgW + padX * 2) * scale);
+        const cH = Math.round((svgH + headerH + footerH) * scale);
+        const canvas = document.createElement('canvas');
+        canvas.width = cW; canvas.height = cH;
+        const ctx = canvas.getContext('2d');
+        ctx.scale(scale, scale);
+
+        ctx.fillStyle = '#ffffff';
+        ctx.fillRect(0, 0, svgW + padX * 2, svgH + headerH + footerH);
+        ctx.fillStyle = '#042b57';
+        ctx.fillRect(0, 0, svgW + padX * 2, 6);
+
+        ctx.fillStyle = '#042b57';
+        ctx.font = 'bold 13px Tahoma, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(titleText || 'نمودار تحلیلی پروژه', (svgW + padX * 2) / 2, 30);
+
+        ctx.drawImage(img, padX, headerH - 8, svgW, svgH);
+
+        ctx.fillStyle = '#64748b';
+        ctx.font = '10px Tahoma, Arial, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(`مهندسین مشاور سیال فناور طوس  |  ${JalaliCal.todayJalaliStr()}`, (svgW + padX * 2) / 2, svgH + headerH + 14);
+
+        URL.revokeObjectURL(url);
+        canvas.toBlob(blob => {
+          if (!blob) return;
+          const dlUrl = URL.createObjectURL(blob);
+          const a = document.createElement('a');
+          a.href = dlUrl;
+          a.download = `SayalFanavarTous_${filenameBase || 'Chart'}_${JalaliCal.todayGregorianStr()}.png`;
+          document.body.appendChild(a); a.click();
+          setTimeout(() => { try { URL.revokeObjectURL(dlUrl); } catch {} try { document.body.removeChild(a); } catch {} }, 1500);
+          showToast('تصویر نمودار با کیفیت بالا ذخیره شد 📷✓');
+        }, 'image/png');
+      };
+      img.onerror = () => { URL.revokeObjectURL(url); showToast('خطا در تبدیل نمودار به تصویر'); };
+      img.src = url;
+    }
+
+    function normProdYear(raw) {
+      const s = normalizeDigits(raw);
+      const m4 = s.match(/(13\d{2}|14\d{2})/);
+      if (m4) return m4[1];
+      const m2 = s.match(/\b(9\d)\b/);
+      if (m2) return '13' + m2[1];
+      return '';
+    }
+
+    function parseSeptaProductionWorkbook(wb) {
+      const records = [];
+      const allYearsSet = new Set();
+
+      for (const sn of wb.SheetNames) {
+        const rows2d = wb.sheets ? wb.sheets[sn] : null;
+        if (!rows2d || rows2d.length < 2) continue;
+
+        let yearRowIdx = -1;
+        for (let r = 0; r < Math.min(14, rows2d.length); r++) {
+          const yrHits = (rows2d[r] || []).filter(c => /سال\s*\d{2,4}|^1[34]\d{2}$/.test(normalizeDigits(c))).length;
+          if (yrHits >= 4) { yearRowIdx = r; break; }
+        }
+
+        if (yearRowIdx >= 0) {
+          const maxCols = rows2d[yearRowIdx].length;
+          const colMeta = [];
+          const grpRow1 = rows2d[Math.max(0, yearRowIdx - 3)] || [];
+          const grpRow2 = rows2d[Math.max(0, yearRowIdx - 2)] || [];
+          const metricRow = rows2d[Math.max(0, yearRowIdx - 1)] || [];
+
+          let curSource = 'مجموع';
+          let curMetric = '';
+          let cityCol = -1, omoorCol = -1, villCol = -1;
+
+          for (let c = 0; c < maxCols; c++) {
+            const g1 = cleanCell(grpRow1[c]).replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+            const g2 = cleanCell(grpRow2[c]).replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+            const mt = cleanCell(metricRow[c]).replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+            const yr = normProdYear(rows2d[yearRowIdx][c]);
+
+            if (g2 === 'شهر' || mt === 'شهر') cityCol = c;
+            if (g2 === 'امور' || mt === 'امور') omoorCol = c;
+            if (g2.includes('روستا') || mt.includes('روستا')) villCol = c;
+
+            if (g1 && !/محدوده|ردیف/.test(g1)) curSource = g1;
+            if (g2 && /چاه|چشمه|قنات|دریافت|خط انتقال|سد|رودخانه|دریا|تبادل|تعادلی|زیرزمینی|سطحی/.test(g2)) curSource = g2;
+            if (mt) curMetric = mt;
+
+            if (yr) {
+              allYearsSet.add(yr);
+              const isPct = /درصد|%/.test(curMetric);
+              const isLs  = /لیتر|l\/s/i.test(curMetric);
+              let bucket = null;
+              if (!isPct) {
+                if (isLs) bucket = 'avgLs';
+                else if (/مجموع تولید|مجموع توليد/.test(curMetric)) bucket = 'totalM3';
+                else if (/زیرزمینی/.test(curMetric)) bucket = 'groundwaterM3';
+                else if (/سطحی/.test(curMetric)) bucket = 'surfaceM3';
+                else if (/تولید|توليد/.test(curMetric)) {
+                  if (/چاه/.test(curSource)) bucket = 'wellM3';
+                  else if (/چشمه/.test(curSource)) bucket = 'springM3';
+                  else if (/قنات/.test(curSource)) bucket = 'qanatM3';
+                  else bucket = 'surfaceM3';
+                }
+              }
+              if (bucket) colMeta.push({ c, yr, bucket });
+            }
+          }
+
+          for (let r = yearRowIdx + 1; r < rows2d.length; r++) {
+            const arr = rows2d[r];
+            if (!arr || arr.every(v => cleanCell(v) === '')) continue;
+            const city = cleanCell(cityCol >= 0 ? arr[cityCol] : '') || cleanCell(omoorCol >= 0 ? arr[omoorCol] : '') || cleanCell(villCol >= 0 ? arr[villCol] : '') || `محدوده ${r - yearRowIdx}`;
+            const omoor = cleanCell(omoorCol >= 0 ? arr[omoorCol] : '');
+            const label = (omoor && omoor !== city) ? `${city} (${omoor})` : city;
+
+            let rec = records.find(x => x.label === label);
+            if (!rec) { rec = { label, city, omoor, years: {} }; records.push(rec); }
+
+            colMeta.forEach(({ c, yr, bucket }) => {
+              const val = parseNumClean(arr[c]);
+              if (val > 0) {
+                rec.years[yr] = rec.years[yr] || { totalM3: 0, wellM3: 0, springM3: 0, qanatM3: 0, surfaceM3: 0, groundwaterM3: 0, avgLs: 0 };
+                if (bucket === 'surfaceM3' && sn.includes('تفکیک')) rec.years[yr].surfaceM3 += val;
+                else rec.years[yr][bucket] = Math.max(rec.years[yr][bucket], val);
+              }
+            });
+          }
+        } else {
+          const objs = wb._directRows ? wb._directRows[sn] : BuiltInSheetReader.rowsToObjects(rows2d);
+          if (objs && objs.length) {
+            const keys = Object.keys(objs[0]);
+            const kYr = keys.find(k => /سال|year/i.test(k));
+            const kCity = keys.find(k => /شهر|امور|city/i.test(k));
+            const kTot = keys.find(k => /مجموع تولید|مجموع توليد|تولید کل|تولید|production|siv/i.test(k));
+            const kWell = keys.find(k => /چاه|well/i.test(k));
+            const kQanat = keys.find(k => /قنات|qanat/i.test(k));
+            const kSpring = keys.find(k => /چشمه|spring/i.test(k));
+            const kSurf = keys.find(k => /سطحی|سد|خط انتقال|surface/i.test(k));
+            if (kTot || kWell) {
+              objs.forEach(o => {
+                const yr = normProdYear(kYr ? o[kYr] : '') || String(JalaliCal.toJalali(new Date().getFullYear(), new Date().getMonth() + 1, new Date().getDate()).jy);
+                const city = cleanCell(kCity ? o[kCity] : '') || getProjectById(currentProjectId).city || 'کل شهر';
+                allYearsSet.add(yr);
+                let rec = records.find(x => x.label === city);
+                if (!rec) { rec = { label: city, city, omoor: '', years: {} }; records.push(rec); }
+                const wellM3 = parseNumClean(kWell ? o[kWell] : 0);
+                const qanatM3 = parseNumClean(kQanat ? o[kQanat] : 0);
+                const springM3 = parseNumClean(kSpring ? o[kSpring] : 0);
+                const surfaceM3 = parseNumClean(kSurf ? o[kSurf] : 0);
+                const totalM3 = parseNumClean(kTot ? o[kTot] : 0) || (wellM3 + qanatM3 + springM3 + surfaceM3);
+                if (totalM3 > 0) {
+                  rec.years[yr] = { totalM3, wellM3, springM3, qanatM3, surfaceM3, groundwaterM3: wellM3 + qanatM3 + springM3, avgLs: totalM3 * 1000 / (365 * 86400) };
+                }
+              });
+            }
+          }
+        }
+      }
+
+      records.forEach(rec => {
+        Object.values(rec.years).forEach(y => {
+          if (!y.groundwaterM3 && (y.wellM3 || y.qanatM3 || y.springM3)) y.groundwaterM3 = y.wellM3 + y.qanatM3 + y.springM3;
+          if (!y.totalM3) y.totalM3 = y.groundwaterM3 + y.surfaceM3;
+          if (!y.avgLs && y.totalM3 > 0) y.avgLs = (y.totalM3 * 1000) / (365 * 86400);
+        });
+      });
+
+      const years = [...allYearsSet].sort();
+      return { records, years, selectedCity: records[0]?.label || '', selectedYear: years[years.length - 1] || '' };
+    }
+
+    async function ingestProductionWorkbook(wb, filename) {
+      const parsed = parseSeptaProductionWorkbook(wb);
+      const projCity = (getProjectById(currentProjectId)?.city || '').replace(/ي/g, 'ی').replace(/ك/g, 'ک');
+      const matchCity = parsed.records.find(r => projCity && r.label.includes(projCity));
+      if (matchCity) parsed.selectedCity = matchCity.label;
+
+      const selRec = parsed.records.find(r => r.label === parsed.selectedCity) || parsed.records[0];
+      if (selRec) {
+        const nonZeroYrs = Object.entries(selRec.years).filter(([, v]) => v.totalM3 > 0).map(([k]) => k).sort();
+        if (nonZeroYrs.length) parsed.selectedYear = nonZeroYrs[nonZeroYrs.length - 1];
+      }
+
+      state.productionData = { ...parsed, filename };
+      await saveProjectState();
+      renderProductionSelectorUI();
+      applySelectedProduction();
+      return { citiesCount: parsed.records.length, years: parsed.years };
+    }
+
+    async function handleProductionExcelFile(inputEl) {
+      const file = inputEl.files && inputEl.files[0];
+      inputEl.value = '';
+      if (!file) return;
+      showToast('در حال پردازش فایل اکسل تولید (سپتا)...');
+      try {
+        const wb = /\.csv$/i.test(file.name)
+          ? { SheetNames: ['CSV'], _directRows: { CSV: parseCSVText(await file.text()) } }
+          : await BuiltInSheetReader.parseFile(file);
+        const res = await ingestProductionWorkbook(wb, file.name);
+        if (res.citiesCount === 0) {
+          showToast('ساختار سرستون تولید شناسایی شد (هنوز ردیف عددی ندارد؛ به محض ورود فایل کامل، SIV خودکار پر می‌شود) ✓');
+        } else {
+          showToast(`فایل تولید (${res.citiesCount} محدوده، ${res.years.length} سال) بارگذاری و به موازنه آب متصل شد ✓`);
+        }
+      } catch (err) {
+        showToast('خطا در خواندن فایل تولید: ' + err.message);
+      }
+    }
+
+    function renderProductionSelectorUI() {
+      const bar = document.getElementById('prod-selector-bar');
+      if (!bar) return;
+      const pd = state.productionData;
+      if (!pd || !pd.records || !pd.records.length) { bar.style.display = 'none'; return; }
+      bar.style.display = 'flex';
+      const cSel = document.getElementById('prod-city-select');
+      const ySel = document.getElementById('prod-year-select');
+      cSel.innerHTML = pd.records.map(r => `<option value="${escAttr(r.label)}" ${r.label === pd.selectedCity ? 'selected' : ''}>${escAttr(r.label)}</option>`).join('');
+      ySel.innerHTML = pd.years.map(y => `<option value="${escAttr(y)}" ${y === pd.selectedYear ? 'selected' : ''}>سال ${escAttr(y)}</option>`).join('');
+    }
+
+    function applySelectedProduction() {
+      const pd = state.productionData;
+      if (!pd || !pd.records || !pd.records.length) return;
+      const cSel = document.getElementById('prod-city-select');
+      const ySel = document.getElementById('prod-year-select');
+      if (cSel && cSel.value) pd.selectedCity = cSel.value;
+      if (ySel && ySel.value) pd.selectedYear = ySel.value;
+
+      const rec = pd.records.find(r => r.label === pd.selectedCity) || pd.records[0];
+      const yData = rec && rec.years[pd.selectedYear];
+      if (yData && yData.totalM3 > 0) {
+        document.getElementById('ni-siv').value = Math.round(yData.totalM3);
+        const parts = [];
+        if (yData.wellM3) parts.push(`چاه: ${Math.round(yData.wellM3).toLocaleString()}`);
+        if (yData.qanatM3) parts.push(`قنات: ${Math.round(yData.qanatM3).toLocaleString()}`);
+        if (yData.springM3) parts.push(`چشمه: ${Math.round(yData.springM3).toLocaleString()}`);
+        if (yData.surfaceM3) parts.push(`سطحی/انتقال: ${Math.round(yData.surfaceM3).toLocaleString()}`);
+        if (yData.avgLs) parts.push(`دبی متوسط: ${yData.avgLs.toFixed(1)} L/s`);
+        document.getElementById('prod-source-breakdown').textContent = parts.join(' | ');
+      }
+      recalcAllNRW();
+    }
+
+    function renderFinalWaterBalanceSummary() {
+      const c = nrwStore.lastComputed || {};
+      const inp = nrwStore.lastInputs || {};
+      const SIV = inp.SIV || 0, billed = inp.billed || 0, unbilled = inp.unbilled || 0;
+      const totalConsumed = billed + unbilled;
+      const NRW = c.NRW || 0, WaterLoss = c.WaterLoss || 0, RealLoss = c.RealLoss || 0, ApparentLoss = c.ApparentLoss || 0;
+      const avgLs = (SIV * 1000) / (365 * 86400);
+      const consPct = SIV > 0 ? (totalConsumed / SIV) * 100 : 0;
+      const wlPct = SIV > 0 ? (WaterLoss / SIV) * 100 : 0;
+
+      const wbGrid = document.getElementById('wb-final-grid');
+      if (wbGrid) {
+        wbGrid.innerHTML = `
+          <div class="wb-stat-card" style="background:linear-gradient(135deg,#0284c7,#0369a1);" onclick="openFormulaModal('WB_PROD')">
+            <div class="wb-stat-lbl">🏭 کل آب تولید شده (SIV)</div>
+            <div class="wb-stat-val">${Math.round(SIV).toLocaleString()} m³</div>
+            <div class="wb-stat-sub">دبی متوسط: ${avgLs.toFixed(1)} L/s (۱۰۰٪ ورودی)</div>
+          </div>
+          <div class="wb-stat-card" style="background:linear-gradient(135deg,#10b981,#047857);" onclick="openFormulaModal('WB_CONS')">
+            <div class="wb-stat-lbl">🏡 کل آب مصرف شده (مجاز)</div>
+            <div class="wb-stat-val">${Math.round(totalConsumed).toLocaleString()} m³</div>
+            <div class="wb-stat-sub">${consPct.toFixed(1)}٪ از تولید (درآمدزا: ${Math.round(billed).toLocaleString()})</div>
+          </div>
+          <div class="wb-stat-card" style="background:linear-gradient(135deg,#f59e0b,#d97706);" onclick="openFormulaModal('NRW')">
+            <div class="wb-stat-lbl">💸 کل آب بدون درآمد (NRW)</div>
+            <div class="wb-stat-val">${Math.round(NRW).toLocaleString()} m³</div>
+            <div class="wb-stat-sub">${(c.NRW_pct||0).toFixed(1)}٪ از تولید (هدررفت + مجاز بدون درآمد)</div>
+          </div>
+          <div class="wb-stat-card" style="background:linear-gradient(135deg,#ef4444,#b91c1c);" onclick="openFormulaModal('WB_LOSS')">
+            <div class="wb-stat-lbl">💧 کل آب هدررفته (Water Loss)</div>
+            <div class="wb-stat-val">${Math.round(WaterLoss).toLocaleString()} m³</div>
+            <div class="wb-stat-sub">${wlPct.toFixed(1)}٪ (واقعی: ${Math.round(RealLoss).toLocaleString()} | ظاهری: ${Math.round(ApparentLoss).toLocaleString()})</div>
+          </div>`;
+      }
+
+      const wbBox = document.getElementById('chart-water-balance');
+      if (wbBox) {
+        const items = [
+          { lbl: 'آب تولید شده (SIV)', val: SIV, col: '#0284c7' },
+          { lbl: 'مصرف درآمدزا (قبض‌شده)', val: billed, col: '#10b981' },
+          { lbl: 'آب بدون درآمد (NRW)', val: NRW, col: '#f59e0b' },
+          { lbl: 'کل هدررفت (واقعی+ظاهری)', val: WaterLoss, col: '#ef4444' },
+          { lbl: 'هدررفت واقعی (نشت)', val: RealLoss, col: '#dc2626' },
+          { lbl: 'هدررفت ظاهری (کنتور/غیرمجاز)', val: ApparentLoss, col: '#8b5cf6' }
+        ];
+        const mx = Math.max(1, SIV);
+        const rowsSvg = items.map((it, i) => {
+          const y = 12 + i * 28;
+          const bw = Math.max(4, Math.round((it.val / mx) * 205));
+          const pct = SIV > 0 ? ((it.val / SIV) * 100).toFixed(1) : '0.0';
+          return `<text x="434" y="${y + 13}" text-anchor="end" font-size="9.5" font-weight="bold" fill="#1e293b" font-family="Tahoma, sans-serif">${it.lbl}</text>
+                  <rect x="88" y="${y + 1}" width="208" height="17" rx="5" fill="#f1f5f9"/>
+                  <rect x="${296 - bw}" y="${y + 1}" width="${bw}" height="17" rx="5" fill="${it.col}"/>
+                  <text x="82" y="${y + 13}" text-anchor="end" font-size="9" font-weight="bold" fill="#042b57" font-family="Tahoma, sans-serif">${pct}% (${formatCompactM3(it.val)})</text>`;
+        }).join('');
+        wbBox.innerHTML = `<svg class="chart-svg" direction="ltr" viewBox="0 0 440 186" xmlns="http://www.w3.org/2000/svg">${rowsSvg}</svg>`;
+      }
+
+      const ptBox = document.getElementById('chart-prod-trend');
+      if (ptBox) {
+        const pd = state.productionData;
+        const rec = pd && pd.records && (pd.records.find(r => r.label === pd.selectedCity) || pd.records[0]);
+        if (rec && Object.keys(rec.years).length) {
+          const yrs = Object.keys(rec.years).sort().filter(y => rec.years[y].totalM3 > 0);
+          if (yrs.length) {
+            const mxP = Math.max(1, ...yrs.map(y => rec.years[y].totalM3));
+            const sw = 360 / yrs.length, bw = Math.min(44, Math.max(14, Math.floor(sw * 0.58)));
+            const bars = yrs.map((yr, idx) => {
+              const v = rec.years[yr].totalM3;
+              const h = Math.max(8, Math.round((v / mxP) * 112));
+              const x = 40 + idx * sw + (sw - bw) / 2, y = 148 - h;
+              const isSel = yr === pd.selectedYear;
+              return `<rect x="${x.toFixed(1)}" y="${y}" width="${bw}" height="${h}" rx="5" fill="${isSel ? '#0ea5e9' : '#64748b'}"/>
+                      <text x="${(x+bw/2).toFixed(1)}" y="${y - 5}" text-anchor="middle" font-size="9" font-weight="bold" fill="#042b57" font-family="Tahoma, sans-serif">${formatCompactM3(v)}</text>
+                      <text x="${(x+bw/2).toFixed(1)}" y="166" text-anchor="middle" font-size="9" font-weight="bold" fill="${isSel ? '#0284c7' : '#475569'}" font-family="Tahoma, sans-serif">${yr}</text>`;
+            }).join('');
+            ptBox.innerHTML = `<svg class="chart-svg" direction="ltr" viewBox="0 0 440 186" xmlns="http://www.w3.org/2000/svg"><line x1="30" y1="148" x2="410" y2="148" stroke="#94a3b8"/>${bars}</svg>`;
+            return;
+          }
+        }
+        ptBox.innerHTML = `<svg class="chart-svg" direction="ltr" viewBox="0 0 440 186" xmlns="http://www.w3.org/2000/svg">
+          <rect x="24" y="24" width="392" height="138" rx="12" fill="#f8fafc" stroke="#cbd5e1" stroke-dasharray="5,4"/>
+          <text x="220" y="84" text-anchor="middle" font-size="11.5" font-weight="bold" fill="#042b57" font-family="Tahoma, sans-serif">حجم ورودی فعلی (SIV): ${Math.round(SIV).toLocaleString()} m³/yr</text>
+          <text x="220" y="108" text-anchor="middle" font-size="10" fill="#64748b" font-family="Tahoma, sans-serif">برای رسم روند چندساله تولید (۱۳۹۵ تا ۱۴۰۵)، فایل اکسل تولید (سپتا) را وارد کنید</text>
+        </svg>`;
+      }
+    }
+
+    function openFormulaModal(key) {
+      const c = nrwStore.lastComputed || {};
+      const i = nrwStore.lastInputs || {};
+      const a = lastSubsAnalytics || {};
+      const defs = {
+        PH8: {
+          title: 'شاخص تراکم شیرآلات شبکه (PH8)',
+          std: 'استاندارد شاخص‌های فیزیکی IWA / نشریه ۱۱۷-۳',
+          formula: 'PH8 = Total Valves / Lm',
+          vars: `تعداد کل شیرآلات = ${(i.valves||0).toLocaleString()} عدد | طول شبکه توزیع (Lm) = ${(i.Lm||0).toFixed(2)} کیلومتر`,
+          calc: `PH8 = ${i.valves||0} ÷ ${(i.Lm||0).toFixed(2)} = <b>${(c.PH8||0).toFixed(2)} شیر در هر کیلومتر</b>`,
+          defense: 'این شاخص میزان قابلیت ایزوله‌سازی و مانور شبکه در زمان بروز حوادث را نشان می‌دهد. مقادیر بالاتر به معنای کاهش مدت و گستره قطعی آب هنگام تعمیر ترکیدگی‌هاست.'
+        },
+        PH9: {
+          title: 'شاخص تراکم شیرهای آتش‌نشانی (PH9)',
+          std: 'استاندارد شاخص‌های فیزیکی IWA / خدمات ایمنی شبکه',
+          formula: 'PH9 = Total Fire Hydrants / Lm',
+          vars: `تعداد کل هیدرانت‌ها = ${(i.hydrants||0).toLocaleString()} عدد | طول شبکه توزیع (Lm) = ${(i.Lm||0).toFixed(2)} کیلومتر`,
+          calc: `PH9 = ${i.hydrants||0} ÷ ${(i.Lm||0).toFixed(2)} = <b>${(c.PH9||0).toFixed(2)} هیدرانت در هر کیلومتر</b>`,
+          defense: 'پوشش مناسب شیرهای آتش‌نشانی علاوه بر ایمنی شهری، برای شستشوی دوره‌ای خطوط (Flushing) و کنترل کیفی آب در نقاط کور شبکه حیاتی است.'
+        },
+        PH10: {
+          title: 'شاخص تراکم منطقه‌ای کنتور (PH10)',
+          std: 'استاندارد مدیریت زون‌بندی DMA / IWA',
+          formula: 'PH10 = (District Meters / Nc) × 1000',
+          vars: `تعداد کنتورهای حجمی منطقه‌ای = ${i.dmeters||0} | تعداد کل انشعابات (Nc) = ${(i.Nc||0).toLocaleString()}`,
+          calc: `PH10 = (${i.dmeters||0} ÷ ${i.Nc||1}) × 1000 = <b>${(c.PH10_conn||0).toFixed(2)} کنتور به ازای ۱۰۰۰ انشعاب</b> (${(c.PH10_km||0).toFixed(1)} در ۱۰۰ کیلومتر)`,
+          defense: 'افزایش کنتورهای حجمی مرزی (DMA Meters) امکان پایش شبانه جریان (MNF) و کشف سریع نشتی‌های پنهان هر زیرپهنه را فراهم می‌کند.'
+        },
+        NRW: {
+          title: 'درصد و حجم آب بدون درآمد (NRW)',
+          std: 'ترازنامه استاندارد آب انجمن بین‌المللی آب (IWA Water Balance)',
+          formula: 'NRW = SIV − Billed Authorized   |   NRW% = (NRW / SIV) × 100',
+          vars: `حجم ورودی / تولید (SIV) = ${Math.round(i.SIV||0).toLocaleString()} m³/yr | مصرف مجاز درآمدزا = ${Math.round(i.billed||0).toLocaleString()} m³/yr`,
+          calc: `NRW = ${Math.round(i.SIV||0).toLocaleString()} − ${Math.round(i.billed||0).toLocaleString()} = <b>${Math.round(c.NRW||0).toLocaleString()} m³/yr</b> (${(c.NRW_pct||0).toFixed(1)}٪ از کل تولید)`,
+          defense: 'آب بدون درآمد شامل مجموع هدررفت واقعی (نشتی‌ها)، هدررفت ظاهری (خطای کنتور و مصرف غیرمجاز) و مصارف مجاز بدون درآمد (آتش‌نشانی و شستشوی شبکه) است.'
+        },
+        ILI: {
+          title: 'شاخص عملکرد نشت زیرساخت (ILI)',
+          std: 'روش استاندارد Allan Lambert / IWA Water Loss Task Force',
+          formula: 'UARL (L/d) = (18·Lm + 0.8·Nc + 25·Lp) × Pavg   |   ILI = CARL / UARL',
+          vars: `Lm = ${i.Lm||0} km | Nc = ${(i.Nc||0).toLocaleString()} | Lp = ${i.Lp||0} km | Pavg = ${i.Pavg||0} m | CARL = ${Math.round(c.RealLoss||0).toLocaleString()} m³/yr`,
+          calc: `UARL = ${Math.round(c.UARL_m3_yr||0).toLocaleString()} m³/yr  ⇒  ILI = ${Math.round(c.RealLoss||0).toLocaleString()} ÷ ${Math.round(c.UARL_m3_yr||1).toLocaleString()} = <b>${(c.ILI||0).toFixed(2)}</b> (${c.iliBand||''})`,
+          defense: 'شاخص ILI معتبرترین شاخص بین‌المللی مقایسه فنی شبکه‌هاست زیرا اثر طول شبکه، تعداد انشعابات و فشار کارکرد را لحاظ می‌کند (گروه A: کمتر از ۲، گروه B: ۲ تا ۴، گروه C: ۴ تا ۸، گروه D: بالای ۸).'
+        },
+        TBL: {
+          title: 'فاکتور شرایط زیرساختی (ICF) و نشت زمینه (TBL)',
+          std: 'معادلات هیدرولیکی نشت زمینه IWA (تصحیح فشار با توان ۱.۵)',
+          formula: 'UABL = (20·Lm + 1.25·Nc + 33·Lp) × (Pavg / 50)^1.5   |   TBL = UABL × ICF',
+          vars: `ICF = ${i.ICF||1.5} | فشار متوسط (Pavg) = ${i.Pavg||0} m | UABL = ${(c.UABL_L_h||0).toFixed(0)} L/h`,
+          calc: `TBL = ${(c.UABL_L_h||0).toFixed(0)} × ${i.ICF||1.5} = <b>${(c.TBL_L_h||0).toFixed(0)} L/h</b> معادل <b>${(c.TBL_m3_day||0).toFixed(1)} m³/day</b>`,
+          defense: 'نشت زمینه (Background Leakage) شامل نشت‌های ریز و غیرقابل شنود در اتصالات و شیرآلات است که صرفاً با «مدیریت فشار» و اصلاح خطوط فرسوده قابل کاهش می‌باشد.'
+        },
+        WL_CONN: {
+          title: 'شاخص هدررفت کل آب به ازای هر انشعاب',
+          std: 'شاخص عملیاتی IWA (مناسب شبکه‌های با تراکم انشعاب بالای ۲۰ در کیلومتر)',
+          formula: 'WL / Conn = (Water Loss × 1000) / (Nc × 365)',
+          vars: `کل هدررفت (Water Loss) = ${Math.round(c.WaterLoss||0).toLocaleString()} m³/yr | انشعابات (Nc) = ${(i.Nc||0).toLocaleString()}`,
+          calc: `(${Math.round(c.WaterLoss||0).toLocaleString()} × 1000) ÷ (${i.Nc||1} × 365) = <b>${(c.WL_per_conn||0).toFixed(1)} لیتر/انشعاب/روز</b>`,
+          defense: 'در مقایسه با درصد NRW که به میزان مصرف مشترکین حساس است، شاخص لیتر بر انشعاب در روز تصویر واقعی‌تری از تلفات فیزیکی و ظاهری ارائه می‌دهد.'
+        },
+        WL_KM: {
+          title: 'شاخص هدررفت کل آب به ازای طول خطوط',
+          std: 'شاخص عملیاتی IWA (مناسب شبکه‌های کم‌تراکم و خطوط انتقال)',
+          formula: 'WL / km = Water Loss / (Lm × 365)',
+          vars: `کل هدررفت = ${Math.round(c.WaterLoss||0).toLocaleString()} m³/yr | طول خطوط (Lm) = ${i.Lm||0} km`,
+          calc: `${Math.round(c.WaterLoss||0).toLocaleString()} ÷ (${i.Lm||1} × 365) = <b>${(c.WL_per_km||0).toFixed(1)} مترمکعب/کیلومتر/روز</b>`,
+          defense: 'برای ارزیابی هدررفت در خطوط انتقال و شبکه‌های روستایی/کم‌تراکم (زیر ۲۰ انشعاب در کیلومتر) شاخص استاندارد مرجع محسوب می‌شود.'
+        },
+        AL: {
+          title: 'شاخص تعیین هدررفت ظاهری (Apparent Losses)',
+          std: 'ترازنامه آب IWA — بخش تلفات تجاری و اندازه‌گیری',
+          formula: 'Apparent Loss = Unauthorized + Meter Error + Data Handling Error',
+          vars: `مصرف غیرمجاز = ${Math.round(i.unauth||0).toLocaleString()} | خطای کنتور = ${Math.round(i.merr||0).toLocaleString()} | خطای داده = ${Math.round(i.derr||0).toLocaleString()} m³/yr`,
+          calc: `AL = <b>${Math.round(c.ApparentLoss||0).toLocaleString()} m³/yr</b> معادل <b>${(c.AL_per_conn||0).toFixed(1)} لیتر/انشعاب/روز</b>`,
+          defense: 'کاهش هدررفت ظاهری (تعویض کنتورهای فرسوده و برخورد با انشعاب غیرمجاز) بالاترین ارزش اقتصادی را دارد زیرا آب بازیابی‌شده با نرخ فروش نهایی درآمدزایی ایجاد می‌کند.'
+        },
+        AL_SIV: {
+          title: 'شاخص هدررفت ظاهری بر اساس حجم ورودی به شبکه',
+          std: 'نسبت سهم تلفات تجاری از کل تولید (SIV)',
+          formula: 'AL% of SIV = (Apparent Loss / SIV) × 100',
+          vars: `هدررفت ظاهری = ${Math.round(c.ApparentLoss||0).toLocaleString()} m³/yr | حجم ورودی (SIV) = ${Math.round(i.SIV||0).toLocaleString()} m³/yr`,
+          calc: `(${Math.round(c.ApparentLoss||0).toLocaleString()} ÷ ${Math.round(i.SIV||1).toLocaleString()}) × 100 = <b>${(c.Apparent_SIV_pct||0).toFixed(2)}٪ از کل آب ورودی</b>`,
+          defense: 'این شاخص سهم دقیق مشکلات کنتور و انشعابات غیرمجاز را از کل تولید شهر تفکیک کرده و اولویت سرمایه‌گذاری بین نشت‌یابی و اصلاح مشترکین را مشخص می‌کند.'
+        },
+        RL_CONN: {
+          title: 'شاخص هدررفت واقعی به ازای هر انشعاب',
+          std: 'شاخص کلیدی عملکرد هدررفت فیزیکی IWA (Op24)',
+          formula: 'RL / Conn = (Real Loss × 1000) / (Nc × 365)',
+          vars: `هدررفت واقعی (CARL) = ${Math.round(c.RealLoss||0).toLocaleString()} m³/yr | انشعابات (Nc) = ${(i.Nc||0).toLocaleString()} | Pavg = ${i.Pavg||0} m`,
+          calc: `<b>${(c.RL_per_conn||0).toFixed(1)} L/conn/day</b> و نرمال‌شده به فشار: <b>${(c.RL_per_conn_m||0).toFixed(2)} L/conn/day/m</b>`,
+          defense: 'حذف اثر هدررفت ظاهری و نمایش خالص تلفات فیزیکی (نشت از لوله‌ها، انشعابات و سرریز مخازن) به ازای هر مشترک در روز.'
+        },
+        NIGHT: {
+          title: 'برآورد LNC (مفهوم CMA)، جریان خالص شبانه (NNF) و ضریب NDF',
+          std: 'روش تحلیل حداقل جریان شبانه IWA / FAVAD',
+          formula: 'LNC = Ndom·qdom + Nnon·qnon  |  NNF = MNF − LNC  |  NDF = Σ (Pi / Pnight)^N1',
+          vars: `MNF = ${i.MNF||0} L/s | LNC = ${(c.LNC_L_s||0).toFixed(2)} L/s | N1 = ${i.N1||1} | Pnight = ${i.Pnight||0} bar`,
+          calc: `NNF = <b>${(c.NNF_L_s||0).toFixed(2)} L/s</b> (${(c.NNF_m3_h||0).toFixed(2)} m³/h) | NDF = <b>${(c.NDF||0).toFixed(2)} h/day</b> ⇒ نشت روزانه = <b>${(c.dailyRealFromNNF||0).toFixed(1)} m³/day</b>`,
+          defense: 'ضریب NDF اثر نوسانات فشار ۲۴ ساعته را در تبدیل جریان نشت شبانه به حجم نشت روزانه اعمال می‌کند و دقت برآورد هدررفت واقعی را به شکل چشمگیری افزایش می‌دهد.'
+        },
+        WB_PROD: {
+          title: 'کل آب تولید شده / ورودی به شبکه (SIV)',
+          std: 'System Input Volume — سامانه پایش تاسیسات آب (سپتا)',
+          formula: 'SIV = Wells + Qanats + Springs + Surface / Treated Transfers',
+          vars: `حجم سالانه تولید = ${Math.round(i.SIV||0).toLocaleString()} m³/yr`,
+          calc: `دبی متوسط سالانه = (${Math.round(i.SIV||0).toLocaleString()} × 1000) ÷ (365 × 86400) = <b>${(((i.SIV||0)*1000)/(365*86400)).toFixed(2)} L/s</b>`,
+          defense: 'عدد مبنای ترازنامه آب که مستقیماً از فایل رسمی تولید سامانه سپتا (تفکیک چاه، قنات، چشمه و خطوط انتقال) استخراج و وارد موازنه می‌شود.'
+        },
+        WB_CONS: {
+          title: 'کل آب مصرف شده مجاز (Authorized Consumption)',
+          std: 'ترازنامه آب IWA — مجموع مصرف درآمدزا و بدون درآمد مجاز',
+          formula: 'Authorized Consumption = Billed Authorized + Unbilled Authorized',
+          vars: `مصرف درآمدزا (از اکسل مشترکین) = ${Math.round(i.billed||0).toLocaleString()} m³/yr | مجاز بدون درآمد = ${Math.round(i.unbilled||0).toLocaleString()} m³/yr`,
+          calc: `کل مصرف مجاز = <b>${Math.round((i.billed||0)+(i.unbilled||0)).toLocaleString()} m³/yr</b>`,
+          defense: 'جمع مصرف قبض‌شده تمام مشترکین (استخراج‌شده از اکسل ردیف مشترکین) به علاوه مصارف قانونی بدون قبض مانند آتش‌نشانی و شستشوی شبکه.'
+        },
+        WB_LOSS: {
+          title: 'کل آب هدررفته (Total Water Losses)',
+          std: 'ترازنامه آب IWA — مجموع هدررفت واقعی و هدررفت ظاهری',
+          formula: 'Water Losses = SIV − Authorized Consumption = Real Losses + Apparent Losses',
+          vars: `هدررفت واقعی (نشت) = ${Math.round(c.RealLoss||0).toLocaleString()} m³/yr | هدررفت ظاهری = ${Math.round(c.ApparentLoss||0).toLocaleString()} m³/yr`,
+          calc: `کل هدررفت = <b>${Math.round(c.WaterLoss||0).toLocaleString()} m³/yr</b>`,
+          defense: 'تفاوت کل آب تولیدشده با کل مصرف مجاز؛ این عدد دقیقاً نشان می‌دهد چه حجمی از آب تولیدی شهر بردسکن عملاً در شبکه یا کنتورها از دست می‌رود.'
+        },
+        SUB_TOTAL: {
+          title: 'تعداد انشعابات یکتا (از فایل ردیف مشترکین)',
+          std: 'پردازش داده‌های ۵ ساله مشترکین بر اساس کلید «شماره اشتراک»',
+          formula: 'Nc = Count(Distinct شماره اشتراک)',
+          vars: `مشترکین خانگی = ${(a.domSubs||0).toLocaleString()} | غیرخانگی = ${(a.nonDomSubs||0).toLocaleString()} | واحدهای خانگی = ${(a.totalDomUnits||0).toLocaleString()}`,
+          calc: `کل انشعابات یکتا = <b>${(a.totalSubs||0).toLocaleString()} اشتراک</b>`,
+          defense: 'تکرارهای چندساله بر اساس کلید «شماره اشتراک» تجمیع می‌شوند تا ضمن حفظ سابقه ۵ ساله هر مشترک، تعداد واقعی انشعابات بدون شمارش تکراری در شاخص‌های IWA وارد شود.'
+        },
+        SUB_BILLED: {
+          title: 'کل مصرف سالانه درآمدزا (استخراج‌شده از اکسل مشترکین)',
+          std: 'تجمیع ستون‌های «میانگین مصرف ماهانه» و «جمع مصرف»',
+          formula: 'Annual Billed (m³/yr) = Σ (میانگین مصرف ماهانه × 12)  [یا جمع مصرف سالانه]',
+          vars: `تعداد مشترکین فعال = ${(a.totalSubs||0).toLocaleString()} | میانه مصرف ماهانه خانگی = ${(a.medianDomMonthly||0).toFixed(1)} m³/month`,
+          calc: `مصرف درآمدزا = <b>${Math.round(a.annualBilledM3||0).toLocaleString()} m³/yr</b>`,
+          defense: 'این مقدار به‌طور خودکار در فیلد «مصرف مجاز درآمدزا» در صفحه محاسبه شاخص‌ها قرار می‌گیرد تا مبنای دقیق موازنه آب بدون خطای تایپی باشد.'
+        },
+        SUB_ANOMALY: {
+          title: 'شناسایی کنتورهای خراب، صفرمصرف و افت‌های ۵ ساله',
+          std: 'الگوریتم کشف ناهنجاری و هدررفت ظاهری (Step-Drop & Status Audit)',
+          formula: 'Drop% = ((Avg_prev − Last_yr) / Avg_prev) × 100 ≥ 45%   OR   Status ∈ {خراب, متوقف, قفل}',
+          vars: `کنتور خراب/صفرمشکوک = ${(a.brokenZeroCnt||0).toLocaleString()} | افت ناگهانی ۵ ساله = ${(a.dropCnt||0).toLocaleString()} | فرسوده بالای ۱۰ سال = ${(a.oldMeterCnt||0).toLocaleString()}`,
+          calc: `اولویت تعویض پارتو (پرمصرف + فرسوده) = <b>${(a.paretoOldCnt||0).toLocaleString()} اشتراک</b>`,
+          defense: 'عمر کنتور از تفاضل سال جاری و ستون «تاریخ نصب کنتور» محاسبه شده و مشترکینی که افت ناگهانی بالای ۴۵٪ نسبت به میانگین سال‌های قبل داشته‌اند به عنوان هدف بازرسی معرفی می‌شوند.'
+        },
+        SUB_RECOVER: {
+          title: 'برآورد پتانسیل بازیابی آب (کاهش هدررفت ظاهری از مشترکین)',
+          std: 'مدل کم‌شمارش کنتور بر حسب عمر (AWWA / IWA) + مصارف مشکوک',
+          formula: 'Recoverable = Σ (Vol_i × ErrorRate(Age_i)) + Est_Broken + Est_StepDrop',
+          vars: `ضریب کم‌شمارش: زیر ۵ سال (۲.۵٪)، ۵-۱۰ سال (۵٪)، ۱۰-۱۵ سال (۹٪)، بالای ۱۵ سال (۱۴٪)`,
+          calc: `خطای کنتور = ${Math.round(a.estMeterErrorM3||0).toLocaleString()} + مشکوک غیرمجاز = ${Math.round(a.estUnauthM3||0).toLocaleString()} = <b>${Math.round(a.recoverableM3||0).toLocaleString()} m³/yr</b>`,
+          defense: 'برآورد مستند و قابل دفاع از حجم آبی که صرفاً با برنامه هدفمند تعویض کنتورهای فرسوده/خراب و بازرسی اشتراک‌های مشکوک به درآمد شرکت بازمی‌گردد.'
+        }
+      };
+
+      const item = defs[key];
+      if (!item) return;
+      document.getElementById('fm-title').textContent = `📐 ${item.title}`;
+      document.getElementById('fm-body').innerHTML = `
+        <div style="font-size:11.5px; color:var(--muted); margin-bottom:6px;">مرجع علمی / استاندارد: <b>${item.std}</b></div>
+        <div class="formula-box">${item.formula}</div>
+        <div class="formula-calc-step">
+          <div><b>۱. داده‌های ورودی پروژه:</b><br/>${item.vars}</div>
+          <div style="margin-top:6px;"><b>۲. جایگذاری عددی و نتیجه:</b><br/>${item.calc}</div>
+        </div>
+        <div class="formula-defense">
+          <b>🛡️ نکته فنی جهت دفاع در برابر کارفرما:</b><br/>${item.defense}
+        </div>`;
+      openModal('formula-modal');
     }
 
     async function bootstrap() {

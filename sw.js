@@ -1,6 +1,6 @@
-const APP_CACHE = 'sayal-fanavar-tous-app-v8';
-const LIB_CACHE = 'sayal-fanavar-tous-libs-v8';
-const TILE_CACHE = 'sayal-fanavar-tous-tiles-v8';
+const APP_CACHE = 'sayal-fanavar-tous-app-v9';
+const LIB_CACHE = 'sayal-fanavar-tous-libs-v9';
+const TILE_CACHE = 'sayal-fanavar-tous-tiles-v9';
 
 const CORE_ASSETS = [
   './',
@@ -8,7 +8,10 @@ const CORE_ASSETS = [
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
-  './logo.png'
+  './logo.png',
+  './bg-arid.jpg',
+  './bg-humid.jpg',
+  './bg-mountain.jpg'
 ];
 
 self.addEventListener('install', e => {
