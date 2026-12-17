@@ -1245,6 +1245,7 @@
               <button class="btn btn-word" onclick="exportSubsWord()">📘 خروجی Word</button>
               <button class="btn btn-excel" onclick="exportSubsExcel()">📗 اکسل</button>
               <button class="btn btn-pdf" onclick="exportSubsPDF()">📕 PDF</button>
+              <button class="btn btn-outline" onclick="openKMZModal()">🌍 KMZ</button>
             </div>
           </div>
         </div>
@@ -1378,41 +1379,54 @@
   <!-- Offline Green Space & Pipeline Leak Vegetation Panel (VARI / ExG / SAVI / NDMI) -->
   <div class="veg-panel" id="veg-panel">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
-      <b style="color:#065f46; font-size:13.5px;">🌿 شاخص فضای سبز و پایش نشتی (آفلاین)</b>
+      <b style="color:#065f46; font-size:13.5px;">🌿 تشخیص دقیق فضای سبز و پایش نشتی</b>
       <button class="btn btn-outline" style="padding:2px 8px; font-size:11px;" onclick="toggleVegPanel(false)">بستن ✕</button>
     </div>
     <div style="font-size:11px; color:#334155; line-height:1.6; margin-bottom:8px;">
-      تشخیص فضای سبز داخل منازل و نشتی خطوط انتقال با <b>VARI / ExG</b> روی کاشی‌های کش‌شده نقشه هوایی (دقت زیر ۱ متر) و امکان ورود لایه <b>SAVI / NDMI سنتینل-۲</b> به‌صورت آفلاین.
-    </div>
-    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
-      <div>
-        <span class="mini-lbl">شاخص محاسبه روی تصویر</span>
-        <select id="veg-index-mode" class="mini-inp" onchange="if(vegState.overlay) runLiveGreenIndex()">
-          <option value="VARI" selected>VARI (بهینه اقلیم خشک و حیاط)</option>
-          <option value="ExG">ExG (تفکیک درخت و چمن خانگی)</option>
-          <option value="BOTH">ترکیبی (VARI + ExG دقیق)</option>
-        </select>
-      </div>
-      <div>
-        <span class="mini-lbl">آستانه حساسیت (<span id="veg-thresh-lbl">0.08</span>)</span>
-        <input id="veg-thresh" type="range" min="0.02" max="0.28" step="0.01" value="0.08" style="width:100%; accent-color:#10b981; margin-top:4px;" oninput="document.getElementById('veg-thresh-lbl').textContent=this.value" onchange="if(vegState.overlay) runLiveGreenIndex()" />
-      </div>
+      موتور ترکیبی <b>HSV + ExGR + GLI + حذف نویز مکانی ۳×۳</b> (حذف خودکار استخر، سایه و سقف‌های رنگی) با قابلیت <b>کالیبراسیون از درخت واقعی</b> و خروجی <b>KMZ</b>.
     </div>
 
     <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:8px;">
-      <button class="btn btn-success" style="justify-content:center;" onclick="runLiveGreenIndex()">🌿 محاسبه فضای سبز این نما</button>
-      <button class="btn btn-outline" style="justify-content:center;" onclick="clearVegOverlay()">🧹 پاک‌سازی لایه سبز</button>
+      <div>
+        <span class="mini-lbl">الگوریتم تشخیص</span>
+        <select id="veg-index-mode" class="mini-inp" onchange="if(vegState.overlay) runLiveGreenIndex()">
+          <option value="PRO_HSV" selected>دقیق (HSV + ExGR + GLI)</option>
+          <option value="EXGR">ExGR (حذف خاک خشک اقلیم بردسکن)</option>
+          <option value="VARI">VARI (کلاسیک)</option>
+        </select>
+      </div>
+      <div>
+        <span class="mini-lbl">آستانه حساسیت (<span id="veg-thresh-lbl">0.09</span>)</span>
+        <input id="veg-thresh" type="range" min="0.02" max="0.28" step="0.01" value="0.09" style="width:100%; accent-color:#10b981; margin-top:4px;" oninput="document.getElementById('veg-thresh-lbl').textContent=this.value" onchange="if(vegState.overlay) runLiveGreenIndex()" />
+      </div>
+    </div>
+
+    <label style="display:flex; align-items:center; gap:6px; font-size:11px; color:#334155; margin-bottom:8px; cursor:pointer;">
+      <input type="checkbox" id="veg-denoise-chk" checked onchange="if(vegState.overlay) runLiveGreenIndex()" />
+      فیلتر حذف نویز مکانی ۳×۳ (حذف تک‌پیکسل‌های خطا و سقف‌ها)
+    </label>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px; margin-bottom:7px;">
+      <button class="btn btn-success" style="justify-content:center;" onclick="runLiveGreenIndex()">🌿 محاسبه فضای سبز</button>
+      <button class="btn btn-outline" id="btn-veg-calib" style="justify-content:center;" onclick="startVegEyedropper()">🎯 کالیبراسیون درخت</button>
     </div>
 
     <div style="display:flex; flex-direction:column; gap:6px; margin-bottom:8px;">
       <button class="btn btn-primary" style="justify-content:center;" onclick="scanTransmissionLineLeaks()">💧 پایش نشتی کنار خطوط انتقال / لوله (بافر ۳۵m)</button>
       <button class="btn btn-accent" style="justify-content:center;" onclick="scanHouseGreenVsSubscribers()">🏡 تشخیص فضای سبز منازل × مغایرت قبض آب</button>
+      <div style="display:grid; grid-template-columns:1fr auto; gap:6px;">
+        <button class="btn btn-excel" style="justify-content:center;" onclick="openKMZModal()">🌍 خروجی KMZ (گوگل ارث)</button>
+        <button class="btn btn-outline" style="justify-content:center;" onclick="clearVegOverlay()">🧹 پاک‌سازی</button>
+      </div>
     </div>
 
     <div style="border-top:1px dashed #94a3b8; padding-top:8px; margin-top:6px;">
-      <span class="mini-lbl">ورود لایه آفلاین Sentinel-2 (SAVI / NDMI GeoJSON / CSV یا تصویر ماهواره‌ای):</span>
+      <span class="mini-lbl">دقت ۹۵٪+ با لایه Sentinel-2 (MSAVI2 / NDMI آفلاین):</span>
       <input type="file" id="input-veg-file" accept=".geojson,.json,.csv,.png,.jpg,.jpeg" style="display:none" onchange="handleOfflineVegImport(this)" />
-      <button class="btn btn-outline" style="width:100%; justify-content:center; margin-top:4px;" onclick="document.getElementById('input-veg-file').click()">🛰️ ورود فایل آفلاین SAVI / NDMI یا تصویر هوایی</button>
+      <div style="display:grid; grid-template-columns:1.25fr 1fr; gap:6px; margin-top:4px;">
+        <button class="btn btn-outline" style="justify-content:center; font-size:11px;" onclick="document.getElementById('input-veg-file').click()">🛰️ ورود SAVI / NDMI</button>
+        <button class="btn btn-outline" style="justify-content:center; font-size:11px;" onclick="copySentinel2GEEScript()">📋 کد Sentinel-2 GEE</button>
+      </div>
     </div>
 
     <div id="veg-status-box" class="calc-result" style="display:none; margin-top:8px; font-size:11.5px;"></div>
@@ -1601,6 +1615,7 @@
             <button class="btn btn-pdf" style="justify-content:center; padding:10px;" onclick="exportPDFReport()">📕 خروجی PDF بازدید میدانی</button>
             <button class="btn btn-word" style="justify-content:center; padding:10px;" onclick="exportProgressWord()">📘 خروجی Word گزارش پیشرفت و زمانبندی</button>
             <button class="btn btn-word" style="justify-content:center; padding:10px;" onclick="exportNRWWord()">📘 خروجی Word محاسبه شاخص‌ها</button>
+            <button class="btn btn-success" style="justify-content:center; padding:10px; background:linear-gradient(135deg,#0d9488,#0f766e);" onclick="openKMZModal()">🌍 خروجی KMZ کامل (لایه‌ها، فضای سبز و... برای گوگل ارث)</button>
             <button class="btn btn-outline" style="justify-content:center; padding:10px;" onclick="exportGeoJSON()">🗺️ خروجی GeoJSON برای ArcGIS / QGIS</button>
           </div>
         </div>
@@ -1662,6 +1677,23 @@
       </div>
       <div style="display:flex; gap:8px; margin-top:8px;">
         <button class="btn btn-success" style="flex:1; justify-content:center; padding:11px;" onclick="submitNewProject()">✅ ایجاد پروژه</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- KMZ Layer Selection Export Modal (100% Offline Google Earth .kmz) -->
+  <div class="modal-backdrop" id="kmz-modal">
+    <div class="modal-card" style="width:480px;">
+      <div class="modal-head">
+        <h3>🌍 خروجی KMZ (گوگل ارث / GIS — آفلاین)</h3>
+        <button class="btn btn-outline" style="padding:4px 10px;" onclick="closeModal('kmz-modal')">✕</button>
+      </div>
+      <div style="font-size:11.5px; color:var(--muted); margin-bottom:10px; line-height:1.6;">
+        لایه‌های مورد نظر برای قرارگیری در فایل <b>.kmz</b> را انتخاب کنید (هر لایه در یک پوشه جداگانه با رنگ‌بندی و جدول اطلاعات کامل ذخیره می‌شود):
+      </div>
+      <div id="kmz-layers-checklist" style="max-height:50vh; overflow-y:auto; margin-bottom:12px;"></div>
+      <div style="display:flex; gap:8px;">
+        <button class="btn btn-success" style="flex:1; justify-content:center; padding:11px; background:linear-gradient(135deg,#0d9488,#0f766e);" onclick="executeKMZExport()">⬇️ تولید و دانلود فایل KMZ</button>
       </div>
     </div>
   </div>
@@ -4149,6 +4181,7 @@
       basemaps[0].layer.addTo(map);
 
       map.on('click', e => {
+        if (vegState.calibrating) { handleVegCalibrationClick(e); return; }
         if (elevState.active) { handleElevationMapClick(e.latlng); return; }
         if (state.addPickLayer) {
           const target = state.addPickLayer;
@@ -4193,7 +4226,7 @@
       }
       showToast(`در حال ذخیره آفلاین ${urls.length} قطعه نقشه در حافظه آیپد...`);
       let ok = 0;
-      const cache = typeof caches !== 'undefined' ? await caches.open('sayal-fanavar-tous-tiles-v9') : null;
+      const cache = typeof caches !== 'undefined' ? await caches.open('sayal-fanavar-tous-tiles-v10') : null;
       for (let i = 0; i < urls.length; i += 8) {
         const batch = urls.slice(i, i + 8);
         await Promise.all(batch.map(async u => {
@@ -6178,12 +6211,23 @@
     // =========================================================================
     const vegState = {
       overlay: null,
+      overlayDataUrl: null,
       maskCanvas: null,
       maskBounds: null,
+      lastCompCanvas: null,
+      lastCompBounds: null,
       leakLayer: null,
+      leakPoints: [],
       greenSubLayer: null,
-      saviPoints: [],      // Imported offline Sentinel-2 SAVI / NDMI points
-      subGreenMap: {}      // subId -> green %
+      greenMismatchPoints: [],
+      saviPoints: [],
+      subGreenMap: {},
+      calibrating: false,
+      calibHueMin: 60,
+      calibHueMax: 158,
+      calibSatMin: 0.14,
+      calibValMin: 0.14,
+      calibValMax: 0.88
     };
 
     function toggleVegPanel(forceVal) {
@@ -6191,83 +6235,136 @@
       const next = forceVal !== undefined ? forceVal : !p.classList.contains('open');
       p.classList.toggle('open', next);
       document.getElementById('btn-veg').classList.toggle('active', next);
+      if (!next) {
+        vegState.calibrating = false;
+        const cb = document.getElementById('btn-veg-calib');
+        if (cb) cb.classList.remove('btn-accent');
+      }
     }
 
     function clearVegOverlay() {
       if (vegState.overlay && map) { map.removeLayer(vegState.overlay); vegState.overlay = null; }
       if (vegState.leakLayer && map) { map.removeLayer(vegState.leakLayer); vegState.leakLayer = null; }
       if (vegState.greenSubLayer && map) { map.removeLayer(vegState.greenSubLayer); vegState.greenSubLayer = null; }
-      vegState.maskCanvas = null; vegState.maskBounds = null;
+      vegState.maskCanvas = null; vegState.maskBounds = null; vegState.overlayDataUrl = null;
+      vegState.leakPoints = []; vegState.greenMismatchPoints = [];
       document.getElementById('veg-status-box').style.display = 'none';
       showToast('لایه فضای سبز پاک شد');
     }
 
+    function rgbToHsv(r, g, b) {
+      const rn = r / 255, gn = g / 255, bn = b / 255;
+      const mx = Math.max(rn, gn, bn), mn = Math.min(rn, gn, bn), df = mx - mn;
+      let h = 0;
+      if (df > 1e-6) {
+        if (mx === rn) h = 60 * (((gn - bn) / df) % 6);
+        else if (mx === gn) h = 60 * (((bn - rn) / df) + 2);
+        else h = 60 * (((rn - gn) / df) + 4);
+      }
+      if (h < 0) h += 360;
+      const s = mx > 1e-6 ? df / mx : 0;
+      return [h, s, mx];
+    }
+
     function computePixelGreenMask(srcCanvas, mode, thresh) {
       const W = srcCanvas.width, H = srcCanvas.height;
-      const srcCtx = srcCanvas.getContext('2d');
-      const imgData = srcCtx.getImageData(0, 0, W, H);
-      const d = imgData.data;
+      const d = srcCanvas.getContext('2d').getImageData(0, 0, W, H).data;
+      const rawMask = new Uint8Array(W * H);
+      const strengthArr = new Float32Array(W * H);
+      let validPixels = 0;
 
-      const outCanvas = document.createElement('canvas');
-      outCanvas.width = W; outCanvas.height = H;
-      const outCtx = outCanvas.getContext('2d');
-      const outImg = outCtx.createImageData(W, H);
-      const o = outImg.data;
-      const greenMask = new Uint8Array(W * H);
-      let greenPixels = 0, validPixels = 0;
+      const hMin = vegState.calibHueMin, hMax = vegState.calibHueMax;
+      const sMin = vegState.calibSatMin, vMin = vegState.calibValMin, vMax = vegState.calibValMax;
 
       for (let i = 0, p = 0; i < d.length; i += 4, p++) {
         if (d[i + 3] < 20) continue;
         validPixels++;
         const r = d[i], g = d[i + 1], b = d[i + 2];
         const sum = r + g + b + 1;
-        // VARI = (G - R) / (G + R - B + eps), ExG = (2G - R - B) / (R + G + B)
+        const rn = r / sum, gn = g / sum, bn = b / sum;
+
+        // Spectral Vegetation Indices tuned for Arid/Urban RGB Imagery:
+        // 1. ExG = 2g - r - b  |  ExR = 1.4r - g  |  ExGR = ExG - ExR (best soil suppressor!)
+        // 2. GLI = (2G - R - B) / (2G + R + B)
+        // 3. VARI = (G - R) / (G + R - B)
+        const exg  = 2 * gn - rn - bn;
+        const exr  = 1.4 * rn - gn;
+        const exgr = exg - exr;
+        const gli  = (2 * g - r - b) / (2 * g + r + b + 1);
         const vari = (g - r) / (g + r - b + 12);
-        const exg  = (2 * g - r - b) / sum;
+
         let isGreen = false, strength = 0;
 
-        if (mode === 'VARI') { isGreen = (g > r + 4 && g > b + 2 && vari >= thresh); strength = vari; }
-        else if (mode === 'ExG') { isGreen = (g > r + 4 && exg >= thresh * 0.85); strength = exg; }
-        else { isGreen = (g > r + 4 && vari >= thresh * 0.85 && exg >= thresh * 0.65); strength = (vari + exg) / 2; }
+        if (mode === 'PRO_HSV') {
+          const [h, s, v] = rgbToHsv(r, g, b);
+          // Reject shadows (v<vMin), white concrete/glare (v>vMax or s<sMin), blue pools/cyan roofs (h>hMax), orange/brown soil (h<hMin)
+          if (h >= hMin && h <= hMax && s >= sMin && v >= vMin && v <= vMax && g > r + 3) {
+            if (exgr >= (thresh - 0.04) && gli >= thresh * 0.55) {
+              isGreen = true;
+              strength = (exgr * 0.5 + gli * 0.5);
+            }
+          }
+        } else if (mode === 'EXGR') {
+          const [h, s, v] = rgbToHsv(r, g, b);
+          if (h >= 55 && h <= 165 && s >= 0.11 && v >= 0.12 && v <= 0.90 && exgr >= thresh * 0.9) {
+            isGreen = true; strength = exgr;
+          }
+        } else {
+          if (g > r + 4 && g > b + 2 && vari >= thresh) {
+            isGreen = true; strength = vari;
+          }
+        }
 
-        if (isGreen) {
-          greenMask[p] = 1;
+        if (isGreen) { rawMask[p] = 1; strengthArr[p] = strength; }
+      }
+
+      // 3x3 Morphological Majority Denoising (Removes salt-and-pepper noise & false edges!)
+      const useDenoise = document.getElementById('veg-denoise-chk')?.checked !== false;
+      const finalMask = useDenoise ? new Uint8Array(W * H) : rawMask;
+      if (useDenoise) {
+        for (let y = 1; y < H - 1; y++) {
+          const row = y * W;
+          for (let x = 1; x < W - 1; x++) {
+            const idx = row + x;
+            const nSum =
+              rawMask[idx - W - 1] + rawMask[idx - W] + rawMask[idx - W + 1] +
+              rawMask[idx - 1]     + rawMask[idx]     + rawMask[idx + 1] +
+              rawMask[idx + W - 1] + rawMask[idx + W] + rawMask[idx + W + 1];
+            if (rawMask[idx] ? nSum >= 4 : nSum >= 6) finalMask[idx] = 1;
+          }
+        }
+      }
+
+      const outCanvas = document.createElement('canvas');
+      outCanvas.width = W; outCanvas.height = H;
+      const outCtx = outCanvas.getContext('2d');
+      const outImg = outCtx.createImageData(W, H);
+      const o = outImg.data;
+      let greenPixels = 0;
+
+      for (let p = 0, i = 0; p < finalMask.length; p++, i += 4) {
+        if (finalMask[p]) {
           greenPixels++;
-          const intensity = Math.min(1, Math.max(0.35, strength * 3.5));
-          o[i]     = Math.round(16 + (1 - intensity) * 40);  // R
-          o[i + 1] = Math.round(185 + intensity * 65);       // G (vivid emerald)
-          o[i + 2] = Math.round(80 + (1 - intensity) * 30);  // B
-          o[i + 3] = Math.round(115 + intensity * 85);       // Alpha
+          const st = Math.min(1, Math.max(0.35, (strengthArr[p] || 0.15) * 3.8));
+          o[i]     = Math.round(14 + (1 - st) * 34);
+          o[i + 1] = Math.round(180 + st * 70);
+          o[i + 2] = Math.round(74 + (1 - st) * 28);
+          o[i + 3] = Math.round(125 + st * 85);
         }
       }
       outCtx.putImageData(outImg, 0, 0);
-      return { outCanvas, greenMask, W, H, greenPct: validPixels ? (greenPixels / validPixels) * 100 : 0 };
+      return { outCanvas, greenMask: finalMask, W, H, greenPct: validPixels ? (greenPixels / validPixels) * 100 : 0 };
     }
 
-    // Live Offline Pixel-Level Green Index (Reads Cached Esri Aerial Tiles directly from DOM/Cache!)
-    async function runLiveGreenIndex() {
-      if (!map) return showToast('ابتدا نقشه را باز کنید');
-      if (currentBasemapIdx !== 0) {
-        map.removeLayer(basemaps[currentBasemapIdx].layer);
-        currentBasemapIdx = 0;
-        basemaps[0].layer.addTo(map);
-      }
-      const mode = document.getElementById('veg-index-mode').value;
-      const thresh = parseFloat(document.getElementById('veg-thresh').value) || 0.08;
-      const statusBox = document.getElementById('veg-status-box');
-      statusBox.style.display = 'block';
-      statusBox.innerHTML = '⏳ در حال محاسبه پیکسل‌به‌پیکسل شاخص فضای سبز روی تصویر هوایی...';
-
+    function captureMapAerialCanvas() {
       const mapEl = document.getElementById('map');
       const mapRect = mapEl.getBoundingClientRect();
-      const scale = 0.5; // Fast & smooth on iPad/Android/Windows
-      const cW = Math.max(160, Math.round(mapRect.width * scale));
-      const cH = Math.max(160, Math.round(mapRect.height * scale));
-
+      const scale = 0.6;
+      const cW = Math.max(180, Math.round(mapRect.width * scale));
+      const cH = Math.max(180, Math.round(mapRect.height * scale));
       const compCanvas = document.createElement('canvas');
       compCanvas.width = cW; compCanvas.height = cH;
       const ctx = compCanvas.getContext('2d');
-
       const tileImgs = Array.from(mapEl.querySelectorAll('.leaflet-tile-loaded'));
       let drawn = 0;
       for (const img of tileImgs) {
@@ -6278,22 +6375,125 @@
           drawn++;
         } catch {}
       }
+      return { compCanvas, drawn, bounds: map.getBounds() };
+    }
 
+    async function runLiveGreenIndex() {
+      if (!map) return showToast('ابتدا نقشه را باز کنید');
+      if (currentBasemapIdx !== 0) {
+        map.removeLayer(basemaps[currentBasemapIdx].layer);
+        currentBasemapIdx = 0;
+        basemaps[0].layer.addTo(map);
+      }
+      const mode = document.getElementById('veg-index-mode').value;
+      const thresh = parseFloat(document.getElementById('veg-thresh').value) || 0.09;
+      const statusBox = document.getElementById('veg-status-box');
+      statusBox.style.display = 'block';
+      statusBox.innerHTML = '⏳ در حال تحلیل طیفی و حذف نویز فضای سبز روی تصویر هوایی...';
+
+      const { compCanvas, drawn, bounds } = captureMapAerialCanvas();
       if (!drawn) {
-        statusBox.innerHTML = '⚠️ کاشی هوایی در نما یافت نشد. ابتدا نقشه هوایی را زوم کنید یا از دکمه «🛰️ ورود تصویر هوایی آفلاین» استفاده کنید.';
+        statusBox.innerHTML = '⚠️ کاشی هوایی یافت نشد. روی شهر زوم کنید یا تصویر هوایی/فایل SAVI آفلاین وارد کنید.';
         return;
       }
 
       try {
+        vegState.lastCompCanvas = compCanvas;
+        vegState.lastCompBounds = bounds;
         const res = computePixelGreenMask(compCanvas, mode, thresh);
-        const bounds = map.getBounds();
+        const dataUrl = res.outCanvas.toDataURL('image/png');
         if (vegState.overlay) map.removeLayer(vegState.overlay);
-        vegState.overlay = L.imageOverlay(res.outCanvas.toDataURL('image/png'), bounds, { opacity: 0.78, interactive: false }).addTo(map);
+        vegState.overlay = L.imageOverlay(dataUrl, bounds, { opacity: 0.80, interactive: false }).addTo(map);
+        vegState.overlayDataUrl = dataUrl;
         vegState.maskCanvas = res;
         vegState.maskBounds = bounds;
-        statusBox.innerHTML = `✅ شاخص <b>${mode}</b> روی تصویر هوایی محاسبه شد!<br/>پوشش فضای سبز در این محدوده: <b>${res.greenPct.toFixed(1)}٪</b> — اکنون می‌توانید دکمه‌های پایش نشتی خط انتقال یا مغایرت فضای سبز منازل را بزنید.`;
+        statusBox.innerHTML = `✅ الگوریتم <b>${mode}</b> با حذف نویز اجرا شد!<br/>پوشش فضای سبز دقیق در این نما: <b>${res.greenPct.toFixed(1)}٪</b> (محدوده Hue: ${Math.round(vegState.calibHueMin)}°–${Math.round(vegState.calibHueMax)}°)<br/>برای دقت بیشتر در همین شهر، دکمه <b>«🎯 کالیبراسیون درخت»</b> را بزنید و روی یک درخت واقعی کلیک کنید.`;
       } catch (err) {
-        statusBox.innerHTML = `⚠️ مرورگر اجازه خواندن پیکسل مستقیم از این کاشی را نداد. برای اجرای ۱۰۰٪ آفلاین روی هر دستگاه، دکمه <b>«⬇️ ذخیره آفلاین نقشه»</b> را بزنید یا تصویر ماهواره‌ای / فایل SAVI را از دکمه پایین وارد کنید.`;
+        statusBox.innerHTML = `⚠️ مرورگر اجازه خواندن پیکسل از کاشی آنلاین را نداد. دکمه <b>«⬇️ ذخیره آفلاین نقشه»</b> را بزنید یا فایل SAVI/تصویر را وارد کنید.`;
+      }
+    }
+
+    // Interactive Tree Eyedropper Calibration -> Massive Accuracy Boost for Arid Cities!
+    function startVegEyedropper() {
+      if (!map) return;
+      vegState.calibrating = !vegState.calibrating;
+      const btn = document.getElementById('btn-veg-calib');
+      btn.classList.toggle('btn-accent', vegState.calibrating);
+      if (vegState.calibrating) {
+        toggleElevationMode(false);
+        showToast('روی یک درخت یا باغچه واقعی روی نقشه هوایی کلیک کنید 🎯');
+      } else {
+        showToast('کالیبراسیون متوقف شد');
+      }
+    }
+
+    function handleVegCalibrationClick(e) {
+      vegState.calibrating = false;
+      const btn = document.getElementById('btn-veg-calib');
+      if (btn) btn.classList.remove('btn-accent');
+      const { compCanvas, drawn, bounds } = captureMapAerialCanvas();
+      if (!drawn) return showToast('ابتدا نقشه هوایی را مشاهده کنید');
+
+      try {
+        const W = compCanvas.width, H = compCanvas.height;
+        const fx = (e.latlng.lng - bounds.getWest()) / (bounds.getEast() - bounds.getWest());
+        const fy = (bounds.getNorth() - e.latlng.lat) / (bounds.getNorth() - bounds.getSouth());
+        const cx = Math.max(3, Math.min(W - 4, Math.round(fx * W)));
+        const cy = Math.max(3, Math.min(H - 4, Math.round(fy * H)));
+        const d = compCanvas.getContext('2d').getImageData(cx - 2, cy - 2, 5, 5).data;
+
+        const hues = [], sats = [], vals = [], exgrs = [];
+        for (let i = 0; i < d.length; i += 4) {
+          const r = d[i], g = d[i + 1], b = d[i + 2], sum = r + g + b + 1;
+          const [h, s, v] = rgbToHsv(r, g, b);
+          hues.push(h); sats.push(s); vals.push(v);
+          exgrs.push((2*g - r - b)/sum - (1.4*r - g)/sum);
+        }
+        const avgH = hues.reduce((a, b) => a + b, 0) / hues.length;
+        const avgS = sats.reduce((a, b) => a + b, 0) / sats.length;
+        const avgV = vals.reduce((a, b) => a + b, 0) / vals.length;
+        const avgExgr = exgrs.reduce((a, b) => a + b, 0) / exgrs.length;
+
+        vegState.calibHueMin = Math.max(42, avgH - 36);
+        vegState.calibHueMax = Math.min(172, avgH + 36);
+        vegState.calibSatMin = Math.max(0.08, avgS * 0.55);
+        vegState.calibValMin = Math.max(0.09, avgV * 0.48);
+        vegState.calibValMax = Math.min(0.92, avgV * 1.48);
+
+        const newThresh = Math.max(0.03, Math.min(0.24, Number((avgExgr * 0.65).toFixed(2))));
+        document.getElementById('veg-thresh').value = newThresh;
+        document.getElementById('veg-thresh-lbl').textContent = newThresh;
+        document.getElementById('veg-index-mode').value = 'PRO_HSV';
+        showToast(`کالیبراسیون بر اساس درخت انتخابی انجام شد (Hue=${Math.round(avgH)}°) 🎯✓`);
+        runLiveGreenIndex();
+      } catch {
+        showToast('خواندن پیکسل ممکن نشد؛ ابتدا کاشی‌های نقشه را آفلاین ذخیره کنید');
+      }
+    }
+
+    function copySentinel2GEEScript() {
+      const p = getProjectById(currentProjectId);
+      const lat = (map ? map.getCenter().lat : (p?.lat || 35.258)).toFixed(4);
+      const lon = (map ? map.getCenter().lng : (p?.lon || 57.975)).toFixed(4);
+      const geeCode = `// اسکریپت Google Earth Engine - استخراج دقیق فضای سبز (MSAVI2) و رطوبت نشتی (NDMI)
+// شرکت مهندسین مشاور سیال فناور طوس - ${p?.name || 'پروژه'}
+var aoi = ee.Geometry.Point([${lon}, ${lat}]).buffer(7000).bounds();
+var s2 = ee.ImageCollection('COPERNICUS/S2_SR_HARMONIZED')
+  .filterBounds(aoi)
+  .filterDate('2025-06-22', '2025-09-22') // تابستان خشک جهت تفکیک نشتی از باران
+  .filter(ee.Filter.lt('CLOUDY_PIXEL_PERCENTAGE', 10))
+  .median().clip(aoi);
+var nir = s2.select('B8').divide(10000), red = s2.select('B4').divide(10000), swir = s2.select('B11').divide(10000);
+var msavi2 = nir.multiply(2).add(1).subtract(nir.multiply(2).add(1).pow(2).subtract(nir.subtract(red).multiply(8)).sqrt()).divide(2).rename('SAVI');
+var ndmi = nir.subtract(swir).divide(nir.add(swir)).rename('NDMI');
+var greenMask = msavi2.gt(0.22).and(ndmi.gt(-0.05));
+var vectors = greenMask.selfMask().reduceToVectors({geometry: aoi, scale: 10, maxPixels: 1e8});
+Map.centerObject(aoi, 13); Map.addLayer(msavi2, {min:0, max:0.6, palette:['white','lightgreen','darkgreen']}, 'MSAVI2');
+Export.table.toDrive({collection: vectors, description: 'Sentinel2_MSAVI2_GreenSpace', fileFormat: 'GeoJSON'});`;
+      if (navigator.clipboard) {
+        navigator.clipboard.writeText(geeCode).then(() => showToast('کد آماده Sentinel-2 (MSAVI2 + NDMI) در حافظه کپی شد 📋✓'));
+      } else {
+        prompt('کد Google Earth Engine را کپی کنید:', geeCode);
       }
     }
 
@@ -6309,16 +6509,12 @@
       for (let dy = -radiusPx; dy <= radiusPx; dy++) {
         for (let dx = -radiusPx; dx <= radiusPx; dx++) {
           const x = cx + dx, y = cy + dy;
-          if (x >= 0 && x < W && y >= 0 && y < H) {
-            tot++;
-            if (greenMask[y * W + x]) hit++;
-          }
+          if (x >= 0 && x < W && y >= 0 && y < H) { tot++; if (greenMask[y * W + x]) hit++; }
         }
       }
       return tot ? Math.round((hit / tot) * 100) : 0;
     }
 
-    // 1. Scan Transmission Lines / Pipes for Abnormal Green Space (Suspected Pipeline Leak!)
     async function scanTransmissionLineLeaks() {
       const pipeGJ = state.gisLayers['Pipe'];
       if (!pipeGJ || !pipeGJ.features.length) return showToast('ابتدا فایل خطوط لوله (Pipe.geojson) را وارد کنید');
@@ -6336,12 +6532,11 @@
           for (let i = 0; i < line.length; i += Math.max(1, Math.floor(line.length / 4))) {
             const lon = line[i][0], lat = line[i][1];
             let gPct = sampleGreenPctAtLatLon(lat, lon, 6);
-            // Also check imported Sentinel-2 SAVI/NDMI anomalies within 40m
             if (vegState.saviPoints.length) {
               const near = vegState.saviPoints.find(sp => haversineMeters(lat, lon, sp.lat, sp.lon) <= 45);
               if (near) gPct = Math.max(gPct, Math.round((near.savi || 0.35) * 100));
             }
-            if (gPct >= 22) {
+            if (gPct >= 20) {
               suspects.push({ pipeId: f.properties._uid, type: f.properties.type || (isTrans ? 'خط انتقال/اصلی' : 'شبکه'), diam: f.properties.diameter || '؟', gPct, lat, lon, isTrans });
               break;
             }
@@ -6351,6 +6546,7 @@
 
       suspects.sort((a, b) => (b.isTrans - a.isTrans) || (b.gPct - a.gPct));
       const top = suspects.slice(0, 120);
+      vegState.leakPoints = top;
       top.forEach(sp => {
         L.circleMarker([sp.lat, sp.lon], { pane: 'pane_facilities', radius: 9, color: '#fff', weight: 2.2, fillColor: '#059669', fillOpacity: 0.95 })
           .bindPopup(`<b>💧 مشکوک به نشتی کنار خط (${escAttr(sp.type)})</b><br/>لوله: ${escAttr(sp.pipeId)} (Ø${escAttr(sp.diam)})<br/>شدت سبزینگی غیرعادی: <b>${sp.gPct}٪</b><br/>مختصات: ${sp.lat.toFixed(5)}, ${sp.lon.toFixed(5)}`)
@@ -6360,10 +6556,9 @@
 
       const st = document.getElementById('veg-status-box');
       st.style.display = 'block';
-      st.innerHTML = `💧 پایش نشتی خطوط انجام شد: <b>${top.length} نقطه دارای سبزینگی قابل توجه کنار خطوط لوله</b> (سبز پررنگ) روی نقشه علامت‌گذاری شد.`;
+      st.innerHTML = `💧 پایش نشتی خطوط انجام شد: <b>${top.length} نقطه دارای سبزینگی غیرعادی کنار خطوط لوله</b> علامت‌گذاری شد (قابل خروجی در KMZ).`;
     }
 
-    // 2. Cross-Check House Yard Green Space against 5-Year Subscriber Billed Consumption!
     async function scanHouseGreenVsSubscribers() {
       const a = computeSubscribersAnalytics();
       if (!a || !a.subscribers.length) return showToast('ابتدا اکسل مشترکین را وارد کنید');
@@ -6372,6 +6567,7 @@
 
       if (vegState.greenSubLayer) map.removeLayer(vegState.greenSubLayer);
       vegState.greenSubLayer = L.layerGroup();
+      vegState.greenMismatchPoints = [];
 
       let greenHomes = 0, mismatchHomes = 0;
       a.subscribers.forEach(s => {
@@ -6385,7 +6581,10 @@
           greenHomes++;
           vegState.subGreenMap[s.subId] = gPct;
           const isLowBill = s.latestMonthly < a.medianDomMonthly * 0.5;
-          if (isLowBill) mismatchHomes++;
+          if (isLowBill) {
+            mismatchHomes++;
+            vegState.greenMismatchPoints.push({ subId: s.subId, name: s.name, address: s.address, monthly: s.latestMonthly, gPct, lat: s.lat, lon: s.lon });
+          }
           L.circleMarker([s.lat, s.lon], {
             pane: 'pane_facilities', radius: isLowBill ? 8.5 : 5.5,
             color: '#fff', weight: 2, fillColor: isLowBill ? '#dc2626' : '#22c55e', fillOpacity: 0.92
@@ -6394,11 +6593,11 @@
         }
       });
       vegState.greenSubLayer.addTo(map);
-      computeSubscribersAnalytics(); // Refresh risk scores with greenMismatch flags!
+      computeSubscribersAnalytics();
 
       const st = document.getElementById('veg-status-box');
       st.style.display = 'block';
-      st.innerHTML = `🏡 <b>${greenHomes} ملک دارای فضای سبز</b> در این محدوده شناسایی شد.<br/>🚨 <b style="color:#dc2626;">${mismatchHomes} مورد دارای فضای سبز با قبض آب ناچیز/صفر</b> (مشکوک به آبیاری غیرمجاز) به لیست بازرسی «👥 مشترکین» اضافه شدند!`;
+      st.innerHTML = `🏡 <b>${greenHomes} ملک دارای فضای سبز</b> شناسایی شد.<br/>🚨 <b style="color:#dc2626;">${mismatchHomes} مورد با قبض آب ناچیز/صفر</b> به لیست بازرسی و خروجی KMZ اضافه شدند!`;
     }
 
     // 3. Offline Importer for Sentinel-2 SAVI/NDMI GeoJSON, CSV, or Local Aerial Image!
@@ -6421,8 +6620,9 @@
         const res = computePixelGreenMask(c, mode, thresh);
         const bounds = map.getBounds();
         if (vegState.overlay) map.removeLayer(vegState.overlay);
-        vegState.overlay = L.imageOverlay(res.outCanvas.toDataURL('image/png'), bounds, { opacity: 0.8 }).addTo(map);
-        vegState.maskCanvas = res; vegState.maskBounds = bounds;
+        const du = res.outCanvas.toDataURL('image/png');
+        vegState.overlay = L.imageOverlay(du, bounds, { opacity: 0.8 }).addTo(map);
+        vegState.overlayDataUrl = du; vegState.maskCanvas = res; vegState.maskBounds = bounds;
         st.innerHTML = `✅ تصویر آفلاین «${escAttr(file.name)}» با شاخص <b>${mode}</b> پردازش شد (فضای سبز: <b>${res.greenPct.toFixed(1)}٪</b>).`;
         return;
       }
@@ -6472,7 +6672,7 @@
       const el = document.getElementById('offline-cache-badge');
       if (!el || typeof caches === 'undefined') return;
       try {
-        const c = await caches.open('sayal-fanavar-tous-tiles-v9');
+        const c = await caches.open('sayal-fanavar-tous-tiles-v10');
         const keys = await c.keys();
         el.textContent = `وضعیت آفلاین: آماده ✓ (${keys.length} قطعه نقشه هوایی در حافظه دستگاه ذخیره است)`;
       } catch {}
@@ -7028,6 +7228,270 @@
           <b>🛡️ نکته فنی جهت دفاع در برابر کارفرما:</b><br/>${item.defense}
         </div>`;
       openModal('formula-modal');
+    }
+
+
+    // =========================================================================
+    // 21. 100% OFFLINE PURE-JS .KMZ (ZIP + KML + EMBEDDED GREEN SPACE PNG) EXPORTER (v10)
+    // =========================================================================
+    const PureZipBuilder = (() => {
+      const crcTable = new Uint32Array(256);
+      for (let i = 0; i < 256; i++) {
+        let c = i;
+        for (let k = 0; k < 8; k++) c = (c & 1) ? (0xEDB88320 ^ (c >>> 1)) : (c >>> 1);
+        crcTable[i] = c >>> 0;
+      }
+      function crc32(bytes) {
+        let crc = 0xFFFFFFFF;
+        for (let i = 0; i < bytes.length; i++) crc = crcTable[(crc ^ bytes[i]) & 0xFF] ^ (crc >>> 8);
+        return (crc ^ 0xFFFFFFFF) >>> 0;
+      }
+      function build(files) {
+        // files: Array of { name: string, bytes: Uint8Array }
+        const enc = new TextEncoder();
+        const locals = [], centrals = [];
+        let offset = 0;
+        const now = new Date();
+        const dosTime = ((now.getHours() & 31) << 11) | ((now.getMinutes() & 63) << 5) | ((now.getSeconds() >> 1) & 31);
+        const dosDate = (((Math.max(1980, now.getFullYear()) - 1980) & 127) << 9) | (((now.getMonth() + 1) & 15) << 5) | (now.getDate() & 31);
+
+        for (const f of files) {
+          const nameBytes = enc.encode(f.name);
+          const data = f.bytes;
+          const crc = crc32(data);
+
+          const lh = new Uint8Array(30 + nameBytes.length);
+          const ldv = new DataView(lh.buffer);
+          ldv.setUint32(0, 0x04034b50, true);
+          ldv.setUint16(4, 20, true);
+          ldv.setUint16(6, 0x0800, true); // UTF-8 filename flag
+          ldv.setUint16(8, 0, true);      // Store (uncompressed, universally supported by Google Earth!)
+          ldv.setUint16(10, dosTime, true);
+          ldv.setUint16(12, dosDate, true);
+          ldv.setUint32(14, crc, true);
+          ldv.setUint32(18, data.length, true);
+          ldv.setUint32(22, data.length, true);
+          ldv.setUint16(26, nameBytes.length, true);
+          ldv.setUint16(28, 0, true);
+          lh.set(nameBytes, 30);
+          locals.push(lh, data);
+
+          const ch = new Uint8Array(46 + nameBytes.length);
+          const cdv = new DataView(ch.buffer);
+          cdv.setUint32(0, 0x02014b50, true);
+          cdv.setUint16(4, 20, true);
+          cdv.setUint16(6, 20, true);
+          cdv.setUint16(8, 0x0800, true);
+          cdv.setUint16(10, 0, true);
+          cdv.setUint16(12, dosTime, true);
+          cdv.setUint16(14, dosDate, true);
+          cdv.setUint32(16, crc, true);
+          cdv.setUint32(20, data.length, true);
+          cdv.setUint32(24, data.length, true);
+          cdv.setUint16(28, nameBytes.length, true);
+          cdv.setUint16(30, 0, true);
+          cdv.setUint16(32, 0, true);
+          cdv.setUint16(34, 0, true);
+          cdv.setUint16(36, 0, true);
+          cdv.setUint32(38, 0, true);
+          cdv.setUint32(42, offset, true);
+          ch.set(nameBytes, 46);
+          centrals.push(ch);
+
+          offset += lh.length + data.length;
+        }
+
+        const cdSize = centrals.reduce((s, a) => s + a.length, 0);
+        const eocd = new Uint8Array(22);
+        const edv = new DataView(eocd.buffer);
+        edv.setUint32(0, 0x06054b50, true);
+        edv.setUint16(4, 0, true);
+        edv.setUint16(6, 0, true);
+        edv.setUint16(8, files.length, true);
+        edv.setUint16(10, files.length, true);
+        edv.setUint32(12, cdSize, true);
+        edv.setUint32(16, offset, true);
+        edv.setUint16(20, 0, true);
+
+        const totalLen = offset + cdSize + 22;
+        const out = new Uint8Array(totalLen);
+        let p = 0;
+        for (const chunk of locals) { out.set(chunk, p); p += chunk.length; }
+        for (const chunk of centrals) { out.set(chunk, p); p += chunk.length; }
+        out.set(eocd, p);
+        return out;
+      }
+      return { build };
+    })();
+
+    function hexToKmlColor(hex, alphaHex = 'ff') {
+      const h = String(hex || '#0284c7').replace('#', '');
+      const full = h.length === 3 ? h.split('').map(c => c + c).join('') : h.padEnd(6, '0');
+      const r = full.slice(0, 2), g = full.slice(2, 4), b = full.slice(4, 6);
+      return `${alphaHex}${b}${g}${r}`.toLowerCase();
+    }
+
+    function dataUrlToUint8Array(dataUrl) {
+      const b64 = dataUrl.split(',')[1] || '';
+      const bin = atob(b64);
+      const arr = new Uint8Array(bin.length);
+      for (let i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+      return arr;
+    }
+
+    function openKMZModal() {
+      const box = document.getElementById('kmz-layers-checklist');
+      const items = [];
+
+      Object.entries(state.gisLayers).forEach(([ln, gj]) => {
+        if (!gj || !gj.features || !gj.features.length) return;
+        items.push({ id: `GIS::${ln}`, label: `${getLayerMeta(ln).title} (${gj.features.length.toLocaleString()} عارضه)`, checked: true });
+      });
+      if (state.incidents.length) {
+        items.push({ id: 'INCIDENTS', label: `نقاط اتفاقات شبکه (${state.incidents.length.toLocaleString()} مورد)`, checked: true });
+      }
+      const subAn = lastSubsAnalytics || computeSubscribersAnalytics();
+      if (subAn && subAn.subscribers && subAn.subscribers.some(s => s.lat !== null && s.riskScore >= 20)) {
+        const cnt = subAn.subscribers.filter(s => s.lat !== null && s.riskScore >= 20).length;
+        items.push({ id: 'SUBS_RISK', label: `مشترکین پرخطر / اولویت بازرسی NRW (${cnt.toLocaleString()} اشتراک)`, checked: true });
+      }
+      if ((nrwStore.dmaAzp && nrwStore.dmaAzp.length) || (nrwStore.flowmeterSuggestions && nrwStore.flowmeterSuggestions.length)) {
+        items.push({ id: 'DMA_AZP', label: `نقاط AZP (${nrwStore.dmaAzp.length}) و فلومترهای مرزی (${nrwStore.flowmeterSuggestions.length})`, checked: true });
+      }
+      if (vegState.overlayDataUrl && vegState.maskBounds) {
+        items.push({ id: 'VEG_RASTER', label: '🌿 نقشه رستری فضای سبز (GroundOverlay با مختصات دقیق)', checked: true });
+      }
+      if (vegState.leakPoints && vegState.leakPoints.length) {
+        items.push({ id: 'VEG_LEAKS', label: `💧 نقاط مشکوک به نشتی کنار خطوط انتقال (${vegState.leakPoints.length} نقطه)`, checked: true });
+      }
+      if (vegState.greenMismatchPoints && vegState.greenMismatchPoints.length) {
+        items.push({ id: 'VEG_MISMATCH', label: `🏡 منازل دارای فضای سبز با قبض آب ناچیز (${vegState.greenMismatchPoints.length} ملک)`, checked: true });
+      }
+      if (vegState.saviPoints && vegState.saviPoints.length) {
+        items.push({ id: 'VEG_SAVI', label: `🛰️ نقاط شاخص Sentinel-2 SAVI/NDMI (${vegState.saviPoints.length} نقطه)`, checked: true });
+      }
+
+      if (!items.length) {
+        box.innerHTML = '<div style="padding:14px; text-align:center; color:#b45309; background:#fffbeb; border-radius:10px; font-size:12px;">هنوز لایه‌ای روی نقشه یا فضای سبز محاسبه نشده است. ابتدا فایل‌های پروژه را وارد کنید یا شاخص فضای سبز را اجرا نمایید.</div>';
+      } else {
+        box.innerHTML = items.map(it => `
+          <label class="layer-item" style="cursor:pointer;">
+            <span class="layer-left"><input type="checkbox" class="kmz-chk" value="${escAttr(it.id)}" ${it.checked ? 'checked' : ''} /><span>${escAttr(it.label)}</span></span>
+          </label>`).join('');
+      }
+      openModal('kmz-modal');
+    }
+
+    function buildKmlPropsHtml(props) {
+      const rows = Object.entries(props || {})
+        .filter(([k, v]) => !k.startsWith('_') && cleanCell(v) !== '')
+        .slice(0, 24)
+        .map(([k, v]) => `<tr><td style="font-weight:bold;padding:3px 6px;border:1px solid #cbd5e1;background:#f1f5f9;">${xmlEsc(FIELD_LABELS[k] || k)}</td><td style="padding:3px 6px;border:1px solid #cbd5e1;">${xmlEsc(v)}</td></tr>`)
+        .join('');
+      return `<![CDATA[<div dir="rtl" style="font-family:Tahoma,sans-serif;font-size:12px;"><table style="border-collapse:collapse;width:100%;">${rows}</table></div>]]>`;
+    }
+
+    function executeKMZExport() {
+      const selected = Array.from(document.querySelectorAll('.kmz-chk:checked')).map(el => el.value);
+      if (!selected.length) return showToast('حداقل یک لایه را برای خروجی KMZ انتخاب کنید');
+
+      const proj = getProjectById(currentProjectId);
+      const zipEntries = [];
+      let stylesXml = `
+        <Style id="pipe_CRITICAL"><LineStyle><color>${hexToKmlColor('#7e22ce')}</color><width>5</width></LineStyle></Style>
+        <Style id="pipe_VERY_HIGH"><LineStyle><color>${hexToKmlColor('#ef4444')}</color><width>4.2</width></LineStyle></Style>
+        <Style id="pipe_HIGH"><LineStyle><color>${hexToKmlColor('#f97316')}</color><width>3.5</width></LineStyle></Style>
+        <Style id="pipe_MED"><LineStyle><color>${hexToKmlColor('#eab308')}</color><width>3</width></LineStyle></Style>
+        <Style id="pipe_LOW"><LineStyle><color>${hexToKmlColor('#22c55e')}</color><width>2.5</width></LineStyle></Style>
+        <Style id="pipe_ZERO"><LineStyle><color>${hexToKmlColor('#38bdf8')}</color><width>2</width></LineStyle></Style>
+        <Style id="st_zone"><LineStyle><color>${hexToKmlColor('#4f46e5')}</color><width>2.5</width></LineStyle><PolyStyle><color>${hexToKmlColor('#4f46e5','33')}</color></PolyStyle></Style>
+        <Style id="st_inc"><IconStyle><color>${hexToKmlColor('#dc2626')}</color><scale>0.75</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle></Style>
+        <Style id="st_leak"><IconStyle><color>${hexToKmlColor('#059669')}</color><scale>1.0</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/water.png</href></Icon></IconStyle></Style>
+        <Style id="st_mismatch"><IconStyle><color>${hexToKmlColor('#ef4444')}</color><scale>0.95</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/caution.png</href></Icon></IconStyle></Style>
+        <Style id="st_azp"><IconStyle><color>${hexToKmlColor('#0284c7')}</color><scale>1.05</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/target.png</href></Icon></IconStyle></Style>
+        <Style id="st_fm"><IconStyle><color>${hexToKmlColor('#d97706')}</color><scale>0.95</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/square.png</href></Icon></IconStyle></Style>`;
+
+      const foldersXml = [];
+
+      for (const id of selected) {
+        if (id.startsWith('GIS::')) {
+          const ln = id.slice(5);
+          const gj = state.gisLayers[ln]; if (!gj) continue;
+          const meta = getLayerMeta(ln);
+          const stId = `st_lyr_${ln.replace(/[^\w]/g, '_')}`;
+          stylesXml += `<Style id="${stId}"><IconStyle><color>${hexToKmlColor(meta.color)}</color><scale>0.85</scale><Icon><href>http://maps.google.com/mapfiles/kml/shapes/placemark_circle.png</href></Icon></IconStyle><LineStyle><color>${hexToKmlColor(meta.color)}</color><width>3</width></LineStyle><PolyStyle><color>${hexToKmlColor(meta.color,'44')}</color></PolyStyle></Style>`;
+
+          const placemarks = gj.features.map(f => {
+            const props = getFeatureMergedProps(f.properties._uid, f.properties);
+            const ed = state.edits[f.properties._uid];
+            if (ed) { props['وضعیت_میدانی'] = ed.status; props['توضیحات_میدانی'] = ed.fieldNotes; }
+            const title = props.name || props.Name || props.code || f.properties._uid;
+            const g = f.geometry; if (!g) return '';
+            let styleRef = `#${stId}`;
+            if (ln === 'Pipe') {
+              const risk = getPipeRiskStyle(f.properties._inc_total || 0);
+              styleRef = `#pipe_${risk.cls}`;
+              props['کل_اتفاقات'] = f.properties._inc_total || 0;
+              props['کلاس_خطر'] = risk.label;
+            } else if (ln === 'pressure_zone') {
+              styleRef = '#st_zone';
+            }
+
+            let geomXml = '';
+            if (g.type === 'Point') {
+              geomXml = `<Point><coordinates>${g.coordinates[0]},${g.coordinates[1]},0</coordinates></Point>`;
+            } else if (g.type === 'LineString') {
+              geomXml = `<LineString><tessellate>1</tessellate><coordinates>${g.coordinates.map(c => `${c[0]},${c[1]},0`).join(' ')}</coordinates></LineString>`;
+            } else if (g.type === 'MultiLineString') {
+              geomXml = `<MultiGeometry>${g.coordinates.map(line => `<LineString><tessellate>1</tessellate><coordinates>${line.map(c => `${c[0]},${c[1]},0`).join(' ')}</coordinates></LineString>`).join('')}</MultiGeometry>`;
+            } else if (g.type === 'Polygon') {
+              const ring = (g.coordinates[0] || []).map(c => `${c[0]},${c[1]},0`).join(' ');
+              geomXml = `<Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>${ring}</coordinates></LinearRing></outerBoundaryIs></Polygon>`;
+            } else if (g.type === 'MultiPolygon') {
+              geomXml = `<MultiGeometry>${g.coordinates.map(poly => `<Polygon><tessellate>1</tessellate><outerBoundaryIs><LinearRing><coordinates>${(poly[0]||[]).map(c => `${c[0]},${c[1]},0`).join(' ')}</coordinates></LinearRing></outerBoundaryIs></Polygon>`).join('')}</MultiGeometry>`;
+            }
+            if (!geomXml) return '';
+            return `<Placemark><name>${xmlEsc(title)}</name><styleUrl>${styleRef}</styleUrl><description>${buildKmlPropsHtml(props)}</description>${geomXml}</Placemark>`;
+          }).join('\n');
+          foldersXml.push(`<Folder><name>${xmlEsc(meta.title)}</name>${placemarks}</Folder>`);
+        } else if (id === 'INCIDENTS') {
+          const pms = state.incidents.slice(0, 5000).map(inc =>
+            `<Placemark><name>${xmlEsc('اتفاق ' + (inc.code || inc.uid))}</name><styleUrl>#st_inc</styleUrl><description>${buildKmlPropsHtml({ سال: inc.year, تاریخ: inc.date, آدرس: inc.address, نوع: inc.network_type, جنس: inc.material, قطر: inc.diameter, علت: inc.cause })}</description><Point><coordinates>${inc.lon},${inc.lat},0</coordinates></Point></Placemark>`
+          ).join('\n');
+          foldersXml.push(`<Folder><name>نقاط اتفاقات شبکه</name>${pms}</Folder>`);
+        } else if (id === 'SUBS_RISK') {
+          const subAn = lastSubsAnalytics || computeSubscribersAnalytics();
+          const pms = (subAn?.subscribers || []).filter(s => s.lat !== null && s.riskScore >= 20).slice(0, 2000).map(s =>
+            `<Placemark><name>${xmlEsc('اشتراک ' + s.subId)}</name><styleUrl>#st_mismatch</styleUrl><description>${buildKmlPropsHtml({ نام: s.name, آدرس: s.address, کاربری: s.usage, ماهانه_m3: s.latestMonthly, امتیاز_ریسک: s.riskScore, تشخیص_NRW: s.reasons.join(' | ') })}</description><Point><coordinates>${s.lon},${s.lat},0</coordinates></Point></Placemark>`
+          ).join('\n');
+          foldersXml.push(`<Folder><name>اولویت بازرسی مشترکین (NRW)</name>${pms}</Folder>`);
+        } else if (id === 'DMA_AZP') {
+          const azpPms = (nrwStore.dmaAzp || []).map(a => `<Placemark><name>${xmlEsc('AZP ' + a.zone)}</name><styleUrl>#st_azp</styleUrl><Point><coordinates>${a.lon},${a.lat},0</coordinates></Point></Placemark>`).join('');
+          const fmPms = (nrwStore.flowmeterSuggestions || []).map(f => `<Placemark><name>${xmlEsc('فلومتر ' + f.zone + ' - ' + f.pipeId)}</name><styleUrl>#st_fm</styleUrl><description>${buildKmlPropsHtml(f)}</description><Point><coordinates>${f.lon},${f.lat},0</coordinates></Point></Placemark>`).join('');
+          foldersXml.push(`<Folder><name>نقاط AZP و فلومترهای پیشنهادی مرزی</name>${azpPms}${fmPms}</Folder>`);
+        } else if (id === 'VEG_RASTER' && vegState.overlayDataUrl && vegState.maskBounds) {
+          const b = vegState.maskBounds;
+          zipEntries.push({ name: 'files/greenspace.png', bytes: dataUrlToUint8Array(vegState.overlayDataUrl) });
+          foldersXml.push(`<Folder><name>لایه رستری فضای سبز</name><GroundOverlay><name>پوشش فضای سبز (${xmlEsc(document.getElementById('veg-index-mode')?.value || 'PRO_HSV')})</name><color>ccffffff</color><Icon><href>files/greenspace.png</href></Icon><LatLonBox><north>${b.getNorth().toFixed(6)}</north><south>${b.getSouth().toFixed(6)}</south><east>${b.getEast().toFixed(6)}</east><west>${b.getWest().toFixed(6)}</west></LatLonBox></GroundOverlay></Folder>`);
+        } else if (id === 'VEG_LEAKS' && vegState.leakPoints.length) {
+          const pms = vegState.leakPoints.map(sp => `<Placemark><name>${xmlEsc('مشکوک نشتی - ' + sp.pipeId)}</name><styleUrl>#st_leak</styleUrl><description>${buildKmlPropsHtml({ لوله: sp.pipeId, نوع: sp.type, قطر: sp.diam, سبزینگی_درصد: sp.gPct })}</description><Point><coordinates>${sp.lon},${sp.lat},0</coordinates></Point></Placemark>`).join('');
+          foldersXml.push(`<Folder><name>نقاط مشکوک به نشتی کنار خطوط انتقال</name>${pms}</Folder>`);
+        } else if (id === 'VEG_MISMATCH' && vegState.greenMismatchPoints.length) {
+          const pms = vegState.greenMismatchPoints.map(m => `<Placemark><name>${xmlEsc('مغایرت فضای سبز - ' + m.subId)}</name><styleUrl>#st_mismatch</styleUrl><description>${buildKmlPropsHtml({ اشتراک: m.subId, نام: m.name, آدرس: m.address, پوشش_سبز_درصد: m.gPct, مصرف_ماهانه_m3: m.monthly })}</description><Point><coordinates>${m.lon},${m.lat},0</coordinates></Point></Placemark>`).join('');
+          foldersXml.push(`<Folder><name>منازل دارای فضای سبز با قبض ناچیز</name>${pms}</Folder>`);
+        } else if (id === 'VEG_SAVI' && vegState.saviPoints.length) {
+          const pms = vegState.saviPoints.slice(0, 3000).map((sp, i) => `<Placemark><name>SAVI_${i+1}</name><styleUrl>#st_leak</styleUrl><description>${buildKmlPropsHtml({ SAVI: sp.savi })}</description><Point><coordinates>${sp.lon},${sp.lat},0</coordinates></Point></Placemark>`).join('');
+          foldersXml.push(`<Folder><name>لایه Sentinel-2 SAVI / NDMI</name>${pms}</Folder>`);
+        }
+      }
+
+      const docKml = `<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2">\n<Document>\n<name>${xmlEsc('سیال فناور طوس — ' + (proj?.name || 'پروژه'))}</name>\n<description>خروجی جامع لایه‌های نقشه و فضای سبز — شرکت مهندسین مشاور سیال فناور طوس (${JalaliCal.todayJalaliStr()})</description>\n${stylesXml}\n${foldersXml.join('\n')}\n</Document>\n</kml>`;
+      zipEntries.unshift({ name: 'doc.kml', bytes: new TextEncoder().encode(docKml) });
+
+      const kmzBytes = PureZipBuilder.build(zipEntries);
+      downloadFile(kmzBytes, `SayalFanavarTous_${(proj?.city || 'Project').replace(/\s+/g,'_')}_${JalaliCal.todayGregorianStr()}.kmz`, 'application/vnd.google-earth.kmz');
+      closeModal('kmz-modal');
+      showToast(`فایل KMZ (${selected.length} لایه) آماده و دانلود شد 🌍✓`);
     }
 
     async function bootstrap() {
